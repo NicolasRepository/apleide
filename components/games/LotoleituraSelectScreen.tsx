@@ -8,7 +8,9 @@ import { ImageGridSkeleton } from '@/components/ui/page-skeletons';
 import { Search } from 'lucide-react';
 
 interface Props {
-  onSelect: (word: LotoleituraWord) => void;
+  // Passa também a lista completa de palavras para o wrapper poder sortear uma
+  // nova imagem depois, sem refazer o fetch.
+  onSelect: (word: LotoleituraWord, pool: LotoleituraWord[]) => void;
   onExit?: () => void;
 }
 
@@ -25,7 +27,7 @@ export function LotoleituraSelectScreen({ onSelect, onExit }: Props) {
   const handleRandom = () => {
     const pool = filteredWords.length ? filteredWords : words;
     if (!pool.length) return;
-    onSelect(pool[Math.floor(Math.random() * pool.length)]);
+    onSelect(pool[Math.floor(Math.random() * pool.length)], words);
   };
 
   return (
@@ -73,7 +75,7 @@ export function LotoleituraSelectScreen({ onSelect, onExit }: Props) {
             {filteredWords.map((w) => (
               <button
                 key={w.id}
-                onClick={() => onSelect(w)}
+                onClick={() => onSelect(w, words)}
                 className="flex flex-col items-center gap-2 rounded-xl border-2 border-brand-200 bg-white p-2 hover:border-brand-400 transition-colors"
               >
                 <img src={w.image_url} alt={w.word} className="h-20 w-full object-contain rounded-lg" />
