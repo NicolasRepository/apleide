@@ -1,15 +1,28 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/auth-context';
+import { supabase } from '@/lib/supabase/client';
 import { Navbar } from '@/components/site/Navbar';
 import { Footer } from '@/components/site/Footer';
 import { Card } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
 import { ProfileSkeleton } from '@/components/ui/page-skeletons';
-import { Sparkles, User, Mail, KeyRound, ChevronRight } from 'lucide-react';
+import { toast } from 'sonner';
+import { Sparkles, User, Mail, KeyRound, ChevronRight, Trash2 } from 'lucide-react';
 
 const configOptions = [
   {
@@ -35,10 +48,29 @@ const configOptions = [
 export default function PerfilPage() {
   const router = useRouter();
   const { user, profile, loading, signOut } = useAuth();
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
     if (!loading && !user) router.push('/login');
   }, [user, loading, router]);
+
+  const handleDeleteAccount = async () => {
+    setDeleting(true);
+    const { data: { session } } = await supabase.auth.getSession();
+    const res = await fetch('/api/me/delete', {
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${session?.access_token ?? ''}` },
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok) {
+      toast.success('Conta apagada');
+      await signOut();
+      router.push('/');
+    } else {
+      setDeleting(false);
+      toast.error(data?.error ?? 'Erro ao apagar a conta');
+    }
+  };
 
   if (loading) {
     return (
@@ -110,6 +142,53 @@ export default function PerfilPage() {
             );
           })}
         </div>
+
+        {/* Danger zone */}
+        <h2 className="text-xl font-bold text-gray-900 mt-10 mb-4">Zona de risco</h2>
+        <Card className="p-4 border-2 border-red-100 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-red-100 text-red-600">
+              <Trash2 className="h-5 w-5" />
+            </div>
+            <div>
+              <p className="font-semibold text-gray-900">Apagar minha conta</p>
+              <p className="text-xs text-gray-500">
+                Remove a sua conta e todos os seus dados de forma permanente.
+              </p>
+            </div>
+          </div>
+          <AlertDialog>
+            <AlertDialogTrigger asChild>
+              <Button variant="destructive" disabled={deleting}>
+                Apagar minha conta
+              </Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Apagar a sua conta?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  Esta ação é permanente e, ao confirmar, remove imediatamente a
+                  conta de <strong>{profile?.email}</strong> e todos os seus dados.
+                  Não enviamos e-mail de confirmação: a exclusão acontece agora e
+                  não pode ser desfeita.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel disabled={deleting}>Cancelar</AlertDialogCancel>
+                <AlertDialogAction
+                  className={buttonVariants({ variant: 'destructive' })}
+                  disabled={deleting}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleDeleteAccount();
+                  }}
+                >
+                  Apagar minha conta
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+        </Card>
       </main>
 
       <Footer />

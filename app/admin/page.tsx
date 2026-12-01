@@ -3,12 +3,12 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/auth-context';
-import { isAdmin, type UserRole } from '@/lib/types';
+import { isAdmin, isPending, type AccountStatus, type UserRole } from '@/lib/types';
 import { supabase } from '@/lib/supabase/client';
 import { Navbar } from '@/components/site/Navbar';
 import { Footer } from '@/components/site/Footer';
 import { Card } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
   Select,
@@ -25,6 +25,17 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
 import { toast } from 'sonner';
 
 interface AdminUser {
@@ -32,6 +43,8 @@ interface AdminUser {
   email: string;
   full_name: string | null;
   role: UserRole;
+  account_status?: AccountStatus;
+  requested_role?: UserRole | null;
   created_at: string;
 }
 
@@ -110,6 +123,41 @@ export default function AdminPage() {
     }
   };
 
+  const handleApprove = async (id: string) => {
+    setBusyId(id);
+    const headers = await authHeader();
+    const res = await fetch(`/api/admin/users/${id}`, {
+      method: 'PATCH',
+      headers: { ...headers, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ approve: true }),
+    });
+    const data = await res.json();
+    setBusyId(null);
+    if (res.ok) {
+      toast.success('Conta de professor liberada');
+      await loadUsers();
+    } else {
+      toast.error(data.error ?? 'Erro ao liberar conta');
+    }
+  };
+
+  const handleDeleteUser = async (id: string) => {
+    setBusyId(id);
+    const headers = await authHeader();
+    const res = await fetch(`/api/admin/users/${id}`, {
+      method: 'DELETE',
+      headers,
+    });
+    const data = await res.json();
+    setBusyId(null);
+    if (res.ok) {
+      toast.success('Conta apagada');
+      setUsers((prev) => prev.filter((u) => u.id !== id));
+    } else {
+      toast.error(data.error ?? 'Erro ao apagar conta');
+    }
+  };
+
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
@@ -122,8 +170,9 @@ export default function AdminPage() {
                 <TableHead>Nome</TableHead>
                 <TableHead>Email</TableHead>
                 <TableHead>Role</TableHead>
+                <TableHead>Status</TableHead>
                 <TableHead>Nova Senha</TableHead>
-                <TableHead />
+                <TableHead>Ações</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -146,6 +195,18 @@ export default function AdminPage() {
                     </Select>
                   </TableCell>
                   <TableCell>
+                    {isPending(u) ? (
+                      <span className="inline-flex items-center rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-medium text-amber-800">
+                        Pendente
+                        {u.requested_role === 'usuario_autorizado' ? ' (professor)' : ''}
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-800">
+                        Ativo
+                      </span>
+                    )}
+                  </TableCell>
+                  <TableCell>
                     <Input
                       type="password"
                       placeholder="••••••"
@@ -157,13 +218,56 @@ export default function AdminPage() {
                     />
                   </TableCell>
                   <TableCell>
-                    <Button
-                      size="sm"
-                      disabled={busyId === u.id}
-                      onClick={() => handlePasswordReset(u.id)}
-                    >
-                      Redefinir
-                    </Button>
+                    <div className="flex items-center gap-2">
+                      <Button
+                        size="sm"
+                        disabled={busyId === u.id}
+                        onClick={() => handlePasswordReset(u.id)}
+                      >
+                        Redefinir
+                      </Button>
+                      {isPending(u) && (
+                        <Button
+                          size="sm"
+                          variant="secondary"
+                          disabled={busyId === u.id}
+                          onClick={() => handleApprove(u.id)}
+                        >
+                          Aprovar/Liberar
+                        </Button>
+                      )}
+                      <AlertDialog>
+                        <AlertDialogTrigger asChild>
+                          <Button
+                            size="sm"
+                            variant="destructive"
+                            disabled={busyId === u.id || u.id === user.id}
+                          >
+                            Apagar conta
+                          </Button>
+                        </AlertDialogTrigger>
+                        <AlertDialogContent>
+                          <AlertDialogHeader>
+                            <AlertDialogTitle>Apagar esta conta?</AlertDialogTitle>
+                            <AlertDialogDescription>
+                              Esta ação é permanente e remove a conta de{' '}
+                              <strong>{u.full_name ?? u.email}</strong> junto com todos
+                              os seus dados. Como administrador, a remoção é imediata e
+                              não exige confirmação por e-mail. Não é possível desfazer.
+                            </AlertDialogDescription>
+                          </AlertDialogHeader>
+                          <AlertDialogFooter>
+                            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                            <AlertDialogAction
+                              className={buttonVariants({ variant: 'destructive' })}
+                              onClick={() => handleDeleteUser(u.id)}
+                            >
+                              Apagar conta
+                            </AlertDialogAction>
+                          </AlertDialogFooter>
+                        </AlertDialogContent>
+                      </AlertDialog>
+                    </div>
                   </TableCell>
                 </TableRow>
               ))}

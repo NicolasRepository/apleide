@@ -1,5 +1,7 @@
 export type UserRole = 'usuario_comum' | 'usuario_autorizado' | 'usuario_admin';
 
+export type AccountStatus = 'ativo' | 'pendente';
+
 export interface Profile {
   id: string;
   email: string;
@@ -7,6 +9,8 @@ export interface Profile {
   role: UserRole;
   avatar_url: string | null;
   created_at: string;
+  account_status?: AccountStatus;
+  requested_role?: UserRole | null;
 }
 
 export interface Subject {
@@ -139,4 +143,10 @@ export function isAuthorized(role: UserRole | undefined | null): boolean {
 
 export function isAdmin(role: UserRole | undefined | null): boolean {
   return role === 'usuario_admin';
+}
+
+export function isPending(
+  p: { account_status?: AccountStatus } | null | undefined
+): boolean {
+  return p?.account_status === 'pendente';
 }
