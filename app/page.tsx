@@ -184,8 +184,7 @@ export default function HomePage() {
               </div>
               <h3 className="text-xl font-bold text-gray-900 mb-2">Arquitetura Modular</h3>
               <p className="text-gray-500">
-                Novos jogos podem ser adicionados facilmente, herdando a interface base e os
-                controles de acessibilidade automaticamente.
+                Novos conteúdos, como músicas e imagens, podem ser adicionados facilmente pelos docentes cadastrados, criando um ambiente onde a comunidade se ajuda.
               </p>
             </div>
           </div>
