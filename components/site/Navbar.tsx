@@ -104,9 +104,6 @@ export function Navbar() {
                 </div>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem asChild>
-                  <Link href="/dashboard">Meus Jogos</Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
                   <Link href="/perfil">Perfil</Link>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
