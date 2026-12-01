@@ -52,8 +52,8 @@ export function Navbar() {
             className="h-10 w-10 object-contain"
             priority
           />
-          <span className="text-xl font-bold text-gray-900 hidden sm:block">
-            Ap<span className="text-brand-500">leide</span>
+          <span className="text-xl font-bold text-brand-500 hidden sm:block">
+            Apleide
           </span>
         </Link>
 
