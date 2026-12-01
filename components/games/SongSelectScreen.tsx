@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import { useSongs } from '@/hooks/use-games';
 import type { Song } from '@/lib/types';
 import { GameButton, GameTextBox } from '@/components/GameUI';
+import { SongListSkeleton } from '@/components/ui/page-skeletons';
 import { Search } from 'lucide-react';
 
 interface Props {
@@ -66,7 +67,7 @@ export function SongSelectScreen({ onSelect, onExit }: Props) {
         </div>
 
         {loading ? (
-          <p className="text-center text-gray-400">Carregando músicas...</p>
+          <SongListSkeleton />
         ) : filteredSongs.length === 0 ? (
           <p className="text-center text-gray-400">
             {songs.length === 0 ? 'Nenhuma música cadastrada ainda.' : 'Nenhuma música encontrada.'}
