@@ -6,6 +6,7 @@ import { GameShell, GameButton, GameTextBox, GameFooterBar } from '@/components/
 import { SongSelectScreen } from './SongSelectScreen';
 import { useSongLinesWithGaps } from '@/hooks/use-games';
 import { shuffle, blankOutWord } from '@/lib/game-utils';
+import { playSound } from '@/lib/audio';
 import { cn } from '@/lib/utils';
 
 export function TextoFatiado({ game, onScore, onComplete, onExit }: GameProps) {
@@ -81,10 +82,12 @@ export function FatiadoContent({
     if (correctionMode === 'imediata') {
       const nextExpectedId = lines[pickedIds.length].id;
       if (id !== nextExpectedId) {
+        playSound('wrong');
         setWrongFlash(id);
         setTimeout(() => setWrongFlash(null), 400);
         return;
       }
+      playSound('correct');
       addScore(10);
       const nextIds = [...pickedIds, id];
       setPickedIds(nextIds);

@@ -6,6 +6,7 @@ import { GameShell, GameButton, GameTextBox, GameFooterBar } from '@/components/
 import { SongSelectScreen } from './SongSelectScreen';
 import { useSongLinesWithGaps } from '@/hooks/use-games';
 import { normalize, replaceWord, blankOutWord } from '@/lib/game-utils';
+import { playSound } from '@/lib/audio';
 import { cn } from '@/lib/utils';
 
 export function TextoLacunado({ game, onScore, onComplete, onExit }: GameProps) {
@@ -72,8 +73,12 @@ export function LacunadoContent({
     const isCorrect = normalize(option) === normalize(current.gap.word);
 
     // modo imediato: ignora resposta errada, deixa tentar de novo
-    if (correctionMode === 'imediata' && !isCorrect) return;
+    if (correctionMode === 'imediata' && !isCorrect) {
+      playSound('wrong');
+      return;
+    }
 
+    playSound(isCorrect ? 'correct' : 'wrong');
     const points = isCorrect ? 10 : 0;
     addScore(points);
     const newScore = score + points;

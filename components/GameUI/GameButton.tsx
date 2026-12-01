@@ -1,7 +1,8 @@
 'use client';
 
-import { forwardRef, type ButtonHTMLAttributes } from 'react';
+import { forwardRef, type ButtonHTMLAttributes, type MouseEvent } from 'react';
 import { cn } from '@/lib/utils';
+import { playSound } from '@/lib/audio';
 
 interface GameButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'secondary' | 'success' | 'danger' | 'ghost';
@@ -40,14 +41,23 @@ export const GameButton = forwardRef<HTMLButtonElement, GameButtonProps>(
       size = 'md',
       highContrast = false,
       children,
+      onClick,
       ...props
     },
     ref
   ) => {
     const variants = highContrast ? hcVariantStyles : variantStyles;
+
+    // Compoe o som de clique com o onClick recebido, sem alterar o comportamento original.
+    const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
+      playSound('click');
+      onClick?.(event);
+    };
+
     return (
       <button
         ref={ref}
+        onClick={handleClick}
         className={cn(
           'font-bold transition-all duration-200 active:scale-95 select-none',
           'focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/40',
