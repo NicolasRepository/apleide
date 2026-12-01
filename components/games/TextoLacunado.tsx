@@ -123,7 +123,7 @@ export function LacunadoContent({
         <GameFooterBar isFixedFooter={isFixedFooter} isHighContrast={isHighContrast}>
           <div className={cn('grid gap-2', isLousa ? 'grid-cols-2 md:grid-cols-3' : 'grid-cols-3 md:grid-cols-4')}>
             {current.gap.options.map((opt) => (
-              <GameButton key={opt} highContrast={isHighContrast} size={isLousa ? 'xl' : 'md'} variant="secondary" onClick={() => handlePick(opt)}>
+              <GameButton key={opt} silentClick highContrast={isHighContrast} size={isLousa ? 'xl' : 'md'} variant="secondary" onClick={() => handlePick(opt)}>
                 {opt.toUpperCase()} {/* ALTERADO */}
               </GameButton>
             ))}

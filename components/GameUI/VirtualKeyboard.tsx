@@ -28,6 +28,7 @@ export function VirtualKeyboard({ onPress, onBackspace, isHighContrast, isLousa 
               size={isLousa ? 'lg' : 'sm'}
               highContrast={isHighContrast}
               className="w-8 md:w-11 px-0"
+              silentClick
               onClick={() => onPress(letter)}
             >
               {letter}

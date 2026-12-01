@@ -8,6 +8,10 @@ interface GameButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'secondary' | 'success' | 'danger' | 'ghost';
   size?: 'sm' | 'md' | 'lg' | 'xl';
   highContrast?: boolean;
+  // Desativa o som genérico de clique neste botão. Usado em botões de resposta
+  // dos jogos, que já tocam o próprio feedback (acerto/erro) no onClick e
+  // tocariam dois sons sobrepostos se também disparassem o 'click'.
+  silentClick?: boolean;
 }
 
 const variantStyles = {
@@ -40,6 +44,7 @@ export const GameButton = forwardRef<HTMLButtonElement, GameButtonProps>(
       variant = 'primary',
       size = 'md',
       highContrast = false,
+      silentClick = false,
       children,
       onClick,
       ...props
@@ -49,8 +54,10 @@ export const GameButton = forwardRef<HTMLButtonElement, GameButtonProps>(
     const variants = highContrast ? hcVariantStyles : variantStyles;
 
     // Compoe o som de clique com o onClick recebido, sem alterar o comportamento original.
+    // Em botões com silentClick, o som genérico é omitido para evitar dobrar o
+    // áudio quando o próprio onClick já toca um feedback de acerto/erro.
     const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
-      playSound('click');
+      if (!silentClick) playSound('click');
       onClick?.(event);
     };
 

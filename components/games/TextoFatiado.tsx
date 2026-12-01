@@ -132,7 +132,7 @@ export function FatiadoContent({
         <GameFooterBar isFixedFooter={isFixedFooter} isHighContrast={isHighContrast}>
           <div className={cn('grid gap-2', isLousa ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-2 md:grid-cols-3')}>
             {remaining.map((line) => (
-              <GameButton key={line.id} highContrast={isHighContrast} size={isLousa ? 'xl' : 'md'} variant={wrongFlash === line.id ? 'danger' : 'secondary'} onClick={() => handlePick(line.id)}>
+              <GameButton key={line.id} silentClick highContrast={isHighContrast} size={isLousa ? 'xl' : 'md'} variant={wrongFlash === line.id ? 'danger' : 'secondary'} onClick={() => handlePick(line.id)}>
                 {displayText(line)}
               </GameButton>
             ))}
