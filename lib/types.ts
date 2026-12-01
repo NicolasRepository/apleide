@@ -89,6 +89,7 @@ export interface GameRecord {
   description: string | null;
   subject_id: string | null;
   subject?: Subject | null;
+  category: string;
   game_type: GameType;
   thumbnail: string | null;
   created_at: string;
