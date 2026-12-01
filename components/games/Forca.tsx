@@ -15,14 +15,46 @@ type ForcaMode = 'normal' | 'infinito';
 interface ForcaRound {
   answer: string;
   mode: ForcaMode;
+  // Lista completa digitada pelo professor, para re-sortear novas palavras sem
+  // voltar à tela de configuração.
+  entries: string[];
+  // Contador de sorteios: usado como parte da key do ForcaContent para forçar
+  // a remontagem (zera vidas/letras/erros) mesmo quando a palavra sorteada é a
+  // mesma de antes.
+  drawCount: number;
 }
 
 export function Forca({ game, onScore, onComplete, onExit }: GameProps) {
   const [round, setRound] = useState<ForcaRound | null>(null);
 
   if (!round) {
-    return <ForcaSetupScreen onStart={setRound} onExit={onExit} />;
+    return (
+      <ForcaSetupScreen
+        onStart={({ answer, mode, entries }) =>
+          setRound({ answer, mode, entries, drawCount: 0 })
+        }
+        onExit={onExit}
+      />
+    );
   }
+
+  // Sorteia uma nova palavra da mesma lista do professor (tenta não repetir a
+  // atual quando há mais de uma opção).
+  const drawNewWord = () => {
+    const { entries, answer } = round;
+    if (!entries.length) return;
+    const options = entries.length > 1 ? entries.filter((e) => e !== answer) : entries;
+    const nextAnswer = options[Math.floor(Math.random() * options.length)];
+    setRound((prev) =>
+      prev ? { ...prev, answer: nextAnswer, drawCount: prev.drawCount + 1 } : prev
+    );
+  };
+
+  // Recomeça a MESMA palavra do zero (vidas cheias). Remonta o ForcaContent
+  // apenas bumpando o contador de sorteios, mantendo a resposta.
+  const replaySameWord = () => {
+    setRound((prev) => (prev ? { ...prev, drawCount: prev.drawCount + 1 } : prev));
+  };
 
   return (
     <GameShell
@@ -32,9 +64,11 @@ export function Forca({ game, onScore, onComplete, onExit }: GameProps) {
       onComplete={onComplete}
       onExit={onExit}
       extraCompleteAction={{ label: 'Novas palavras', onClick: () => setRound(null) }}
+      replayNewAction={{ label: 'Nova palavra sorteada', onReplayNew: drawNewWord }}
     >
-      {({ isHighContrast, isFixedFooter, isLousa, addScore, complete }) => (
+      {({ isHighContrast, isFixedFooter, isLousa, addScore, setScore, complete }) => (
         <ForcaContent
+          key={`${round.answer}-${round.drawCount}`}
           answer={round.answer}
           mode={round.mode}
           isHighContrast={isHighContrast}
@@ -43,6 +77,8 @@ export function Forca({ game, onScore, onComplete, onExit }: GameProps) {
           addScore={addScore}
           complete={complete}
           onRestart={() => setRound(null)}
+          onReplaySame={() => { setScore(0); replaySameWord(); }}
+          onReplayNew={() => { setScore(0); drawNewWord(); }}
           onExit={onExit}
         />
       )}
@@ -54,7 +90,7 @@ function ForcaSetupScreen({
   onStart,
   onExit,
 }: {
-  onStart: (round: ForcaRound) => void;
+  onStart: (round: { answer: string; mode: ForcaMode; entries: string[] }) => void;
   onExit?: () => void;
 }) {
   const [text, setText] = useState('');
@@ -76,7 +112,7 @@ function ForcaSetupScreen({
   const handleStart = () => {
     if (!canStart) return;
     const answer = entries[Math.floor(Math.random() * entries.length)];
-    onStart({ answer, mode });
+    onStart({ answer, mode, entries });
   };
 
   return (
@@ -156,6 +192,8 @@ function ForcaContent({
   addScore,
   complete,
   onRestart,
+  onReplaySame,
+  onReplayNew,
   onExit,
 }: {
   answer: string;
@@ -166,6 +204,8 @@ function ForcaContent({
   addScore: (p: number) => void;
   complete: (s: number) => void;
   onRestart: () => void;
+  onReplaySame: () => void;
+  onReplayNew: () => void;
   onExit?: () => void;
 }) {
   const chars = useMemo(() => answer.split(''), [answer]);
@@ -240,6 +280,8 @@ function ForcaContent({
       <ForcaGameOver
         answer={answer}
         isHighContrast={isHighContrast}
+        onReplaySame={onReplaySame}
+        onReplayNew={onReplayNew}
         onRestart={onRestart}
         onExit={onExit}
       />
@@ -344,11 +386,15 @@ function ForcaContent({
 function ForcaGameOver({
   answer,
   isHighContrast,
+  onReplaySame,
+  onReplayNew,
   onRestart,
   onExit,
 }: {
   answer: string;
   isHighContrast: boolean;
+  onReplaySame: () => void;
+  onReplayNew: () => void;
   onRestart: () => void;
   onExit?: () => void;
 }) {
@@ -370,8 +416,14 @@ function ForcaGameOver({
         {answer}
       </p>
       <div className="flex flex-wrap gap-3 justify-center">
-        <GameButton variant="primary" highContrast={isHighContrast} size="lg" onClick={onRestart}>
+        <GameButton variant="primary" highContrast={isHighContrast} size="lg" onClick={onReplaySame}>
           Jogar Novamente
+        </GameButton>
+        <GameButton variant="primary" highContrast={isHighContrast} size="lg" onClick={onReplayNew}>
+          Nova palavra sorteada
+        </GameButton>
+        <GameButton variant="secondary" highContrast={isHighContrast} size="lg" onClick={onRestart}>
+          Novas palavras
         </GameButton>
         {onExit && (
           <GameButton variant="ghost" highContrast={isHighContrast} size="lg" onClick={onExit}>
