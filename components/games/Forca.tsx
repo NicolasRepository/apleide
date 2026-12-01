@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { GameProps } from '@/lib/types';
 import { GameShell, GameButton, GameTextBox, GameFooterBar, VirtualKeyboard } from '@/components/GameUI';
 import { isLetter, stripAccents } from '@/lib/game-utils';
@@ -9,6 +9,11 @@ import { cn } from '@/lib/utils';
 import { Heart } from 'lucide-react';
 
 const MAX_LIVES = 5;
+
+// Chave namespaced para guardar a lista digitada pelo professor no
+// localStorage do navegador. Persistência local por dispositivo: evita perder
+// a lista ao sair sem querer da tela de configuração. Não usa o banco.
+const FORCA_PALAVRAS_KEY = 'apleide:forca:palavras';
 
 type ForcaMode = 'normal' | 'infinito';
 
@@ -95,6 +100,29 @@ function ForcaSetupScreen({
 }) {
   const [text, setText] = useState('');
   const [mode, setMode] = useState<ForcaMode>('normal');
+
+  // Hidrata a lista a partir do localStorage apenas após a montagem no cliente.
+  // Não lemos localStorage no inicializador do useState para evitar divergência
+  // de hidratação no App Router (SSR renderiza com '').
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    try {
+      const stored = localStorage.getItem(FORCA_PALAVRAS_KEY);
+      if (stored) setText(stored);
+    } catch {
+      // Ignora erros de modo privado/cota silenciosamente.
+    }
+  }, []);
+
+  // Salva a cada mudança para que a lista sobreviva a uma saída acidental.
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    try {
+      localStorage.setItem(FORCA_PALAVRAS_KEY, text);
+    } catch {
+      // Ignora erros de modo privado/cota silenciosamente.
+    }
+  }, [text]);
 
   const entries = useMemo(
     () =>
