@@ -4,6 +4,8 @@ import { useMemo, useRef, useState } from 'react';
 import type { GameProps, LotoleituraWord } from '@/lib/types';
 import { GameShell, GameTextBox, GameFooterBar, VirtualKeyboard } from '@/components/GameUI';
 import { LotoleituraSelectScreen } from './LotoleituraSelectScreen';
+import { useImagePreload } from '@/hooks/use-image-preload';
+import { GameImagesLoading } from '@/components/ui/page-skeletons';
 import { maskWord, stripAccents } from '@/lib/game-utils';
 import { playSound } from '@/lib/audio';
 import { cn } from '@/lib/utils';
@@ -80,6 +82,12 @@ function LotoleituraContent({
   const [shakeIndex, setShakeIndex] = useState<number | null>(null);
   const scoreRef = useRef(0);
 
+  // Pré-carrega a imagem da palavra atual antes de pintar, para que ela não
+  // apareça carregando (relevante no "Sortear outra imagem", que pode trazer
+  // uma imagem ainda não vista).
+  const imageUrls = useMemo(() => [word.image_url], [word.image_url]);
+  const { ready } = useImagePreload(imageUrls);
+
   const mask = useMemo(() => maskWord(word.word, mode), [word, mode]);
   const blankIndexes = useMemo(
     () => mask.map((m, i) => (m.hidden ? i : -1)).filter((i) => i !== -1),
@@ -120,6 +128,11 @@ function LotoleituraContent({
     'inline-flex items-center justify-center !p-0 leading-none',
     isLousa ? 'h-16 w-16 md:h-20 md:w-20' : 'h-12 w-12 md:h-14 md:w-14'
   );
+
+  // Enquanto a imagem não estiver decodificada, mantém a tela de carregamento.
+  if (!ready) {
+    return <GameImagesLoading />;
+  }
 
   return (
     <div className={cn('flex flex-col items-center gap-8 p-4 md:p-8', isFixedFooter && 'pb-40 md:pb-48')}>
