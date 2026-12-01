@@ -26,7 +26,9 @@ export function Footer() {
             <Link href="/dashboard" className="hover:text-brand-600 transition-colors">
               Jogos
             </Link>
-            <span className="text-gray-400">© 2026 Apleide</span>
+            <span className="text-gray-400">
+              © 2026 <span className="font-bold text-brand-500">Apleide</span>
+            </span>
           </div>
         </div>
       </div>

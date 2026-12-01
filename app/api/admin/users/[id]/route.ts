@@ -34,11 +34,14 @@ export async function PATCH(request: Request, { params }: { params: { id: string
     return NextResponse.json({ error: 'Role inválida' }, { status: 400 });
   }
 
-  // Uma troca manual de role pelo administrador também libera a conta
-  // (account_status volta para 'ativo'), encerrando qualquer pendência.
+  // Uma troca manual de role pelo administrador também libera a conta: o
+  // administrador tem poder total, então qualquer edição de role encerra a
+  // pendência (account_status volta para 'ativo' e requested_role é limpo).
+  // Isso vale inclusive para rebaixamentos, pois uma conta cujo papel foi
+  // definido manualmente não deve permanecer "pendente de aprovação".
   const { error } = await admin
     .from('profiles')
-    .update({ role, account_status: 'ativo' })
+    .update({ role, account_status: 'ativo', requested_role: null })
     .eq('id', params.id);
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });

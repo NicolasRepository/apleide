@@ -15,8 +15,9 @@ só é liberado quando um administrador troca o role para 'usuario_autorizado'.
 ## Alterações
 1. profiles.account_status TEXT NOT NULL DEFAULT 'ativo'
    CHECK (account_status IN ('ativo','pendente')).
-2. profiles.requested_role TEXT CHECK (nos três papéis existentes) — registra
-   qual papel o usuário solicitou no cadastro (NULL quando não solicitou nada).
+2. profiles.requested_role TEXT CHECK ('usuario_comum','usuario_autorizado') —
+   registra qual papel o usuário solicitou no cadastro (NULL quando não
+   solicitou nada). 'usuario_admin' não é solicitável pelo cadastro.
 3. Backfill explícito: qualquer linha sem account_status vira 'ativo'.
 4. handle_new_user() atualizada (CREATE OR REPLACE): sempre insere
    role = 'usuario_comum'; se raw_user_meta_data->>'requested_role' for
@@ -41,10 +42,16 @@ só é liberado quando um administrador troca o role para 'usuario_autorizado'.
 ALTER TABLE profiles ADD COLUMN IF NOT EXISTS account_status TEXT NOT NULL DEFAULT 'ativo'
   CHECK (account_status IN ('ativo', 'pendente'));
 
--- 2. requested_role: papel solicitado no cadastro (NULL = nenhum). Mantém os
---    três papéis existentes; não cria um novo valor de role.
-ALTER TABLE profiles ADD COLUMN IF NOT EXISTS requested_role TEXT
-  CHECK (requested_role IN ('usuario_comum', 'usuario_autorizado', 'usuario_admin'));
+-- 2. requested_role: papel solicitado no cadastro (NULL = nenhum). O cadastro
+--    só consegue solicitar 'usuario_comum' (aluno) ou 'usuario_autorizado'
+--    (professor); 'usuario_admin' nunca é solicitável, então a CHECK admite
+--    apenas os dois valores alcançáveis. O DROP/ADD nomeado mantém a migration
+--    idempotente e garante que a constraint estreitada seja aplicada mesmo se a
+--    coluna já existir de uma execução anterior.
+ALTER TABLE profiles ADD COLUMN IF NOT EXISTS requested_role TEXT;
+ALTER TABLE profiles DROP CONSTRAINT IF EXISTS profiles_requested_role_check;
+ALTER TABLE profiles ADD CONSTRAINT profiles_requested_role_check
+  CHECK (requested_role IN ('usuario_comum', 'usuario_autorizado'));
 
 -- 3. Backfill (belt-and-suspenders): garante que nada fique sem account_status
 UPDATE profiles SET account_status = 'ativo' WHERE account_status IS NULL;
