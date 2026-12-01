@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase/client';
-import { fetchGames } from '@/lib/supabase/queries';
 import type { GameRecord } from '@/lib/types';
 import { DashboardClient } from './DashboardClient';
 
@@ -22,23 +21,27 @@ export default function DashboardPage() {
 
     (async () => {
       try {
-        // O catálogo é carregado no cliente com a sessão autenticada do navegador.
-        // As políticas de RLS do Supabase são "TO authenticated", então a leitura
-        // precisa do token de sessão que vive no cliente (lib/supabase/client.ts).
-        const [games, songsResult, lotoWordsResult] = await Promise.all([
-          fetchGames(),
-          supabase.from('songs').select('id', { count: 'exact', head: true }),
-          supabase.from('lotoleitura_words').select('id', { count: 'exact', head: true }),
-        ]);
+        // A leitura do catálogo acontece no backend (/api/dashboard). O cliente
+        // apenas envia o token da sessão autenticada no header Authorization;
+        // a rota usa esse token para que as políticas de RLS "TO authenticated"
+        // sejam respeitadas nas SELECTs executadas no servidor.
+        const {
+          data: { session },
+        } = await supabase.auth.getSession();
 
-        if (songsResult.error) throw songsResult.error;
-        if (lotoWordsResult.error) throw lotoWordsResult.error;
+        const res = await fetch('/api/dashboard', {
+          headers: { Authorization: `Bearer ${session?.access_token ?? ''}` },
+        });
+
+        if (!res.ok) throw new Error(`Falha ao carregar o dashboard: ${res.status}`);
+
+        const payload = (await res.json()) as DashboardData;
 
         if (!active) return;
         setData({
-          games,
-          songsCount: songsResult.count ?? 0,
-          lotoWordsCount: lotoWordsResult.count ?? 0,
+          games: payload.games ?? [],
+          songsCount: payload.songsCount ?? 0,
+          lotoWordsCount: payload.lotoWordsCount ?? 0,
         });
         setLoadError(false);
       } catch (error) {
