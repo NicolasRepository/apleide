@@ -2,13 +2,16 @@
 
 import { useLotoleituraWords } from '@/hooks/use-games';
 import { GameButton } from '@/components/GameUI';
+import type { LotoleituraWord } from '@/lib/types';
 
 export type MemoriaCount = 5 | 10 | 20;
 
 const OPTIONS: MemoriaCount[] = [5, 10, 20];
 
 interface Props {
-  onSelect: (count: MemoriaCount) => void;
+  // Recebe a quantidade escolhida junto com a lista de palavras já buscada e
+  // embaralhada aqui, para o conteúdo do jogo não refazer fetch/shuffle.
+  onSelect: (count: MemoriaCount, words: LotoleituraWord[]) => void;
   onExit?: () => void;
 }
 
@@ -44,7 +47,7 @@ export function MemoriaLotoleituraSelectScreen({ onSelect, onExit }: Props) {
                   key={count}
                   variant="primary"
                   size="xl"
-                  onClick={() => onSelect(count)}
+                  onClick={() => onSelect(count, words)}
                   disabled={notEnough}
                 >
                   {count} imagens
