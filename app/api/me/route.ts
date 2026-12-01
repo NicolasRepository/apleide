@@ -18,14 +18,7 @@ export async function GET(request: NextRequest) {
       .eq('id', user.id)
       .maybeSingle();
 
-    const { data: progress } = await supabase
-      .from('user_progress')
-      .select('id, game_id, score, completed, played_at, games(id, title, slug)')
-      .eq('user_id', user.id)
-      .order('played_at', { ascending: false })
-      .limit(20);
-
-    return NextResponse.json({ profile, progress: progress ?? [] });
+    return NextResponse.json({ profile });
   } catch {
     return NextResponse.json({ error: 'Erro interno' }, { status: 500 });
   }
