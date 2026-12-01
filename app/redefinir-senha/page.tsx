@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase/client';
+import { traduzirErroAuth } from '@/lib/supabase/auth-errors';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -24,24 +25,31 @@ export default function RedefinirSenhaPage() {
   useEffect(() => {
     let mounted = true;
 
-    // Supabase (detectSessionInUrl) estabelece a sessão de recuperação a partir
-    // do hash da URL. Escutamos o evento e também checamos a sessão atual.
-    const { data } = supabase.auth.onAuthStateChange((event, session) => {
+    // Esta página só deve liberar o formulário para quem chegou pelo link de
+    // recuperação. O SDK (detectSessionInUrl) lê o token do hash da URL e
+    // dispara o evento PASSWORD_RECOVERY. Liberamos APENAS nesse evento: uma
+    // sessão comum (usuário já logado) NÃO deve desbloquear o formulário, para
+    // que a tela continue sendo exclusiva do fluxo de recuperação e para que
+    // links inválidos/expirados caiam no estado "Link inválido ou expirado".
+    const { data } = supabase.auth.onAuthStateChange((event) => {
       if (!mounted) return;
-      if (event === 'PASSWORD_RECOVERY' || session) {
+      if (event === 'PASSWORD_RECOVERY') {
         setHasRecoverySession(true);
         setChecking(false);
       }
     });
 
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      if (!mounted) return;
-      if (session) setHasRecoverySession(true);
-      setChecking(false);
-    });
+    // Se o evento PASSWORD_RECOVERY não chegar em um curto intervalo (link
+    // ausente, inválido ou expirado), encerramos a verificação e mostramos o
+    // estado de link inválido. Não checamos getSession(): uma sessão comum não
+    // caracteriza um contexto de recuperação.
+    const timeout = window.setTimeout(() => {
+      if (mounted) setChecking(false);
+    }, 2000);
 
     return () => {
       mounted = false;
+      window.clearTimeout(timeout);
       data.subscription.unsubscribe();
     };
   }, []);
@@ -65,7 +73,7 @@ export default function RedefinirSenhaPage() {
 
     const { error: authError } = await supabase.auth.updateUser({ password });
     if (authError) {
-      setError(authError.message);
+      setError(traduzirErroAuth(authError.message));
       setSubmitting(false);
       return;
     }

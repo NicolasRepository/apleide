@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/auth-context';
 import { supabase } from '@/lib/supabase/client';
+import { traduzirErroAuth } from '@/lib/supabase/auth-errors';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -48,7 +49,7 @@ export default function RedefinirSenhaLogadoPage() {
 
     const { error: authError } = await supabase.auth.updateUser({ password });
     if (authError) {
-      setError(authError.message);
+      setError(traduzirErroAuth(authError.message));
       setSubmitting(false);
       return;
     }
