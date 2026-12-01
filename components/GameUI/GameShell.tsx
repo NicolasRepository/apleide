@@ -5,6 +5,7 @@ import type { AccessibilitySettings } from '@/lib/types';
 import { DEFAULT_ACCESSIBILITY } from '@/lib/types';
 import { GameLayout } from './GameLayout';
 import { GameCompleteScreen } from './GameCompleteScreen';
+import { playSound } from '@/lib/audio';
 
 interface GameShellProps {
   title: string;
@@ -54,6 +55,8 @@ export function GameShell({
   }, [onScore]);
 
   const handleComplete = useCallback((finishedScore: number) => {
+    // Som de fim de exercício: dispara uma única vez ao concluir o jogo.
+    playSound('complete');
     setFinalScore(finishedScore);
     setFinished(true);
     onComplete?.(finishedScore);
