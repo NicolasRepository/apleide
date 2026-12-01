@@ -9,8 +9,22 @@ import { Card } from '@/components/ui/card';
 import { resolveIcon } from '@/lib/icon-map';
 import { Skeleton } from '@/components/ui/skeleton';
 import { GameCardGridSkeleton } from '@/components/ui/page-skeletons';
-import type { GameRecord } from '@/lib/types';
+import type { GameRecord, GameType } from '@/lib/types';
 import { Play, Sparkles, Music, ImageIcon, Search, Lock } from 'lucide-react';
+
+// Decide qual contagem (se alguma) o card de um jogo deve exibir.
+// Jogos de lotoleitura/memória usam imagens do banco; jogos baseados em
+// músicas usam a contagem de músicas. A Forca não usa o banco, então não
+// exibe contagem alguma.
+function getCountBadge(gameType: GameType): 'image' | 'song' | null {
+  if (gameType.startsWith('lotoleitura') || gameType === 'memoria_lotoleitura') {
+    return 'image';
+  }
+  if (gameType === 'texto_lacunado' || gameType === 'texto_fatiado' || gameType === 'fatiado_lacunado') {
+    return 'song';
+  }
+  return null;
+}
 
 interface DashboardClientProps {
   games: GameRecord[];
@@ -158,15 +172,24 @@ export function DashboardClient({ games, songsCount, lotoWordsCount, dataLoading
                         <span className="flex items-center gap-1.5 text-sm font-medium text-brand-600">
                           <Play className="h-4 w-4" /> Jogar agora
                         </span>
-                        {game.game_type.startsWith('lotoleitura') ? (
-                          <span className="flex items-center gap-1 text-xs text-gray-400">
-                            <ImageIcon className="h-3.5 w-3.5" /> {lotoWordsCount} {lotoWordsCount === 1 ? 'imagem' : 'imagens'}
-                          </span>
-                        ) : (
-                          <span className="flex items-center gap-1 text-xs text-gray-400">
-                            <Music className="h-3.5 w-3.5" /> {songsCount} música{songsCount !== 1 ? 's' : ''}
-                          </span>
-                        )}
+                        {(() => {
+                          const badge = getCountBadge(game.game_type);
+                          if (badge === 'image') {
+                            return (
+                              <span className="flex items-center gap-1 text-xs text-gray-400">
+                                <ImageIcon className="h-3.5 w-3.5" /> {lotoWordsCount} {lotoWordsCount === 1 ? 'imagem' : 'imagens'}
+                              </span>
+                            );
+                          }
+                          if (badge === 'song') {
+                            return (
+                              <span className="flex items-center gap-1 text-xs text-gray-400">
+                                <Music className="h-3.5 w-3.5" /> {songsCount} música{songsCount !== 1 ? 's' : ''}
+                              </span>
+                            );
+                          }
+                          return null;
+                        })()}
                       </div>
                     </div>
                   </Card>
