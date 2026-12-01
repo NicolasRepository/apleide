@@ -31,7 +31,7 @@ export function Forca({ game, onScore, onComplete, onExit }: GameProps) {
       onScore={onScore}
       onComplete={onComplete}
       onExit={onExit}
-      extraCompleteAction={{ label: 'Jogar Novamente', onClick: () => setRound(null) }}
+      extraCompleteAction={{ label: 'Novas palavras', onClick: () => setRound(null) }}
     >
       {({ isHighContrast, isFixedFooter, isLousa, addScore, complete }) => (
         <ForcaContent
@@ -42,6 +42,8 @@ export function Forca({ game, onScore, onComplete, onExit }: GameProps) {
           isLousa={isLousa}
           addScore={addScore}
           complete={complete}
+          onRestart={() => setRound(null)}
+          onExit={onExit}
         />
       )}
     </GameShell>
@@ -63,7 +65,9 @@ function ForcaSetupScreen({
       text
         .split('\n')
         .map((line) => line.trim())
-        .filter((line) => line.length > 0),
+        // Só aceita linhas com pelo menos uma letra para adivinhar; uma linha
+        // apenas com números ou pontuação não teria como ser jogada.
+        .filter((line) => line.length > 0 && line.split('').some(isLetter)),
     [text]
   );
 
@@ -105,7 +109,8 @@ function ForcaSetupScreen({
             className="w-full rounded-xl border-2 border-brand-200 px-3 py-2 text-base focus:border-brand-400 focus:outline-none resize-y"
           />
           <p className="mt-2 text-sm text-gray-500">
-            Uma palavra ou frase por linha. O jogo sorteia uma delas ao começar.
+            Uma palavra ou frase por linha. Cada linha precisa ter pelo menos uma
+            letra. O jogo sorteia uma delas ao começar.
           </p>
         </div>
 
@@ -150,6 +155,8 @@ function ForcaContent({
   isLousa,
   addScore,
   complete,
+  onRestart,
+  onExit,
 }: {
   answer: string;
   mode: ForcaMode;
@@ -158,6 +165,8 @@ function ForcaContent({
   isLousa: boolean;
   addScore: (p: number) => void;
   complete: (s: number) => void;
+  onRestart: () => void;
+  onExit?: () => void;
 }) {
   const chars = useMemo(() => answer.split(''), [answer]);
   const letterIndexes = useMemo(
@@ -168,6 +177,9 @@ function ForcaContent({
   const [guessed, setGuessed] = useState<Set<string>>(new Set());
   const [lives, setLives] = useState(MAX_LIVES);
   const [ended, setEnded] = useState(false);
+  // Marca uma derrota (vidas esgotadas). Mantém o fim de jogo na própria tela
+  // do jogo para o aluno ler a resposta, em vez de cair na tela de vitória.
+  const [lost, setLost] = useState(false);
   const scoreRef = useRef(0);
 
   // Chaves já reveladas (sem acento, minúsculas), para exibir cada posição.
@@ -175,8 +187,9 @@ function ForcaContent({
     guessed.has(stripAccents(char).toLowerCase());
 
   const allRevealed = letterIndexes.every((i) => revealed(chars[i]));
-  const gameOver = mode === 'normal' && lives <= 0;
-  const isOver = ended || allRevealed || gameOver;
+  // No fim de jogo (vitória, derrota ou palavra inteira revelada) a resposta
+  // fica totalmente à mostra.
+  const isOver = ended || allRevealed || lost;
 
   const handlePress = (letter: string) => {
     if (isOver) return;
@@ -202,6 +215,7 @@ function ForcaContent({
         nextGuessed.has(stripAccents(chars[i]).toLowerCase())
       );
       if (wonNow) {
+        // Vitória: encerra pela tela comemorativa do GameShell.
         setEnded(true);
         setTimeout(() => complete(scoreRef.current), 600);
       }
@@ -214,11 +228,23 @@ function ForcaContent({
       const nextLives = lives - 1;
       setLives(nextLives);
       if (nextLives <= 0) {
-        setEnded(true);
-        setTimeout(() => complete(scoreRef.current), 600);
+        // Derrota: fim de jogo sem comemoração. A tela de game over segura a
+        // resposta à vista até o aluno escolher recomeçar ou sair.
+        setLost(true);
       }
     }
   };
+
+  if (lost) {
+    return (
+      <ForcaGameOver
+        answer={answer}
+        isHighContrast={isHighContrast}
+        onRestart={onRestart}
+        onExit={onExit}
+      />
+    );
+  }
 
   const boxClass = cn(
     'inline-flex items-center justify-center !p-0 leading-none uppercase',
@@ -300,12 +326,6 @@ function ForcaContent({
         })}
       </div>
 
-      {gameOver && !allRevealed && (
-        <p className={cn('text-lg font-bold', isHighContrast ? 'text-black' : 'text-red-600')}>
-          Fim de jogo! A resposta era revelada acima.
-        </p>
-      )}
-
       <GameFooterBar isFixedFooter={isFixedFooter} isHighContrast={isHighContrast}>
         <VirtualKeyboard
           onPress={handlePress}
@@ -314,6 +334,51 @@ function ForcaContent({
           isLousa={isLousa}
         />
       </GameFooterBar>
+    </div>
+  );
+}
+
+// Tela de fim de jogo (derrota) exclusiva da Forca. Diferente da tela de
+// vitória do GameShell: sem comemoração, mostra a resposta correta e fica
+// visível até o aluno escolher recomeçar ou voltar ao menu.
+function ForcaGameOver({
+  answer,
+  isHighContrast,
+  onRestart,
+  onExit,
+}: {
+  answer: string;
+  isHighContrast: boolean;
+  onRestart: () => void;
+  onExit?: () => void;
+}) {
+  return (
+    <div className="flex-1 flex flex-col items-center justify-center gap-6 p-6 text-center animate-pop-in">
+      <div className="text-6xl">💔</div>
+      <h2 className={cn('text-3xl md:text-4xl font-bold', isHighContrast ? 'text-black' : 'text-red-600')}>
+        Fim de jogo
+      </h2>
+      <p className={cn('text-lg', isHighContrast ? 'text-black' : 'text-gray-600')}>
+        As vidas acabaram. A resposta correta era:
+      </p>
+      <p
+        className={cn(
+          'text-2xl md:text-3xl font-bold uppercase break-words',
+          isHighContrast ? 'text-black' : 'text-brand-600'
+        )}
+      >
+        {answer}
+      </p>
+      <div className="flex flex-wrap gap-3 justify-center">
+        <GameButton variant="primary" highContrast={isHighContrast} size="lg" onClick={onRestart}>
+          Jogar Novamente
+        </GameButton>
+        {onExit && (
+          <GameButton variant="ghost" highContrast={isHighContrast} size="lg" onClick={onExit}>
+            Voltar ao Menu
+          </GameButton>
+        )}
+      </div>
     </div>
   );
 }
