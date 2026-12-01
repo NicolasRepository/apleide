@@ -4,7 +4,6 @@ import { useMemo, useRef, useState } from 'react';
 import type { GameProps, LotoleituraWord } from '@/lib/types';
 import { GameShell } from '@/components/GameUI';
 import { MemoriaLotoleituraSelectScreen, type MemoriaCount } from './MemoriaLotoleituraSelectScreen';
-import { useLotoleituraWords } from '@/hooks/use-games';
 import { shuffle } from '@/lib/game-utils';
 import { playSound } from '@/lib/audio';
 import { cn } from '@/lib/utils';
@@ -20,11 +19,21 @@ interface MemoryCard {
 
 const POINTS_PER_PAIR = 10;
 
-export function MemoriaLotoleitura({ game, onScore, onComplete, onExit }: GameProps) {
-  const [count, setCount] = useState<MemoriaCount | null>(null);
+interface MemoriaRound {
+  count: MemoriaCount;
+  words: LotoleituraWord[];
+}
 
-  if (count === null) {
-    return <MemoriaLotoleituraSelectScreen onSelect={setCount} onExit={onExit} />;
+export function MemoriaLotoleitura({ game, onScore, onComplete, onExit }: GameProps) {
+  const [round, setRound] = useState<MemoriaRound | null>(null);
+
+  if (round === null) {
+    return (
+      <MemoriaLotoleituraSelectScreen
+        onSelect={(count, words) => setRound({ count, words })}
+        onExit={onExit}
+      />
+    );
   }
 
   return (
@@ -34,11 +43,12 @@ export function MemoriaLotoleitura({ game, onScore, onComplete, onExit }: GamePr
       onScore={onScore}
       onComplete={onComplete}
       onExit={onExit}
-      extraCompleteAction={{ label: 'Jogar Novamente', onClick: () => setCount(null) }}
+      extraCompleteAction={{ label: 'Escolher quantidade', onClick: () => setRound(null) }}
     >
       {({ isHighContrast, isFixedFooter, isLousa, addScore, complete }) => (
         <MemoriaContent
-          count={count}
+          count={round.count}
+          words={round.words}
           isHighContrast={isHighContrast}
           isFixedFooter={isFixedFooter}
           isLousa={isLousa}
@@ -62,6 +72,7 @@ function buildDeck(words: LotoleituraWord[], count: number): MemoryCard[] {
 
 function MemoriaContent({
   count,
+  words,
   isHighContrast,
   isFixedFooter,
   isLousa,
@@ -69,17 +80,16 @@ function MemoriaContent({
   complete,
 }: {
   count: MemoriaCount;
+  words: LotoleituraWord[];
   isHighContrast: boolean;
   isFixedFooter: boolean;
   isLousa: boolean;
   addScore: (p: number) => void;
   complete: (s: number) => void;
 }) {
-  const { words, loading } = useLotoleituraWords();
-
-  // Monta o baralho uma única vez por partida (após os dados chegarem).
-  // A lista de words já vem embaralhada do hook; slice garante o recorte.
-  const deck = useMemo(() => (loading ? [] : buildDeck(words, count)), [loading, words, count]);
+  // As palavras já chegam buscadas e embaralhadas da tela de seleção; aqui só
+  // montamos o baralho uma vez por partida. buildDeck faz o slice pela quantidade.
+  const deck = useMemo(() => buildDeck(words, count), [words, count]);
   const actualPairs = useMemo(() => Math.min(words.length, count), [words.length, count]);
 
   const [flipped, setFlipped] = useState<string[]>([]); // ids das cartas viradas (máx 2)
@@ -88,7 +98,7 @@ function MemoriaContent({
   const scoreRef = useRef(0);
 
   const handleFlip = (card: MemoryCard) => {
-    if (loading || locked) return;
+    if (locked) return;
     if (matched.has(card.wordId)) return;
     if (flipped.includes(card.id)) return;
     if (flipped.length === 2) return;
@@ -138,14 +148,6 @@ function MemoriaContent({
 
   const cardSizeClass = isLousa ? 'h-28 w-28 md:h-32 md:w-32' : 'h-20 w-20 md:h-24 md:w-24';
 
-  if (loading) {
-    return (
-      <div className="flex min-h-[40vh] items-center justify-center p-8">
-        <p className="text-gray-500">Carregando cartas...</p>
-      </div>
-    );
-  }
-
   return (
     <div className={cn('flex flex-col items-center gap-6 p-4 md:p-8', isFixedFooter && 'pb-40 md:pb-48')}>
       {actualPairs < count && (
@@ -163,7 +165,7 @@ function MemoriaContent({
             <button
               key={card.id}
               onClick={() => handleFlip(card)}
-              disabled={loading || isMatched}
+              disabled={isMatched}
               aria-label={isFaceUp ? (card.kind === 'name' ? card.word.word : `Imagem de ${card.word.word}`) : 'Carta virada'}
               className={cn(
                 'flex items-center justify-center rounded-2xl border-2 p-1 transition-all duration-200 shadow-sm',
