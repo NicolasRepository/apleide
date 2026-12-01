@@ -73,7 +73,8 @@ export type GameType =
   | 'lotoleitura_vogais'
   | 'lotoleitura_consoantes'
   | 'lotoleitura_completa'
-  | 'forca';
+  | 'forca'
+  | 'memoria_lotoleitura';
 
 export interface LotoleituraWord {
   id: string;
