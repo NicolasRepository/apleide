@@ -54,7 +54,7 @@ RETURNS TRIGGER AS $$
 BEGIN
   UPDATE public.profiles
   SET email     = NEW.email,
-      full_name = COALESCE(NEW.raw_user_meta_data->>'full_name', public.profiles.full_name)
+      full_name = COALESCE(NEW.raw_user_meta_data->>'full_name', full_name)
   WHERE id = NEW.id;
   RETURN NEW;
 END;
