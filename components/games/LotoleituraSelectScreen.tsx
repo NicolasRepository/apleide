@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import { useLotoleituraWords } from '@/hooks/use-games';
 import type { LotoleituraWord } from '@/lib/types';
 import { GameButton } from '@/components/GameUI';
+import { ImageGridSkeleton } from '@/components/ui/page-skeletons';
 import { Search } from 'lucide-react';
 
 interface Props {
@@ -62,7 +63,7 @@ export function LotoleituraSelectScreen({ onSelect, onExit }: Props) {
         </div>
 
         {loading ? (
-          <p className="text-center text-gray-400">Carregando imagens...</p>
+          <ImageGridSkeleton />
         ) : filteredWords.length === 0 ? (
           <p className="text-center text-gray-400">
             {words.length === 0 ? 'Nenhuma imagem cadastrada ainda.' : 'Nenhuma imagem encontrada.'}

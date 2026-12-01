@@ -8,6 +8,8 @@ import { Navbar } from '@/components/site/Navbar';
 import { Footer } from '@/components/site/Footer';
 import { Card } from '@/components/ui/card';
 import { resolveIcon } from '@/lib/icon-map';
+import { Skeleton } from '@/components/ui/skeleton';
+import { GameCardGridSkeleton } from '@/components/ui/page-skeletons';
 import type { GameRecord } from '@/lib/types';
 import { Play, Sparkles, Music, ImageIcon, Search, Lock } from 'lucide-react';
 
@@ -40,8 +42,19 @@ export function DashboardClient({ games, songsCount, lotoWordsCount, loadError =
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-white">
-        <div className="animate-pulse text-brand-500 font-semibold text-lg">Carregando...</div>
+      <div className="min-h-screen flex flex-col bg-gradient-to-b from-brand-50/50 to-white">
+        <Navbar />
+        <main className="flex-1 mx-auto max-w-7xl w-full px-4 py-8 md:px-6 md:py-12">
+          <div className="mb-8">
+            <Skeleton className="h-10 w-72 mb-3" />
+            <Skeleton className="h-5 w-96" />
+          </div>
+          <div className="mb-8 max-w-md">
+            <Skeleton className="h-11 w-full rounded-xl" />
+          </div>
+          <GameCardGridSkeleton />
+        </main>
+        <Footer />
       </div>
     );
   }

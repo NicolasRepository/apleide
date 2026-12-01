@@ -5,6 +5,7 @@ import { useRouter, useParams } from 'next/navigation';
 import { useAuth } from '@/lib/auth-context';
 import { useGameBySlug } from '@/hooks/use-games';
 import { getGameComponent } from '@/lib/game-registry';
+import { GameLoadingSkeleton } from '@/components/ui/page-skeletons';
 
 export default function PlayGamePage() {
   const router = useRouter();
@@ -38,11 +39,7 @@ export default function PlayGamePage() {
   }, [router]);
 
   if (authLoading || gameLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-white">
-        <div className="animate-pulse text-brand-500 font-semibold text-lg">Carregando jogo...</div>
-      </div>
-    );
+    return <GameLoadingSkeleton />;
   }
 
   if (!user) {
