@@ -1,6 +1,8 @@
 'use client';
 
+import { useMemo } from 'react';
 import { useLotoleituraWords } from '@/hooks/use-games';
+import { useImagePreload } from '@/hooks/use-image-preload';
 import { GameButton } from '@/components/GameUI';
 import type { LotoleituraWord } from '@/lib/types';
 
@@ -19,6 +21,12 @@ export function MemoriaLotoleituraSelectScreen({ onSelect, onExit }: Props) {
   const { words, loading } = useLotoleituraWords();
   const available = words.length;
 
+  // Pré-carrega todas as imagens para manter uma única tela de carregamento até
+  // que os dados cheguem E as imagens estejam decodificadas.
+  const imageUrls = useMemo(() => words.map((w) => w.image_url), [words]);
+  const { ready } = useImagePreload(imageUrls);
+  const isLoading = loading || !ready;
+
   return (
     <div className="min-h-screen flex flex-col items-center justify-center gap-8 p-6 bg-gradient-to-b from-brand-50 to-white relative">
       {onExit && (
@@ -35,7 +43,7 @@ export function MemoriaLotoleituraSelectScreen({ onSelect, onExit }: Props) {
 
       <h1 className="text-2xl md:text-3xl font-bold text-gray-900 text-center">Quantas imagens você quer jogar?</h1>
 
-      {loading ? (
+      {isLoading ? (
         <p className="text-gray-500">Carregando imagens...</p>
       ) : (
         <>
