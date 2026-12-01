@@ -54,7 +54,17 @@ Todos os commits devem usar a seguinte identidade:
 - `user.name = NicolasRepository`
 - `user.email = nicolasalmeidafaria@gmail.com`
 
-Essa identidade já está configurada localmente no repositório. Não a altere.
+**NÃO assuma que essa identidade já está configurada.** SEMPRE CONFERIR SE ESTÁ
+CONFIGURADO antes de commitar: verifique com `git config user.name` e
+`git config user.email` e compare com os valores acima. Se qualquer um divergir,
+configure-o localmente no repositório antes do commit:
+
+```bash
+git config user.name "NicolasRepository"
+git config user.email "nicolasalmeidafaria@gmail.com"
+```
+
+Confirme também que tanto o autor quanto o committer dos commits usam essa identidade.
 Mantenha commits pequenos, atômicos e com mensagens claras.
 
 ## 4. Manual / Fora de escopo
