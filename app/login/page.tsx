@@ -113,7 +113,13 @@ export default function LoginPage() {
               </Button>
             </form>
 
-            <p className="text-center text-sm text-gray-500 mt-6">
+            <p className="text-center text-sm text-gray-500 mt-4">
+              <Link href="/recuperar-senha" className="font-semibold text-brand-600 hover:text-brand-700">
+                Esqueceu a senha?
+              </Link>
+            </p>
+
+            <p className="text-center text-sm text-gray-500 mt-2">
               Não tem uma conta?{' '}
               <Link href="/cadastro" className="font-semibold text-brand-600 hover:text-brand-700">
                 Cadastre-se grátis
