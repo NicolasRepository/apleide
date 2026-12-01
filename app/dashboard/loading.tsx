@@ -1,9 +1,10 @@
 import { Skeleton } from '@/components/ui/skeleton';
 import { GameCardGridSkeleton } from '@/components/ui/page-skeletons';
 
-// Exibido pelo App Router enquanto o componente de servidor do dashboard
-// (app/dashboard/page.tsx) busca o catálogo de jogos. Mantido como JSX puro,
-// sem 'use client' nem hooks de cliente.
+// Fallback de navegação do App Router para a rota /dashboard, exibido
+// enquanto o segmento é carregado. Mantido como JSX puro, sem 'use client'
+// nem hooks de cliente. O carregamento do catálogo em si acontece no cliente
+// (app/dashboard/page.tsx) e reutiliza o mesmo skeleton em DashboardClient.
 export default function DashboardLoading() {
   return (
     <div className="min-h-screen flex flex-col bg-gradient-to-b from-brand-50/50 to-white">
