@@ -7,6 +7,7 @@ import { Navbar } from '@/components/site/Navbar';
 import { Footer } from '@/components/site/Footer';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { ProfileSkeleton } from '@/components/ui/page-skeletons';
 import { Trophy, Gamepad2, Calendar, Sparkles } from 'lucide-react';
 
 interface ProgressEntry {
@@ -41,8 +42,12 @@ export default function PerfilPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-white">
-        <div className="animate-pulse text-brand-500 font-semibold text-lg">Carregando...</div>
+      <div className="min-h-screen flex flex-col bg-gradient-to-b from-brand-50/50 to-white">
+        <Navbar />
+        <main className="flex-1 mx-auto max-w-4xl w-full px-4 py-8 md:px-6 md:py-12">
+          <ProfileSkeleton />
+        </main>
+        <Footer />
       </div>
     );
   }
