@@ -10,12 +10,12 @@ export function Footer() {
           <div className="flex items-center gap-2">
             <Image
             src={logo}
-            alt="AprendePlay"
+            alt="Apleide"
             className="h-10 w-10 object-contain"
             priority
             />
             <span className="text-lg font-bold text-gray-900">
-              Aprende<span className="text-brand-500">Play</span>
+              Ap<span className="text-brand-500">leide</span>
             </span>
           </div>
 
@@ -26,7 +26,7 @@ export function Footer() {
             <Link href="/dashboard" className="hover:text-brand-600 transition-colors">
               Jogos
             </Link>
-            <span className="text-gray-400">© 2026 Aprende Play</span>
+            <span className="text-gray-400">© 2026 Apleide</span>
           </div>
         </div>
       </div>
