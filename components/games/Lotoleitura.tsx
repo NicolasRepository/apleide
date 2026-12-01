@@ -94,6 +94,14 @@ function LotoleituraContent({
 
   const handleBackspace = () => setTyped((prev) => prev.slice(0, -1));
 
+  // Caixa quadrada com centralização em ambos os eixos. Sobrescreve o padding
+  // grande do size='lg' (p-6) do GameTextBox, que desalinhava o glifo único,
+  // especialmente no modo lousa em telas largas. Dimensões maiores na lousa.
+  const boxClass = cn(
+    'inline-flex items-center justify-center !p-0 leading-none',
+    isLousa ? 'h-16 w-16 md:h-20 md:w-20' : 'h-12 w-12 md:h-14 md:w-14'
+  );
+
   return (
     <div className={cn('flex flex-col items-center gap-8 p-4 md:p-8', isFixedFooter && 'pb-40 md:pb-48')}>
       <img
@@ -113,7 +121,7 @@ function LotoleituraContent({
                 key={i}
                 highContrast={isHighContrast}
                 size={isLousa ? 'lg' : 'md'}
-                className="w-12 md:w-14 text-center"
+                className={boxClass}
               >
                 {m.char.toUpperCase()}
               </GameTextBox>
@@ -127,7 +135,7 @@ function LotoleituraContent({
               highContrast={isHighContrast}
               size={isLousa ? 'lg' : 'md'}
               variant={letter ? 'success' : 'highlight'}
-              className={cn('w-12 md:w-14 text-center', shakeIndex === i && 'animate-bounce')}
+              className={cn(boxClass, shakeIndex === i && 'animate-bounce')}
             >
               {letter ? letter.toUpperCase() : ''}
             </GameTextBox>
