@@ -12,7 +12,25 @@ import { cn } from '@/lib/utils';
 
 export function TextoFatiado({ game, onScore, onComplete, onExit }: GameProps) {
   const [song, setSong] = useState<Song | null>(null);
-  if (!song) return <SongSelectScreen onSelect={setSong} onExit={onExit} />;
+  const [pool, setPool] = useState<Song[]>([]);
+
+  if (!song) {
+    return (
+      <SongSelectScreen
+        onSelect={(s, songs) => {
+          setPool(songs);
+          setSong(s);
+        }}
+        onExit={onExit}
+      />
+    );
+  }
+
+  const drawNewSong = () => {
+    if (!pool.length) return;
+    const options = pool.length > 1 ? pool.filter((s) => s.id !== song.id) : pool;
+    setSong(options[Math.floor(Math.random() * options.length)]);
+  };
 
   return (
     <GameShell
@@ -22,6 +40,7 @@ export function TextoFatiado({ game, onScore, onComplete, onExit }: GameProps) {
       onComplete={onComplete}
       onExit={onExit}
       extraCompleteAction={{ label: 'Escolher Outra Música', onClick: () => setSong(null) }}
+      replayNewAction={{ label: 'Sortear outra música', onReplayNew: drawNewSong }}
     >
       {({ isHighContrast, isFixedFooter, isLousa, addScore, complete, settings }) => (
         <FatiadoLoader
