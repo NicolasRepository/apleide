@@ -14,6 +14,10 @@ interface GameShellProps {
   onScore?: (score: number) => void;
   onComplete?: (finalScore: number) => void;
   extraCompleteAction?: { label: string; onClick: () => void }; // NOVO
+  // Ação "jogar novamente com conteúdo sorteado": o jogo sorteia um novo
+  // conteúdo (palavra/imagem/música). O GameShell cuida de sair da tela de
+  // conclusão e zerar a pontuação antes de chamar onReplayNew.
+  replayNewAction?: { label: string; onReplayNew: () => void };
   children: (props: {
     settings: AccessibilitySettings;
     score: number;
@@ -33,6 +37,7 @@ export function GameShell({
   onScore,
   onComplete,
   extraCompleteAction,
+  replayNewAction,
   children,
 }: GameShellProps) {
   const [settings, setSettings] = useState<AccessibilitySettings>(DEFAULT_ACCESSIBILITY);
@@ -68,6 +73,15 @@ export function GameShell({
     setResetKey((k) => k + 1);
   }, []);
 
+  // Sai da tela de conclusão e zera o estado interno, depois pede ao jogo um
+  // novo conteúdo sorteado. Assim cada jogo só precisa fornecer o sorteio.
+  const handleReplayNew = useCallback(() => {
+    setFinished(false);
+    setScore(0);
+    setResetKey((k) => k + 1);
+    replayNewAction?.onReplayNew();
+  }, [replayNewAction]);
+
   const isHighContrast = settings.visualMode === 'alto_contraste';
   const isFixedFooter = settings.layoutMode === 'rodape_fixo';
   const isLousa = settings.deviceMode === 'lousa';
@@ -81,6 +95,7 @@ export function GameShell({
           onPlayAgain={handlePlayAgain}
           onExit={onExit}
           extraAction={extraCompleteAction}
+          replayNewAction={replayNewAction ? { label: replayNewAction.label, onClick: handleReplayNew } : undefined}
         />
       ) : (
         <div key={resetKey}>
