@@ -167,10 +167,9 @@ export default function PerfilPage() {
               <AlertDialogHeader>
                 <AlertDialogTitle>Apagar a sua conta?</AlertDialogTitle>
                 <AlertDialogDescription>
-                  Esta ação é permanente e remove a sua conta e todos os seus dados.
-                  Por segurança, a exclusão é confirmada por e-mail: enviaremos uma
-                  mensagem de confirmação para <strong>{profile?.email}</strong> e a
-                  remoção da conta segue a etapa de confirmação por e-mail. Esta ação
+                  Esta ação é permanente e, ao confirmar, remove imediatamente a
+                  conta de <strong>{profile?.email}</strong> e todos os seus dados.
+                  Não enviamos e-mail de confirmação: a exclusão acontece agora e
                   não pode ser desfeita.
                 </AlertDialogDescription>
               </AlertDialogHeader>
