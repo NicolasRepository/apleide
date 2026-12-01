@@ -11,9 +11,27 @@ import { GameLineSkeleton } from '@/components/ui/page-skeletons';
 
 export function FatiadoELacunado({ game, onScore, onComplete, onExit }: GameProps) {
   const [song, setSong] = useState<Song | null>(null);
+  const [pool, setPool] = useState<Song[]>([]);
   const [phase, setPhase] = useState<'ordering' | 'filling'>('ordering');
 
-  if (!song) return <SongSelectScreen onSelect={setSong} onExit={onExit} />;
+  if (!song) {
+    return (
+      <SongSelectScreen
+        onSelect={(s, songs) => {
+          setPool(songs);
+          setSong(s);
+        }}
+        onExit={onExit}
+      />
+    );
+  }
+
+  const drawNewSong = () => {
+    if (!pool.length) return;
+    const options = pool.length > 1 ? pool.filter((s) => s.id !== song.id) : pool;
+    setSong(options[Math.floor(Math.random() * options.length)]);
+    setPhase('ordering');
+  };
 
   return (
     <GameShell
@@ -26,6 +44,7 @@ export function FatiadoELacunado({ game, onScore, onComplete, onExit }: GameProp
         label: 'Escolher Outra Música',
         onClick: () => { setSong(null); setPhase('ordering'); },
       }}
+      replayNewAction={{ label: 'Sortear outra música', onReplayNew: drawNewSong }}
     >
       {({ isHighContrast, isFixedFooter, isLousa, addScore, complete, settings }) => (
         <Loader

@@ -13,8 +13,26 @@ type LotoMode = 'lotoleitura_vogais' | 'lotoleitura_consoantes' | 'lotoleitura_c
 export function Lotoleitura({ game, onScore, onComplete, onExit }: GameProps) {
   const mode = game.game_type as LotoMode;
   const [word, setWord] = useState<LotoleituraWord | null>(null);
+  const [pool, setPool] = useState<LotoleituraWord[]>([]);
 
-  if (!word) return <LotoleituraSelectScreen onSelect={setWord} onExit={onExit} />;
+  if (!word) {
+    return (
+      <LotoleituraSelectScreen
+        onSelect={(w, words) => {
+          setPool(words);
+          setWord(w);
+        }}
+        onExit={onExit}
+      />
+    );
+  }
+
+  // Sorteia uma nova imagem da mesma lista; tenta evitar repetir a atual.
+  const drawNewWord = () => {
+    if (!pool.length) return;
+    const options = pool.length > 1 ? pool.filter((w) => w.id !== word.id) : pool;
+    setWord(options[Math.floor(Math.random() * options.length)]);
+  };
 
   return (
     <GameShell
@@ -24,6 +42,7 @@ export function Lotoleitura({ game, onScore, onComplete, onExit }: GameProps) {
       onComplete={onComplete}
       onExit={onExit}
       extraCompleteAction={{ label: 'Escolher Outra Imagem', onClick: () => setWord(null) }}
+      replayNewAction={{ label: 'Sortear outra imagem', onReplayNew: drawNewWord }}
     >
       {({ isHighContrast, isFixedFooter, isLousa, addScore, complete }) => (
         <LotoleituraContent

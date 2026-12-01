@@ -26,15 +26,26 @@ interface MemoriaRound {
 
 export function MemoriaLotoleitura({ game, onScore, onComplete, onExit }: GameProps) {
   const [round, setRound] = useState<MemoriaRound | null>(null);
+  const [pool, setPool] = useState<LotoleituraWord[]>([]);
 
   if (round === null) {
     return (
       <MemoriaLotoleituraSelectScreen
-        onSelect={(count, words) => setRound({ count, words })}
+        onSelect={(count, words) => {
+          setPool(words);
+          setRound({ count, words: shuffle(words) });
+        }}
         onExit={onExit}
       />
     );
   }
+
+  // Sorteia um novo conjunto de imagens da mesma quantidade, reembaralhando a
+  // lista completa para que buildDeck fatie um recorte diferente.
+  const drawNewSet = () => {
+    if (!pool.length) return;
+    setRound({ count: round.count, words: shuffle(pool) });
+  };
 
   return (
     <GameShell
@@ -44,6 +55,7 @@ export function MemoriaLotoleitura({ game, onScore, onComplete, onExit }: GamePr
       onComplete={onComplete}
       onExit={onExit}
       extraCompleteAction={{ label: 'Escolher quantidade', onClick: () => setRound(null) }}
+      replayNewAction={{ label: 'Sortear novas imagens', onReplayNew: drawNewSet }}
     >
       {({ isHighContrast, isFixedFooter, isLousa, addScore, complete }) => (
         <MemoriaContent
