@@ -27,7 +27,8 @@ gerenciam usuários e acompanham o progresso.
 - `lib/` — contexto de autenticação, utilitários, tipos e integração com Supabase (`lib/supabase/`)
 - `hooks/` — hooks React (ex.: `use-games.ts`)
 - `supabase/` — schema e migrações do banco
-- `audios/` — assets de áudio de feedback
+- `audios/` — assets de áudio de origem (feedback); os arquivos servidos ao navegador em tempo de execução ficam em `public/sounds/`
+- `public/` — arquivos estáticos servidos pelo Next.js; `public/sounds/` contém os mp3s de feedback referenciados por `lib/audio.ts` como `/sounds/*.mp3`
 
 ## Desenvolvimento
 
