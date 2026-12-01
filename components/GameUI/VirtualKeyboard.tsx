@@ -20,14 +20,14 @@ export function VirtualKeyboard({ onPress, onBackspace, isHighContrast, isLousa 
   return (
     <div className="flex flex-col items-center gap-2 w-full">
       {ROWS.map((row, i) => (
-        <div key={i} className="flex gap-1.5 md:gap-2">
+        <div key={i} className="flex gap-1 sm:gap-1.5 md:gap-2">
           {row.map((letter) => (
             <GameButton
               key={letter}
               variant="secondary"
               size={isLousa ? 'lg' : 'sm'}
               highContrast={isHighContrast}
-              className="w-8 md:w-11 px-0"
+              className="w-7 sm:w-8 md:w-11 px-0"
               silentClick
               onClick={() => onPress(letter)}
             >

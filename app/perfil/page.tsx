@@ -1,44 +1,76 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/auth-context';
+import { supabase } from '@/lib/supabase/client';
 import { Navbar } from '@/components/site/Navbar';
 import { Footer } from '@/components/site/Footer';
 import { Card } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
 import { ProfileSkeleton } from '@/components/ui/page-skeletons';
-import { Trophy, Gamepad2, Calendar, Sparkles } from 'lucide-react';
+import { toast } from 'sonner';
+import { Sparkles, User, Mail, KeyRound, ChevronRight, Trash2 } from 'lucide-react';
 
-interface ProgressEntry {
-  id: string;
-  game_id: string;
-  score: number;
-  completed: boolean;
-  played_at: string;
-  games: { id: string; title: string; slug: string } | null;
-}
+const configOptions = [
+  {
+    href: '/perfil/nome',
+    icon: User,
+    title: 'Alterar nome',
+    description: 'Atualize o nome exibido no seu perfil.',
+  },
+  {
+    href: '/perfil/email',
+    icon: Mail,
+    title: 'Trocar email',
+    description: 'Altere o email associado à sua conta.',
+  },
+  {
+    href: '/perfil/senha',
+    icon: KeyRound,
+    title: 'Redefinir senha',
+    description: 'Defina uma nova senha de acesso.',
+  },
+];
 
 export default function PerfilPage() {
   const router = useRouter();
   const { user, profile, loading, signOut } = useAuth();
-  const [progress, setProgress] = useState<ProgressEntry[]>([]);
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
     if (!loading && !user) router.push('/login');
   }, [user, loading, router]);
 
-  useEffect(() => {
-    if (!user) return;
-    const fetchProgress = async () => {
-      const res = await fetch('/api/me');
-      if (res.ok) {
-        const data = await res.json();
-        setProgress(data.progress ?? []);
-      }
-    };
-    fetchProgress();
-  }, [user]);
+  const handleDeleteAccount = async () => {
+    setDeleting(true);
+    const { data: { session } } = await supabase.auth.getSession();
+    const res = await fetch('/api/me/delete', {
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${session?.access_token ?? ''}` },
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok) {
+      toast.success('Conta apagada');
+      await signOut();
+      router.push('/');
+    } else {
+      setDeleting(false);
+      toast.error(data?.error ?? 'Erro ao apagar a conta');
+    }
+  };
 
   if (loading) {
     return (
@@ -53,9 +85,6 @@ export default function PerfilPage() {
   }
 
   if (!user) return null;
-
-  const totalScore = progress.reduce((sum, p) => sum + p.score, 0);
-  const gamesPlayed = progress.length;
 
   return (
     <div className="min-h-screen flex flex-col bg-gradient-to-b from-brand-50/50 to-white">
@@ -90,73 +119,76 @@ export default function PerfilPage() {
           </div>
         </Card>
 
-        {/* Stats */}
-        <div className="grid grid-cols-2 gap-4 mb-8">
-          <Card className="p-5 border-2 border-brand-100">
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-100 text-brand-600">
-                <Trophy className="h-5 w-5" />
-              </div>
-              <div>
-                <p className="text-2xl font-bold text-gray-900">{totalScore}</p>
-                <p className="text-xs text-gray-500">Pontos totais</p>
-              </div>
-            </div>
-          </Card>
-          <Card className="p-5 border-2 border-brand-100">
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-100 text-brand-600">
-                <Gamepad2 className="h-5 w-5" />
-              </div>
-              <div>
-                <p className="text-2xl font-bold text-gray-900">{gamesPlayed}</p>
-                <p className="text-xs text-gray-500">Jogos jogados</p>
-              </div>
-            </div>
-          </Card>
+        {/* Account settings */}
+        <h2 className="text-xl font-bold text-gray-900 mb-4">Configurações da conta</h2>
+        <div className="space-y-3">
+          {configOptions.map((option) => {
+            const Icon = option.icon;
+            return (
+              <Link key={option.href} href={option.href} className="block">
+                <Card className="p-4 border-2 border-brand-100 flex items-center justify-between transition-colors hover:border-brand-300 hover:bg-brand-50">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-100 text-brand-600">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <p className="font-semibold text-gray-900">{option.title}</p>
+                      <p className="text-xs text-gray-500">{option.description}</p>
+                    </div>
+                  </div>
+                  <ChevronRight className="h-5 w-5 text-brand-400" />
+                </Card>
+              </Link>
+            );
+          })}
         </div>
 
-        {/* History */}
-        <h2 className="text-xl font-bold text-gray-900 mb-4">Histórico de Jogos</h2>
-        {progress.length > 0 ? (
-          <div className="space-y-2">
-            {progress.map((entry) => (
-              <Card key={entry.id} className="p-4 border-2 border-brand-100 flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-50 text-brand-600">
-                    <Gamepad2 className="h-4 w-4" />
-                  </div>
-                  <div>
-                    <p className="font-semibold text-gray-900">{entry.games?.title ?? 'Jogo'}</p>
-                    <p className="text-xs text-gray-500 flex items-center gap-1">
-                      <Calendar className="h-3 w-3" />
-                      {new Date(entry.played_at).toLocaleDateString('pt-BR')}
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-2">
-                  {entry.completed && (
-                    <span className="rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-700">
-                      Concluído
-                    </span>
-                  )}
-                  <span className="font-bold text-brand-600">{entry.score} pts</span>
-                </div>
-              </Card>
-            ))}
+        {/* Danger zone */}
+        <h2 className="text-xl font-bold text-gray-900 mt-10 mb-4">Zona de risco</h2>
+        <Card className="p-4 border-2 border-red-100 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-red-100 text-red-600">
+              <Trash2 className="h-5 w-5" />
+            </div>
+            <div>
+              <p className="font-semibold text-gray-900">Apagar minha conta</p>
+              <p className="text-xs text-gray-500">
+                Remove a sua conta e todos os seus dados de forma permanente.
+              </p>
+            </div>
           </div>
-        ) : (
-          <div className="text-center py-12 text-gray-500">
-            <Gamepad2 className="h-12 w-12 mx-auto mb-3 text-brand-200" />
-            <p>Você ainda não jogou nenhum jogo.</p>
-            <Button
-              className="mt-4 bg-brand-500 hover:bg-brand-600 text-white"
-              onClick={() => router.push('/dashboard')}
-            >
-              Explorar Jogos
-            </Button>
-          </div>
-        )}
+          <AlertDialog>
+            <AlertDialogTrigger asChild>
+              <Button variant="destructive" disabled={deleting}>
+                Apagar minha conta
+              </Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Apagar a sua conta?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  Esta ação é permanente e, ao confirmar, remove imediatamente a
+                  conta de <strong>{profile?.email}</strong> e todos os seus dados.
+                  Não enviamos e-mail de confirmação: a exclusão acontece agora e
+                  não pode ser desfeita.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel disabled={deleting}>Cancelar</AlertDialogCancel>
+                <AlertDialogAction
+                  className={buttonVariants({ variant: 'destructive' })}
+                  disabled={deleting}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleDeleteAccount();
+                  }}
+                >
+                  Apagar minha conta
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+        </Card>
       </main>
 
       <Footer />
