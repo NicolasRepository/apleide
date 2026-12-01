@@ -72,7 +72,8 @@ export type GameType =
   | 'fatiado_lacunado'
   | 'lotoleitura_vogais'
   | 'lotoleitura_consoantes'
-  | 'lotoleitura_completa';
+  | 'lotoleitura_completa'
+  | 'forca';
 
 export interface LotoleituraWord {
   id: string;
