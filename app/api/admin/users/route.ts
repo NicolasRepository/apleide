@@ -11,7 +11,7 @@ export async function GET(request: Request) {
   const admin = createSupabaseAdminClient();
   const { data, error } = await admin
     .from('profiles')
-    .select('id, email, full_name, role, created_at')
+    .select('id, email, full_name, role, account_status, requested_role, created_at')
     .order('created_at', { ascending: false });
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
