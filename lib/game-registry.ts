@@ -5,6 +5,7 @@ import { TextoLacunado } from '@/components/games/TextoLacunado';
 import { TextoFatiado } from '@/components/games/TextoFatiado';
 import { FatiadoELacunado } from '@/components/games/FatiadoELacunado';
 import { Lotoleitura } from '@/components/games/Lotoleitura';
+import { Forca } from '@/components/games/Forca';
 
 export const GAME_TYPE_COMPONENTS: Record<GameType, React.ComponentType<GameProps>> = {
   texto_lacunado: TextoLacunado,
@@ -13,6 +14,7 @@ export const GAME_TYPE_COMPONENTS: Record<GameType, React.ComponentType<GameProp
   lotoleitura_vogais: Lotoleitura,
   lotoleitura_consoantes: Lotoleitura,
   lotoleitura_completa: Lotoleitura,
+  forca: Forca,
 };
 
 export function getGameComponent(gameType: GameType): React.ComponentType<GameProps> | null {
