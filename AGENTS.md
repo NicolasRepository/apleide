@@ -1,0 +1,64 @@
+# AGENTS.md
+
+Guia para agentes e colaboradores que trabalham neste repositório.
+
+## 1. Escopo e descrição do projeto
+
+Apleide é uma plataforma educacional de jogos para alfabetização e ensino fundamental.
+A proposta é tornar o aprendizado divertido, com jogos pensados para professores e alunos
+e acessibilidade para lousas interativas.
+
+**Stack:**
+
+- **Next.js 13.5.1** (App Router) + **TypeScript** + **React 18**
+- **Supabase** como backend (autenticação e banco de dados PostgreSQL)
+- **Tailwind CSS** + **Radix UI / shadcn** na interface
+- Deploy via **Netlify** (`netlify.toml`, `@netlify/plugin-nextjs`)
+
+**Estrutura de pastas:**
+
+- `app/` — rotas do App Router (admin, api, cadastro, conteudo, dashboard, jogar/[slug], login, perfil, sobre, `layout.tsx`, `page.tsx`, `globals.css`)
+- `components/GameUI/` — chrome dos jogos; `GameShell` orquestra pontuação e conclusão
+- `components/games/` — implementações concretas dos jogos (TextoLacunado, TextoFatiado, FatiadoELacunado, Lotoleitura)
+- `components/site/` — Navbar, Footer e logo
+- `components/ui/` — primitivos shadcn
+- `lib/` — contexto de autenticação, utilitários, tipos e integração Supabase (`lib/supabase/`)
+- `hooks/` — hooks React (ex.: `use-games.ts`)
+- `supabase/` — schema e migrações do banco
+- `audios/` — assets de áudio de origem (feedback); os arquivos servidos ao navegador em tempo de execução ficam em `public/sounds/`
+- `public/` — arquivos estáticos servidos pelo Next.js; `public/sounds/` contém os mp3s de feedback referenciados por `lib/audio.ts` como `/sounds/*.mp3`
+
+A interface é escrita em português. Novos textos voltados ao usuário devem seguir o mesmo idioma.
+
+## 2. Fluxo de branches
+
+O projeto usa três tipos de branch:
+
+- **`main`** — produção. É o ambiente estável, publicado.
+- **`develop`** — testes. Integra as entregas antes de irem para produção.
+- **`issue/<nome>`** — uma branch por lote de trabalho (uma por "batch").
+
+Regras de ordem e integração:
+
+- A ordem de promoção é sempre: `issue/*` → `develop` → `main`.
+- Toda branch `issue/*` é criada **a partir de `develop`**.
+- **Não há commits diretos em `main` nem em `develop`.** Todo trabalho acontece em `issue/*`.
+- Ao concluir um lote, faça o merge da `issue/*` em `develop`.
+- O merge de `develop` em `main` só acontece **após a validação dos testes** e está fora do escopo
+  do trabalho automatizado (é feito manualmente).
+
+## 3. Convenção de identidade dos commits
+
+Todos os commits devem usar a seguinte identidade:
+
+- `user.name = NicolasRepository`
+- `user.email = nicolasalmeidafaria@gmail.com`
+
+Essa identidade já está configurada localmente no repositório. Não a altere.
+Mantenha commits pequenos, atômicos e com mensagens claras.
+
+## 4. Manual / Fora de escopo
+
+- **Confirmação de e-mail via Brevo:** a configuração do Brevo para confirmação de e-mail
+  **não está implementada** neste repositório. Ela precisa ser configurada manualmente
+  (credenciais, templates e integração) fora do código versionado aqui.

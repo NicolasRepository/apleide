@@ -1,5 +1,5 @@
 -- ============================================================
--- Aprende Play — Schema do Banco de Dados (Neon / PostgreSQL)
+-- Apleide — Schema do Banco de Dados (Neon / PostgreSQL)
 -- ============================================================
 -- Este arquivo documenta a modelagem completa do banco de dados.
 -- As tabelas são criadas via Supabase (que usa PostgreSQL por baixo).

@@ -5,7 +5,9 @@ import type { GameProps, Song, PlayLine, CorrectionMode } from '@/lib/types';
 import { GameShell, GameButton, GameTextBox, GameFooterBar } from '@/components/GameUI';
 import { SongSelectScreen } from './SongSelectScreen';
 import { useSongLinesWithGaps } from '@/hooks/use-games';
+import { GameLineSkeleton } from '@/components/ui/page-skeletons';
 import { shuffle, blankOutWord } from '@/lib/game-utils';
+import { playSound } from '@/lib/audio';
 import { cn } from '@/lib/utils';
 
 export function TextoFatiado({ game, onScore, onComplete, onExit }: GameProps) {
@@ -38,7 +40,7 @@ export function TextoFatiado({ game, onScore, onComplete, onExit }: GameProps) {
 
 function FatiadoLoader(props: Omit<Parameters<typeof FatiadoContent>[0], 'lines'> & { songId: string }) {
   const { playLines, loading } = useSongLinesWithGaps(props.songId);
-  if (loading) return <p className="p-6 text-center">Carregando música...</p>;
+  if (loading) return <GameLineSkeleton />;
   if (!playLines.length) return <p className="p-6 text-center">Nenhuma frase cadastrada para esta música.</p>;
   return <FatiadoContent {...props} lines={playLines} />;
 }
@@ -81,10 +83,12 @@ export function FatiadoContent({
     if (correctionMode === 'imediata') {
       const nextExpectedId = lines[pickedIds.length].id;
       if (id !== nextExpectedId) {
+        playSound('wrong');
         setWrongFlash(id);
         setTimeout(() => setWrongFlash(null), 400);
         return;
       }
+      playSound('correct');
       addScore(10);
       const nextIds = [...pickedIds, id];
       setPickedIds(nextIds);
@@ -128,7 +132,7 @@ export function FatiadoContent({
         <GameFooterBar isFixedFooter={isFixedFooter} isHighContrast={isHighContrast}>
           <div className={cn('grid gap-2', isLousa ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-2 md:grid-cols-3')}>
             {remaining.map((line) => (
-              <GameButton key={line.id} highContrast={isHighContrast} size={isLousa ? 'xl' : 'md'} variant={wrongFlash === line.id ? 'danger' : 'secondary'} onClick={() => handlePick(line.id)}>
+              <GameButton key={line.id} silentClick highContrast={isHighContrast} size={isLousa ? 'xl' : 'md'} variant={wrongFlash === line.id ? 'danger' : 'secondary'} onClick={() => handlePick(line.id)}>
                 {displayText(line)}
               </GameButton>
             ))}

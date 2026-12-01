@@ -5,6 +5,7 @@ import type { GameProps, LotoleituraWord } from '@/lib/types';
 import { GameShell, GameTextBox, GameFooterBar, VirtualKeyboard } from '@/components/GameUI';
 import { LotoleituraSelectScreen } from './LotoleituraSelectScreen';
 import { maskWord, stripAccents } from '@/lib/game-utils';
+import { playSound } from '@/lib/audio';
 import { cn } from '@/lib/utils';
 
 type LotoMode = 'lotoleitura_vogais' | 'lotoleitura_consoantes' | 'lotoleitura_completa';
@@ -74,11 +75,13 @@ function LotoleituraContent({
     // compara ignorando acento (teclado não tem vogais acentuadas),
     // mas guarda o caractere original da palavra para exibir corretamente
     if (stripAccents(letter).toLowerCase() !== stripAccents(expected).toLowerCase()) {
+      playSound('wrong');
       setShakeIndex(targetIndex);
       setTimeout(() => setShakeIndex(null), 400);
       return;
     }
 
+    playSound('correct');
     scoreRef.current += 2;
     addScore(2);
     const nextTyped = [...typed, expected];

@@ -5,7 +5,9 @@ import type { GameProps, Song, PlayLine, CorrectionMode } from '@/lib/types';
 import { GameShell, GameButton, GameTextBox, GameFooterBar } from '@/components/GameUI';
 import { SongSelectScreen } from './SongSelectScreen';
 import { useSongLinesWithGaps } from '@/hooks/use-games';
+import { GameLineSkeleton } from '@/components/ui/page-skeletons';
 import { normalize, replaceWord, blankOutWord } from '@/lib/game-utils';
+import { playSound } from '@/lib/audio';
 import { cn } from '@/lib/utils';
 
 export function TextoLacunado({ game, onScore, onComplete, onExit }: GameProps) {
@@ -38,7 +40,7 @@ export function TextoLacunado({ game, onScore, onComplete, onExit }: GameProps) 
 
 function LacunadoLoader(props: Omit<Parameters<typeof LacunadoContent>[0], 'lines'> & { songId: string }) {
   const { playLines, loading } = useSongLinesWithGaps(props.songId);
-  if (loading) return <p className="p-6 text-center">Carregando música...</p>;
+  if (loading) return <GameLineSkeleton />;
   if (!playLines.some((l) => l.gap)) return <p className="p-6 text-center">Nenhuma lacuna cadastrada para esta música.</p>;
   return <LacunadoContent {...props} lines={playLines} />;
 }
@@ -72,8 +74,12 @@ export function LacunadoContent({
     const isCorrect = normalize(option) === normalize(current.gap.word);
 
     // modo imediato: ignora resposta errada, deixa tentar de novo
-    if (correctionMode === 'imediata' && !isCorrect) return;
+    if (correctionMode === 'imediata' && !isCorrect) {
+      playSound('wrong');
+      return;
+    }
 
+    playSound(isCorrect ? 'correct' : 'wrong');
     const points = isCorrect ? 10 : 0;
     addScore(points);
     const newScore = score + points;
@@ -117,7 +123,7 @@ export function LacunadoContent({
         <GameFooterBar isFixedFooter={isFixedFooter} isHighContrast={isHighContrast}>
           <div className={cn('grid gap-2', isLousa ? 'grid-cols-2 md:grid-cols-3' : 'grid-cols-3 md:grid-cols-4')}>
             {current.gap.options.map((opt) => (
-              <GameButton key={opt} highContrast={isHighContrast} size={isLousa ? 'xl' : 'md'} variant="secondary" onClick={() => handlePick(opt)}>
+              <GameButton key={opt} silentClick highContrast={isHighContrast} size={isLousa ? 'xl' : 'md'} variant="secondary" onClick={() => handlePick(opt)}>
                 {opt.toUpperCase()} {/* ALTERADO */}
               </GameButton>
             ))}

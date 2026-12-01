@@ -48,12 +48,12 @@ export function Navbar() {
         <Link href="/" className="flex items-center gap-2">
           <Image
             src={logo}
-            alt="AprendePlay"
+            alt="Apleide"
             className="h-10 w-10 object-contain"
             priority
           />
-          <span className="text-xl font-bold text-gray-900 hidden sm:block">
-            Aprende<span className="text-brand-500">Play</span>
+          <span className="text-xl font-bold text-brand-500 hidden sm:block">
+            Apleide
           </span>
         </Link>
 

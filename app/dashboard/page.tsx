@@ -1,130 +1,70 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { useAuth } from '@/lib/auth-context';
-import { Navbar } from '@/components/site/Navbar';
-import { Footer } from '@/components/site/Footer';
-import { Card } from '@/components/ui/card';
-import { useGames, useSongs, useLotoleituraWords } from '@/hooks/use-games';
-import { resolveIcon } from '@/lib/icon-map';
-import { Play, Sparkles, Music, ImageIcon, Search, Lock } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { supabase } from '@/lib/supabase/client';
+import type { GameRecord } from '@/lib/types';
+import { DashboardClient } from './DashboardClient';
+
+interface DashboardData {
+  games: GameRecord[];
+  songsCount: number;
+  lotoWordsCount: number;
+}
 
 export default function DashboardPage() {
-  const router = useRouter();
-  const { user, profile, loading } = useAuth();
-  const { games, loading: gamesLoading } = useGames();
-  const { songs } = useSongs();
-  const { words: lotoWords } = useLotoleituraWords();
-  const [query, setQuery] = useState('');
+  const [data, setData] = useState<DashboardData>({ games: [], songsCount: 0, lotoWordsCount: 0 });
+  const [dataLoading, setDataLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
 
   useEffect(() => {
-    if (!loading && !user) router.push('/login');
-  }, [user, loading, router]);
+    let active = true;
 
-  const filteredGames = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return games;
-    return games.filter(
-      (game) =>
-        game.title.toLowerCase().includes(q) ||
-        (game.description ?? '').toLowerCase().includes(q) ||
-        (game.subject?.name ?? '').toLowerCase().includes(q)
-    );
-  }, [games, query]);
+    (async () => {
+      try {
+        // A leitura do catálogo acontece no backend (/api/dashboard). O cliente
+        // apenas envia o token da sessão autenticada no header Authorization;
+        // a rota usa esse token para que as políticas de RLS "TO authenticated"
+        // sejam respeitadas nas SELECTs executadas no servidor.
+        const {
+          data: { session },
+        } = await supabase.auth.getSession();
 
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-white">
-        <div className="animate-pulse text-brand-500 font-semibold text-lg">Carregando...</div>
-      </div>
-    );
-  }
-  if (!user) return null;
+        const res = await fetch('/api/dashboard', {
+          headers: { Authorization: `Bearer ${session?.access_token ?? ''}` },
+        });
+
+        if (!res.ok) throw new Error(`Falha ao carregar o dashboard: ${res.status}`);
+
+        const payload = (await res.json()) as DashboardData;
+
+        if (!active) return;
+        setData({
+          games: payload.games ?? [],
+          songsCount: payload.songsCount ?? 0,
+          lotoWordsCount: payload.lotoWordsCount ?? 0,
+        });
+        setLoadError(false);
+      } catch (error) {
+        if (!active) return;
+        console.error('Erro ao carregar o dashboard:', error);
+        setLoadError(true);
+      } finally {
+        if (active) setDataLoading(false);
+      }
+    })();
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-b from-brand-50/50 to-white">
-      <Navbar />
-      <main className="flex-1 mx-auto max-w-7xl w-full px-4 py-8 md:px-6 md:py-12">
-        <div className="mb-8">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900">
-            Olá, <span className="text-brand-500">{profile?.full_name?.split(' ')[0] ?? 'Aluno'}</span>!
-          </h1>
-          <p className="text-gray-500 mt-2">Escolha um jogo para começar a aprender brincando</p>
-          {profile?.role === 'usuario_autorizado' && (
-            <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-brand-100 px-4 py-1.5 text-sm font-medium text-brand-700">
-              <Sparkles className="h-4 w-4" />
-              Conta Autorizada — você pode adicionar conteúdos customizados
-            </div>
-          )}
-        </div>
-
-        <div className="mb-8 max-w-md">
-          <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
-            <input
-              type="text"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Buscar jogo por nome ou disciplina..."
-              className="w-full rounded-xl border-2 border-brand-200 pl-9 pr-3 py-2.5 text-sm focus:border-brand-400 focus:outline-none"
-            />
-          </div>
-          {!gamesLoading && query && (
-            <p className="text-xs text-gray-500 mt-2">
-              {filteredGames.length} jogo{filteredGames.length !== 1 ? 's' : ''} encontrado{filteredGames.length !== 1 ? 's' : ''}
-            </p>
-          )}
-        </div>
-
-        {gamesLoading ? (
-          <p className="text-center py-20 text-gray-500">Carregando jogos...</p>
-        ) : filteredGames.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredGames.map((game) => {
-              const Icon = resolveIcon(game.subject?.icon);
-              return (
-                <Link key={game.slug} href={`/jogar/${game.slug}`}>
-                  <Card className="group h-full border-2 border-brand-100 overflow-hidden transition-all hover:border-brand-300 hover:shadow-xl hover:shadow-brand-500/10 cursor-pointer">
-                    <div className="relative h-32 flex items-center justify-center overflow-hidden" style={{ backgroundColor: game.subject?.color ?? '#FF6600' }}>
-                      <Icon className="h-14 w-14 text-white/90 transition-transform group-hover:scale-110" />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
-                    </div>
-                    <div className="p-5">
-                      <h3 className="text-lg font-bold text-gray-900 mb-1">{game.title}</h3>
-                      <p className="text-sm text-gray-500 mb-4">{game.description}</p>
-                      <div className="flex items-center justify-between">
-                        <span className="flex items-center gap-1.5 text-sm font-medium text-brand-600">
-                          <Play className="h-4 w-4" /> Jogar agora
-                        </span>
-                        {game.game_type.startsWith('lotoleitura') ? (
-                          <span className="flex items-center gap-1 text-xs text-gray-400">
-                            <ImageIcon className="h-3.5 w-3.5" /> {lotoWords.length} imagem{lotoWords.length !== 1 ? 'ns' : ''}
-                          </span>
-                        ) : (
-                          <span className="flex items-center gap-1 text-xs text-gray-400">
-                            <Music className="h-3.5 w-3.5" /> {songs.length} música{songs.length !== 1 ? 's' : ''}
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                  </Card>
-                </Link>
-              );
-            })}
-          </div>
-        ) : (
-          <div className="flex flex-col items-center justify-center py-20 text-center">
-            <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-brand-50 text-brand-300 mb-4">
-              <Lock className="h-10 w-10" />
-            </div>
-            <h3 className="text-xl font-bold text-gray-700 mb-2">Nenhum jogo encontrado</h3>
-            <p className="text-gray-500 max-w-sm">Tente buscar por outro termo.</p>
-          </div>
-        )}
-      </main>
-      <Footer />
-    </div>
+    <DashboardClient
+      games={data.games}
+      songsCount={data.songsCount}
+      lotoWordsCount={data.lotoWordsCount}
+      dataLoading={dataLoading}
+      loadError={loadError}
+    />
   );
 }
