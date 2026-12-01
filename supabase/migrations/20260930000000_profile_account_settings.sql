@@ -13,7 +13,9 @@ updated_at em profiles.
 ## Alterações
 1. profiles.updated_at (TIMESTAMPTZ) + trigger BEFORE UPDATE que o atualiza.
 2. Função SECURITY DEFINER + trigger AFTER UPDATE em auth.users que sincroniza
-   email e full_name para public.profiles.
+   email e full_name para public.profiles. A função SECURITY DEFINER fixa o
+   search_path (public, pg_temp) como proteção; o nome é fonte única da
+   verdade a partir de auth.users (o cliente não grava profiles diretamente).
 
 ## Notas
 - Não destrutiva: nenhuma tabela, coluna ou dado é removido; não altera
@@ -34,7 +36,8 @@ BEGIN
   NEW.updated_at = now();
   RETURN NEW;
 END;
-$$ LANGUAGE plpgsql;
+$$ LANGUAGE plpgsql
+  SET search_path = public, pg_temp;
 
 DROP TRIGGER IF EXISTS on_profiles_updated ON profiles;
 CREATE TRIGGER on_profiles_updated
@@ -43,16 +46,20 @@ CREATE TRIGGER on_profiles_updated
 
 -- 3. Sincroniza email / full_name de auth.users para public.profiles após UPDATE.
 --    SECURITY DEFINER (mesmo estilo de handle_new_user) para ignorar RLS.
+--    search_path fixado (public, pg_temp): como a função roda com os
+--    privilégios do dono, pinar o search_path evita que um search_path de
+--    sessão controlado pelo chamador sombreie os objetos referenciados.
 CREATE OR REPLACE FUNCTION sync_profile_from_auth_user()
 RETURNS TRIGGER AS $$
 BEGIN
   UPDATE public.profiles
   SET email     = NEW.email,
-      full_name = COALESCE(NEW.raw_user_meta_data->>'full_name', full_name)
+      full_name = COALESCE(NEW.raw_user_meta_data->>'full_name', public.profiles.full_name)
   WHERE id = NEW.id;
   RETURN NEW;
 END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+$$ LANGUAGE plpgsql SECURITY DEFINER
+  SET search_path = public, pg_temp;
 
 DROP TRIGGER IF EXISTS on_auth_user_updated ON auth.users;
 CREATE TRIGGER on_auth_user_updated

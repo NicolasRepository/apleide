@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/auth-context';
 import { supabase } from '@/lib/supabase/client';
+import { traduzirErroAuth } from '@/lib/supabase/auth-errors';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -43,25 +44,24 @@ export default function AlterarNomePage() {
 
     setSubmitting(true);
 
+    // Fonte única da verdade: gravamos o nome apenas em auth.users (metadata).
+    // O trigger sync_profile_from_auth_user (migration de configurações de
+    // conta) propaga full_name para public.profiles após o UPDATE, então não
+    // escrevemos em profiles pelo cliente para evitar dois gravadores do mesmo
+    // campo (e divergência de origem do valor).
     const { error: authError } = await supabase.auth.updateUser({
       data: { full_name: trimmed },
     });
     if (authError) {
-      setError(authError.message);
+      setError(traduzirErroAuth(authError.message));
       setSubmitting(false);
       return;
     }
 
-    const { error: profileError } = await supabase
-      .from('profiles')
-      .update({ full_name: trimmed })
-      .eq('id', user.id);
-    if (profileError) {
-      setError(profileError.message);
-      setSubmitting(false);
-      return;
-    }
-
+    // O trigger roda no banco logo após o UPDATE em auth.users. Esperamos um
+    // instante antes de recarregar o perfil para que o refresh já reflita o
+    // valor sincronizado em profiles.
+    await new Promise((resolve) => setTimeout(resolve, 400));
     await refreshProfile();
     setSuccess(true);
     setSubmitting(false);

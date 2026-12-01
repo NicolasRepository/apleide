@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/auth-context';
 import { supabase } from '@/lib/supabase/client';
+import { traduzirErroAuth } from '@/lib/supabase/auth-errors';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -34,7 +35,7 @@ export default function TrocarEmailPage() {
 
     const { error: authError } = await supabase.auth.updateUser({ email: email.trim() });
     if (authError) {
-      setError(authError.message);
+      setError(traduzirErroAuth(authError.message));
       setSubmitting(false);
       return;
     }
@@ -73,8 +74,8 @@ export default function TrocarEmailPage() {
                 <div className="flex items-start gap-2 rounded-lg bg-green-50 border-2 border-green-200 px-4 py-3 text-sm text-green-700">
                   <Check className="h-4 w-4 shrink-0 mt-0.5" />
                   <span>
-                    Enviamos um link de confirmação para o novo endereço. A troca só será aplicada
-                    depois que você confirmar pelo email.
+                    Enviamos um link de confirmação para o email atual e para o novo endereço. Por
+                    segurança, a troca só será aplicada depois que você confirmar pelos dois emails.
                   </span>
                 </div>
               )}
