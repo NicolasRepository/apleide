@@ -7,6 +7,7 @@ import { SongSelectScreen } from './SongSelectScreen';
 import { FatiadoContent } from './TextoFatiado';
 import { LacunadoContent } from './TextoLacunado';
 import { useSongLinesWithGaps } from '@/hooks/use-games';
+import { GameLineSkeleton } from '@/components/ui/page-skeletons';
 
 export function FatiadoELacunado({ game, onScore, onComplete, onExit }: GameProps) {
   const [song, setSong] = useState<Song | null>(null);
@@ -61,7 +62,7 @@ function Loader({
 }) {
   const { playLines, loading } = useSongLinesWithGaps(songId);
 
-  if (loading) return <p className="p-6 text-center">Carregando música...</p>;
+  if (loading) return <GameLineSkeleton />;
   if (!playLines.length) return <p className="p-6 text-center">Nenhuma linha cadastrada para esta música.</p>;
 
   return phase === 'ordering' ? (
