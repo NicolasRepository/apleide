@@ -1,8 +1,8 @@
 /*
-# Aprende Play — Schema Completo
+# Apleide — Schema Completo
 
 ## Resumo
-Cria a modelagem completa do banco de dados para a plataforma educacional Aprende Play.
+Cria a modelagem completa do banco de dados para a plataforma educacional Apleide.
 
 ## Tabelas Criadas
 1. **profiles** — Extensão de auth.users com sistema de roles (usuario_comum / usuario_autorizado)
