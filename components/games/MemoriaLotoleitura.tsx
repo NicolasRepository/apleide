@@ -4,6 +4,8 @@ import { useMemo, useRef, useState } from 'react';
 import type { GameProps, LotoleituraWord } from '@/lib/types';
 import { GameShell } from '@/components/GameUI';
 import { MemoriaLotoleituraSelectScreen, type MemoriaCount } from './MemoriaLotoleituraSelectScreen';
+import { useImagePreload } from '@/hooks/use-image-preload';
+import { GameImagesLoading } from '@/components/ui/page-skeletons';
 import { shuffle } from '@/lib/game-utils';
 import { playSound } from '@/lib/audio';
 import { cn } from '@/lib/utils';
@@ -104,6 +106,11 @@ function MemoriaContent({
   const deck = useMemo(() => buildDeck(words, count), [words, count]);
   const actualPairs = useMemo(() => Math.min(words.length, count), [words.length, count]);
 
+  // Pré-carrega as imagens do recorte efetivamente usado nesta partida antes de
+  // revelar o tabuleiro, para que nenhuma carta apareça carregando.
+  const imageUrls = useMemo(() => words.slice(0, count).map((w) => w.image_url), [words, count]);
+  const { ready } = useImagePreload(imageUrls);
+
   const [flipped, setFlipped] = useState<string[]>([]); // ids das cartas viradas (máx 2)
   const [matched, setMatched] = useState<Set<string>>(new Set()); // wordIds já casados
   const [locked, setLocked] = useState(false); // bloqueia cliques durante a volta do par errado
@@ -159,6 +166,12 @@ function MemoriaContent({
   );
 
   const cardSizeClass = isLousa ? 'h-28 w-28 md:h-32 md:w-32' : 'h-20 w-20 md:h-24 md:w-24';
+
+  // Enquanto as imagens do tabuleiro não estiverem decodificadas, mantém a tela
+  // de carregamento.
+  if (!ready) {
+    return <GameImagesLoading />;
+  }
 
   return (
     <div className={cn('flex flex-col items-center gap-6 p-4 md:p-8', isFixedFooter && 'pb-40 md:pb-48')}>
