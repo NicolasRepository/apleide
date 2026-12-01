@@ -70,7 +70,7 @@ export default function HomePage() {
                 <span className="text-brand-500">Ensino Fundamental</span>
               </h1>
               <p className="text-lg text-gray-600 max-w-lg">
-                Aprende Play é uma plataforma de jogos educacionais que torna o aprendizado
+                Apleide é uma plataforma de jogos educacionais que torna o aprendizado
                 divertido. Pensado para professores e alunos, com acessibilidade para lousas interativas.
               </p>
               <div className="flex flex-wrap gap-3">
@@ -213,7 +213,7 @@ export default function HomePage() {
               Pronto para aprender brincando?
             </h2>
             <p className="text-brand-50 mb-8 max-w-2xl mx-auto">
-              Junte-se à Aprende Play e descubra uma nova forma de aprender.
+              Junte-se à Apleide e descubra uma nova forma de aprender.
               Cadastro gratuito, sem complicação.
             </p>
             <div className="flex flex-wrap justify-center gap-3">

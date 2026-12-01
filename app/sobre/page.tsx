@@ -10,7 +10,7 @@ export default function SobrePage() {
       <main className="flex-1 mx-auto max-w-4xl w-full px-4 py-12 md:px-6 md:py-20">
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-            Sobre o <span className="text-brand-500">Aprende Play</span>
+            Sobre o <span className="text-brand-500">Apleide</span>
           </h1>
           <p className="text-lg text-gray-500 max-w-2xl mx-auto">
             Uma plataforma educacional de jogos para alfabetização e ensino fundamental,
@@ -23,7 +23,7 @@ export default function SobrePage() {
           <section className="rounded-2xl bg-brand-50 p-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-3">Nossa Missão</h2>
             <p className="text-gray-600 leading-relaxed">
-              Acreditamos que aprender deve ser divertido. O Aprende Play foi criado para
+              Acreditamos que aprender deve ser divertido. O Apleide foi criado para
               tornar a alfabetização e o ensino fundamental mais envolventes através de jogos
               educacionais. Nossa plataforma é pensada para professores e alunos, com recursos
               de acessibilidade que funcionam tanto no computador quanto na lousa interativa
