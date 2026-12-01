@@ -160,7 +160,7 @@ export function DashboardClient({ games, songsCount, lotoWordsCount, dataLoading
                         </span>
                         {game.game_type.startsWith('lotoleitura') ? (
                           <span className="flex items-center gap-1 text-xs text-gray-400">
-                            <ImageIcon className="h-3.5 w-3.5" /> {lotoWordsCount} imagem{lotoWordsCount !== 1 ? 'ns' : ''}
+                            <ImageIcon className="h-3.5 w-3.5" /> {lotoWordsCount} {lotoWordsCount === 1 ? 'imagem' : 'imagens'}
                           </span>
                         ) : (
                           <span className="flex items-center gap-1 text-xs text-gray-400">
