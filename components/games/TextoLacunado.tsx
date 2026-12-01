@@ -5,6 +5,7 @@ import type { GameProps, Song, PlayLine, CorrectionMode } from '@/lib/types';
 import { GameShell, GameButton, GameTextBox, GameFooterBar } from '@/components/GameUI';
 import { SongSelectScreen } from './SongSelectScreen';
 import { useSongLinesWithGaps } from '@/hooks/use-games';
+import { GameLineSkeleton } from '@/components/ui/page-skeletons';
 import { normalize, replaceWord, blankOutWord } from '@/lib/game-utils';
 import { playSound } from '@/lib/audio';
 import { cn } from '@/lib/utils';
@@ -39,7 +40,7 @@ export function TextoLacunado({ game, onScore, onComplete, onExit }: GameProps) 
 
 function LacunadoLoader(props: Omit<Parameters<typeof LacunadoContent>[0], 'lines'> & { songId: string }) {
   const { playLines, loading } = useSongLinesWithGaps(props.songId);
-  if (loading) return <p className="p-6 text-center">Carregando música...</p>;
+  if (loading) return <GameLineSkeleton />;
   if (!playLines.some((l) => l.gap)) return <p className="p-6 text-center">Nenhuma lacuna cadastrada para esta música.</p>;
   return <LacunadoContent {...props} lines={playLines} />;
 }
