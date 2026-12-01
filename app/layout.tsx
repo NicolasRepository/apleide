@@ -7,11 +7,11 @@ import { Toaster } from '@/components/ui/toaster';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'Aprende Play — Plataforma Educacional de Jogos',
+  title: 'Apleide — Plataforma Educacional de Jogos',
   description:
-    'Aprende Play: jogos educacionais para alfabetização e ensino fundamental. Aprenda brincando!',
+    'Apleide: jogos educacionais para alfabetização e ensino fundamental. Aprenda brincando!',
   openGraph: {
-    title: 'Aprende Play',
+    title: 'Apleide',
     description: 'Jogos educacionais para alfabetização e ensino fundamental.',
     images: [{ url: 'https://bolt.new/static/og_default.png' }],
   },
