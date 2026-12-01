@@ -1,49 +1,66 @@
-import { createSupabaseServerClient } from '@/lib/supabase/server';
+'use client';
+
+import { useEffect, useState } from 'react';
+import { supabase } from '@/lib/supabase/client';
+import { fetchGames } from '@/lib/supabase/queries';
 import type { GameRecord } from '@/lib/types';
 import { DashboardClient } from './DashboardClient';
-
-// Dados do catálogo dependem do cookie de sessão (sb-access-token) e das
-// políticas de RLS do Supabase, então a rota não pode ser cacheada estaticamente.
-export const dynamic = 'force-dynamic';
 
 interface DashboardData {
   games: GameRecord[];
   songsCount: number;
   lotoWordsCount: number;
-  loadError: boolean;
 }
 
-async function loadDashboardData(): Promise<DashboardData> {
-  try {
-    const supabase = await createSupabaseServerClient();
+export default function DashboardPage() {
+  const [data, setData] = useState<DashboardData>({ games: [], songsCount: 0, lotoWordsCount: 0 });
+  const [dataLoading, setDataLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
 
-    const [gamesResult, songsResult, lotoWordsResult] = await Promise.all([
-      supabase.from('games').select('*, subject:subjects(*)').order('created_at'),
-      supabase.from('songs').select('id', { count: 'exact', head: true }),
-      supabase.from('lotoleitura_words').select('id', { count: 'exact', head: true }),
-    ]);
+  useEffect(() => {
+    let active = true;
 
-    if (gamesResult.error) throw gamesResult.error;
+    (async () => {
+      try {
+        // O catálogo é carregado no cliente com a sessão autenticada do navegador.
+        // As políticas de RLS do Supabase são "TO authenticated", então a leitura
+        // precisa do token de sessão que vive no cliente (lib/supabase/client.ts).
+        const [games, songsResult, lotoWordsResult] = await Promise.all([
+          fetchGames(),
+          supabase.from('songs').select('id', { count: 'exact', head: true }),
+          supabase.from('lotoleitura_words').select('id', { count: 'exact', head: true }),
+        ]);
 
-    return {
-      games: (gamesResult.data ?? []) as GameRecord[],
-      songsCount: songsResult.count ?? 0,
-      lotoWordsCount: lotoWordsResult.count ?? 0,
-      loadError: false,
+        if (songsResult.error) throw songsResult.error;
+        if (lotoWordsResult.error) throw lotoWordsResult.error;
+
+        if (!active) return;
+        setData({
+          games,
+          songsCount: songsResult.count ?? 0,
+          lotoWordsCount: lotoWordsResult.count ?? 0,
+        });
+        setLoadError(false);
+      } catch (error) {
+        if (!active) return;
+        console.error('Erro ao carregar o dashboard:', error);
+        setLoadError(true);
+      } finally {
+        if (active) setDataLoading(false);
+      }
+    })();
+
+    return () => {
+      active = false;
     };
-  } catch {
-    return { games: [], songsCount: 0, lotoWordsCount: 0, loadError: true };
-  }
-}
-
-export default async function DashboardPage() {
-  const { games, songsCount, lotoWordsCount, loadError } = await loadDashboardData();
+  }, []);
 
   return (
     <DashboardClient
-      games={games}
-      songsCount={songsCount}
-      lotoWordsCount={lotoWordsCount}
+      games={data.games}
+      songsCount={data.songsCount}
+      lotoWordsCount={data.lotoWordsCount}
+      dataLoading={dataLoading}
       loadError={loadError}
     />
   );
