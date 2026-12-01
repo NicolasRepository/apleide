@@ -1,8 +1,7 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/auth-context';
 import { Navbar } from '@/components/site/Navbar';
 import { Footer } from '@/components/site/Footer';
@@ -22,13 +21,11 @@ interface DashboardClientProps {
 }
 
 export function DashboardClient({ games, songsCount, lotoWordsCount, dataLoading = false, loadError = false }: DashboardClientProps) {
-  const router = useRouter();
-  const { user, profile, loading } = useAuth();
+  const { profile, loading } = useAuth();
   const [query, setQuery] = useState('');
 
-  useEffect(() => {
-    if (!loading && !user) router.push('/login');
-  }, [user, loading, router]);
+  // Visitantes (sem conta) podem navegar e abrir os jogos. Não há
+  // redirecionamento para /login; o progresso simplesmente não é salvo.
 
   const filteredGames = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -42,8 +39,8 @@ export function DashboardClient({ games, songsCount, lotoWordsCount, dataLoading
   }, [games, query]);
 
   // Mostra o skeleton enquanto a sessão é resolvida ou enquanto o catálogo
-  // ainda está sendo carregado para um usuário autenticado.
-  if (loading || (user && dataLoading)) {
+  // ainda está sendo carregado (inclusive para visitantes sem conta).
+  if (loading || dataLoading) {
     return (
       <div className="min-h-screen flex flex-col bg-gradient-to-b from-brand-50/50 to-white">
         <Navbar />
@@ -61,7 +58,6 @@ export function DashboardClient({ games, songsCount, lotoWordsCount, dataLoading
       </div>
     );
   }
-  if (!user) return null;
 
   return (
     <div className="min-h-screen flex flex-col bg-gradient-to-b from-brand-50/50 to-white">

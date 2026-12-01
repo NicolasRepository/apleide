@@ -3,13 +3,16 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useAuth } from '@/lib/auth-context';
+import { useAuth, type RequestedRole } from '@/lib/auth-context';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Navbar } from '@/components/site/Navbar';
-import { Mail, Lock, User, ArrowRight, AlertCircle, Check, Eye, EyeOff } from 'lucide-react';
+import { Mail, Lock, User, ArrowRight, AlertCircle, Check, Eye, EyeOff, GraduationCap, BookOpen, MailCheck, Clock } from 'lucide-react';
+
+const ADMIN_EMAIL = 'nicolasalmeidafaria@gmail.com';
 
 export default function CadastroPage() {
   const router = useRouter();
@@ -18,10 +21,12 @@ export default function CadastroPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [role, setRole] = useState<RequestedRole>('aluno');
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [success, setSuccess] = useState<{ pendingProfessor: boolean } | null>(null);
 
   useEffect(() => {
     if (!loading && user) router.push('/dashboard');
@@ -42,7 +47,7 @@ export default function CadastroPage() {
     }
 
     setSubmitting(true);
-    const { error } = await signUp(email, password, fullName);
+    const { error, pendingProfessor } = await signUp(email, password, fullName, role);
     if (error) {
       setError(
         error.includes('already')
@@ -51,9 +56,59 @@ export default function CadastroPage() {
       );
       setSubmitting(false);
     } else {
-      router.push('/dashboard');
+      // Login automático foi removido: a conta precisa confirmar o e-mail
+      // antes do primeiro acesso, então mostramos uma tela de sucesso em vez
+      // de redirecionar para /dashboard.
+      setSubmitting(false);
+      setSuccess({ pendingProfessor });
     }
   };
+
+  if (success) {
+    return (
+      <div className="min-h-screen flex flex-col bg-gradient-to-b from-brand-50 to-white">
+        <Navbar />
+        <div className="flex-1 flex items-center justify-center px-4 py-12">
+          <Card className="w-full max-w-md border-2 border-brand-100 shadow-xl shadow-brand-500/10">
+            <CardHeader className="space-y-1 text-center">
+              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-500 text-white shadow-lg shadow-brand-500/30">
+                <MailCheck className="h-7 w-7" />
+              </div>
+              <CardTitle className="text-2xl font-bold">Confirme seu e-mail</CardTitle>
+              <CardDescription>Falta só um passo para começar</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <p className="text-sm text-gray-600">
+                Enviamos um link de confirmação para <span className="font-semibold">{email}</span>.
+                Abra seu e-mail e confirme sua conta antes de fazer o primeiro acesso.
+              </p>
+
+              {success.pendingProfessor && (
+                <div className="flex items-start gap-2 rounded-lg bg-amber-50 border-2 border-amber-200 px-4 py-3 text-sm text-amber-800">
+                  <Clock className="h-4 w-4 shrink-0 mt-0.5" />
+                  <span>
+                    Como você se cadastrou como <span className="font-semibold">professor</span>, sua conta
+                    ficará <span className="font-semibold">pendente</span> até ser liberada por um administrador.
+                    Enviamos um e-mail de aprovação para você e para {ADMIN_EMAIL}.
+                  </span>
+                </div>
+              )}
+
+              <Button
+                asChild
+                className="w-full bg-brand-500 hover:bg-brand-600 text-white shadow-md shadow-brand-500/30"
+              >
+                <Link href="/login">
+                  Ir para o login
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen flex flex-col bg-gradient-to-b from-brand-50 to-white">
@@ -131,6 +186,16 @@ export default function CadastroPage() {
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
                 </div>
+                <ul className="mt-1 space-y-1 text-xs text-gray-500">
+                  <li className="flex items-center gap-1.5">
+                    <Check className="h-3 w-3 text-brand-500 shrink-0" />
+                    A senha deve ter no mínimo 6 caracteres
+                  </li>
+                  <li className="flex items-center gap-1.5">
+                    <Check className="h-3 w-3 text-brand-500 shrink-0" />
+                    A senha e a confirmação devem ser iguais
+                  </li>
+                </ul>
               </div>
 
               <div className="space-y-2">
@@ -156,6 +221,64 @@ export default function CadastroPage() {
                   </button>
                 </div>
               </div>
+
+              <div className="space-y-2">
+                <Label>Tipo de conta</Label>
+                <RadioGroup
+                  value={role}
+                  onValueChange={(value) => setRole(value as RequestedRole)}
+                  className="grid grid-cols-1 gap-2"
+                >
+                  <label
+                    htmlFor="role-aluno"
+                    className={`flex cursor-pointer items-start gap-3 rounded-lg border-2 px-4 py-3 transition-colors ${
+                      role === 'aluno'
+                        ? 'border-brand-400 bg-brand-50'
+                        : 'border-brand-100 hover:border-brand-200'
+                    }`}
+                  >
+                    <RadioGroupItem value="aluno" id="role-aluno" className="mt-1 border-brand-400 text-brand-500" />
+                    <span className="flex-1">
+                      <span className="flex items-center gap-2 text-sm font-semibold text-gray-800">
+                        <BookOpen className="h-4 w-4 text-brand-500" /> Aluno
+                      </span>
+                      <span className="mt-0.5 block text-xs text-gray-500">
+                        Acesso imediato aos jogos após confirmar o e-mail.
+                      </span>
+                    </span>
+                  </label>
+
+                  <label
+                    htmlFor="role-professor"
+                    className={`flex cursor-pointer items-start gap-3 rounded-lg border-2 px-4 py-3 transition-colors ${
+                      role === 'professor'
+                        ? 'border-brand-400 bg-brand-50'
+                        : 'border-brand-100 hover:border-brand-200'
+                    }`}
+                  >
+                    <RadioGroupItem value="professor" id="role-professor" className="mt-1 border-brand-400 text-brand-500" />
+                    <span className="flex-1">
+                      <span className="flex items-center gap-2 text-sm font-semibold text-gray-800">
+                        <GraduationCap className="h-4 w-4 text-brand-500" /> Professor
+                      </span>
+                      <span className="mt-0.5 block text-xs text-gray-500">
+                        Recursos de professor. Precisa ser liberado por um administrador.
+                      </span>
+                    </span>
+                  </label>
+                </RadioGroup>
+              </div>
+
+              {role === 'professor' && (
+                <div className="flex items-start gap-2 rounded-lg bg-amber-50 border-2 border-amber-200 px-4 py-3 text-sm text-amber-800">
+                  <Clock className="h-4 w-4 shrink-0 mt-0.5" />
+                  <span>
+                    Ao se cadastrar como professor, sua conta ficará <span className="font-semibold">pendente</span> até
+                    ser liberada por um administrador. Um e-mail de confirmação será enviado para você e para{' '}
+                    <span className="font-semibold">{ADMIN_EMAIL}</span> para aprovar o acesso.
+                  </span>
+                </div>
+              )}
 
               <Button
                 type="submit"

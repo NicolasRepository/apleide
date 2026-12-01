@@ -42,10 +42,8 @@ export default function PlayGamePage() {
     return <GameLoadingSkeleton />;
   }
 
-  if (!user) {
-    router.push('/login');
-    return null;
-  }
+  // Visitantes (sem conta) podem jogar normalmente. O progresso/pontuação
+  // não é salvo para visitantes (handleComplete acima já retorna cedo quando !user).
 
   if (!game) {
     return (
