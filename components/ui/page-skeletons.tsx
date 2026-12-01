@@ -111,6 +111,35 @@ export function GameLoadingSkeleton() {
   );
 }
 
+interface GameImagesLoadingProps {
+  /** Mensagem exibida abaixo do skeleton. Padrão: 'Carregando imagens...'. */
+  message?: string;
+}
+
+/**
+ * Tela de carregamento de página inteira usada enquanto as imagens de um jogo
+ * são decodificadas (Lotoleitura / MemoriaLotoleitura). Reaproveita o mesmo
+ * visual gradiente/skeleton do GameLoadingSkeleton para que o carregamento de
+ * dados e o de imagens formem uma única tela contínua, acrescentando uma
+ * mensagem em português.
+ */
+export function GameImagesLoading({ message = 'Carregando imagens...' }: GameImagesLoadingProps) {
+  return (
+    <div className="min-h-screen flex flex-col items-center justify-center gap-6 p-6 bg-gradient-to-b from-brand-50 to-white">
+      <Skeleton className="h-8 w-64" />
+      <Skeleton className="h-40 w-full max-w-md rounded-2xl" />
+      <div className="flex flex-col gap-3 w-full max-w-md">
+        <Skeleton className="h-12 w-full rounded-xl" />
+        <Skeleton className="h-12 w-full rounded-xl" />
+        <Skeleton className="h-12 w-full rounded-xl" />
+      </div>
+      <p className="text-gray-500" role="status" aria-live="polite">
+        {message}
+      </p>
+    </div>
+  );
+}
+
 /**
  * Lista de skeletons que espelha a lista de músicas do SongSelectScreen.
  */

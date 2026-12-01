@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { useLotoleituraWords } from '@/hooks/use-games';
+import { useImagePreload } from '@/hooks/use-image-preload';
 import type { LotoleituraWord } from '@/lib/types';
 import { GameButton } from '@/components/GameUI';
 import { ImageGridSkeleton } from '@/components/ui/page-skeletons';
@@ -17,6 +18,14 @@ interface Props {
 export function LotoleituraSelectScreen({ onSelect, onExit }: Props) {
   const { words, loading } = useLotoleituraWords();
   const [query, setQuery] = useState('');
+
+  // Pré-carrega as imagens da grade para que a tela só seja revelada quando os
+  // dados tiverem chegado E as imagens estiverem decodificadas (sem "pop-in").
+  const imageUrls = useMemo(() => words.map((w) => w.image_url), [words]);
+  const { ready } = useImagePreload(imageUrls);
+
+  // Mantém um único estado de carregamento contínuo: dados + imagens.
+  const isLoading = loading || !ready;
 
   const filteredWords = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -46,7 +55,7 @@ export function LotoleituraSelectScreen({ onSelect, onExit }: Props) {
 
       <h1 className="text-2xl md:text-3xl font-bold text-gray-900 text-center">Escolha como começar</h1>
 
-      <GameButton variant="primary" size="xl" onClick={handleRandom} disabled={loading || !words.length}>
+      <GameButton variant="primary" size="xl" onClick={handleRandom} disabled={isLoading || !words.length}>
         🎲 Sortear Imagem
       </GameButton>
 
@@ -64,7 +73,7 @@ export function LotoleituraSelectScreen({ onSelect, onExit }: Props) {
           />
         </div>
 
-        {loading ? (
+        {isLoading ? (
           <ImageGridSkeleton />
         ) : filteredWords.length === 0 ? (
           <p className="text-center text-gray-400">
