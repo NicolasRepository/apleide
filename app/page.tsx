@@ -7,6 +7,7 @@ import { Footer } from '@/components/site/Footer';
 import { ScrollSpySidebar } from '@/components/site/ScrollSpySidebar';
 import { Button } from '@/components/ui/button';
 import { useGames } from '@/hooks/use-games';
+import { Skeleton } from '@/components/ui/skeleton';
 import { resolveIcon } from '@/lib/icon-map';
 import {
   BookOpen,
@@ -33,7 +34,7 @@ const subjectIcons: Record<string, typeof BookOpen> = {
 
 export default function HomePage() {
   const { user } = useAuth();
-  const { games: featuredGames } = useGames();
+  const { games: featuredGames, loading: gamesLoading } = useGames();
   return (
     <div className="min-h-screen flex flex-col bg-white">
       <Navbar />
@@ -95,31 +96,45 @@ export default function HomePage() {
                   <div className="flex items-center justify-between mb-6">
                     <h3 className="text-lg font-bold text-gray-900">Jogos em Destaque</h3>
                     <span className="rounded-full bg-brand-100 px-3 py-1 text-xs font-semibold text-brand-700">
-                      {featuredGames.slice(0, 3).length} jogos
+                      {gamesLoading ? '…' : `${featuredGames.slice(0, 3).length} jogos`}
                     </span>
                   </div>
                   <div className="space-y-3">
-                    {featuredGames.slice(0, 3).map((game) => {
-                      const Icon = resolveIcon(game.subject?.icon);
-                      return (
-                        <div
-                          key={game.slug}
-                          className="flex items-center gap-3 rounded-xl border-2 border-brand-100 p-3 transition-all hover:border-brand-300 hover:bg-brand-50"
-                        >
+                    {gamesLoading
+                      ? Array.from({ length: 3 }).map((_, i) => (
                           <div
-                            className="flex h-10 w-10 items-center justify-center rounded-lg text-white"
-                            style={{ backgroundColor: game.subject?.color ?? '#FF6600' }}
+                            key={i}
+                            className="flex items-center gap-3 rounded-xl border-2 border-brand-100 p-3"
                           >
-                            <Icon className="h-5 w-5" />
+                            <Skeleton className="h-10 w-10 rounded-lg" />
+                            <div className="flex-1">
+                              <Skeleton className="h-4 w-3/4 mb-2" />
+                              <Skeleton className="h-3 w-5/6" />
+                            </div>
+                            <Skeleton className="h-5 w-5 rounded" />
                           </div>
-                          <div className="flex-1">
-                            <p className="font-semibold text-gray-900">{game.title}</p>
-                            <p className="text-xs text-gray-500">{game.description}</p>
-                          </div>
-                          <Play className="h-5 w-5 text-brand-400" />
-                        </div>
-                      );
-                    })}
+                        ))
+                      : featuredGames.slice(0, 3).map((game) => {
+                          const Icon = resolveIcon(game.subject?.icon);
+                          return (
+                            <div
+                              key={game.slug}
+                              className="flex items-center gap-3 rounded-xl border-2 border-brand-100 p-3 transition-all hover:border-brand-300 hover:bg-brand-50"
+                            >
+                              <div
+                                className="flex h-10 w-10 items-center justify-center rounded-lg text-white"
+                                style={{ backgroundColor: game.subject?.color ?? '#FF6600' }}
+                              >
+                                <Icon className="h-5 w-5" />
+                              </div>
+                              <div className="flex-1">
+                                <p className="font-semibold text-gray-900">{game.title}</p>
+                                <p className="text-xs text-gray-500">{game.description}</p>
+                              </div>
+                              <Play className="h-5 w-5 text-brand-400" />
+                            </div>
+                          );
+                        })}
                   </div>
                 </div>
               </div>

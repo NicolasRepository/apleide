@@ -14,8 +14,8 @@ export function Footer() {
             className="h-10 w-10 object-contain"
             priority
             />
-            <span className="text-lg font-bold text-gray-900">
-              Ap<span className="text-brand-500">leide</span>
+            <span className="text-lg font-bold text-brand-500">
+              Apleide
             </span>
           </div>
 
