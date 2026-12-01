@@ -125,6 +125,21 @@ export function SongListSkeleton({ rows = 5 }: { rows?: number }) {
 }
 
 /**
+ * Skeleton compacto para o carregamento de uma música dentro do jogo
+ * (TextoLacunado / TextoFatiado / FatiadoELacunado). Espelha a coluna de
+ * linhas empilhadas da música, usando o mesmo padding p-6 do estado final.
+ */
+export function GameLineSkeleton({ lines = 5 }: { lines?: number }) {
+  return (
+    <div className="p-6 flex flex-col gap-3">
+      {Array.from({ length: lines }).map((_, i) => (
+        <Skeleton key={i} className="h-8 w-full rounded-lg" />
+      ))}
+    </div>
+  );
+}
+
+/**
  * Grade de skeletons que espelha a grade de imagens do
  * LotoleituraSelectScreen (grid-cols-2 sm:grid-cols-3 md:grid-cols-4).
  */
