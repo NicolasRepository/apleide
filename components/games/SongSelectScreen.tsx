@@ -8,7 +8,9 @@ import { SongListSkeleton } from '@/components/ui/page-skeletons';
 import { Search } from 'lucide-react';
 
 interface Props {
-  onSelect: (song: Song) => void;
+  // Passa também a lista completa de músicas para o wrapper poder sortear uma
+  // nova música depois, sem refazer o fetch.
+  onSelect: (song: Song, pool: Song[]) => void;
   onExit?: () => void;
 }
 
@@ -29,7 +31,7 @@ export function SongSelectScreen({ onSelect, onExit }: Props) {
   const handleRandom = () => {
     const pool = filteredSongs.length ? filteredSongs : songs;
     if (!pool.length) return;
-    onSelect(pool[Math.floor(Math.random() * pool.length)]);
+    onSelect(pool[Math.floor(Math.random() * pool.length)], songs);
   };
 
   return (
@@ -75,7 +77,7 @@ export function SongSelectScreen({ onSelect, onExit }: Props) {
         ) : (
           <div className="flex flex-col gap-2 max-h-80 overflow-y-auto">
             {filteredSongs.map((song) => (
-              <button key={song.id} onClick={() => onSelect(song)} className="text-left">
+              <button key={song.id} onClick={() => onSelect(song, songs)} className="text-left">
                 <GameTextBox variant="default" className="hover:border-brand-400 cursor-pointer transition-colors">
                   <span className="font-semibold">{song.title}</span>
                   {song.artist && <span className="text-gray-400 text-sm"> — {song.artist}</span>}
