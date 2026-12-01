@@ -125,6 +125,10 @@ export default function LoginPage() {
                 Cadastre-se grátis
               </Link>
             </p>
+
+            <p className="text-center text-sm text-gray-500 mt-4">
+              Primeiro acesso? Confirme seu e-mail pelo link enviado antes de entrar.
+            </p>
           </CardContent>
         </Card>
       </div>
