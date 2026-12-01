@@ -5,23 +5,23 @@ export async function GET(request: Request) {
   // Lê o token Bearer enviado pelo cliente (sessão autenticada do navegador).
   const token = request.headers.get('authorization')?.replace('Bearer ', '') ?? '';
 
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL as string;
+  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY as string;
+
+  // Client anônimo: lê APENAS o catálogo público (sem header de Authorization).
+  // As políticas de RLS "TO anon, authenticated" liberam essas leituras e
+  // nenhum dado específico de usuário é exposto aqui.
+  const anonClient = () => createClient(supabaseUrl, supabaseAnonKey);
+
   try {
-    // Sem token (visitante/anon): usa um client anônimo, sem header de
-    // Authorization, para ler APENAS o catálogo público. As políticas de RLS
-    // "TO anon, authenticated" liberam essas leituras. Nenhum dado específico
-    // de usuário é exposto aqui.
     // Com token: escopa o client ao token do usuário (header Authorization
-    // global) e valida a sessão via getUser antes das leituras.
-    const supabase = token
-      ? createClient(
-          process.env.NEXT_PUBLIC_SUPABASE_URL as string,
-          process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY as string,
-          { global: { headers: { Authorization: `Bearer ${token}` } } }
-        )
-      : createClient(
-          process.env.NEXT_PUBLIC_SUPABASE_URL as string,
-          process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY as string
-        );
+    // global) e valida a sessão via getUser antes das leituras. Sem token
+    // (visitante/anon): usa o client anônimo direto.
+    let supabase = token
+      ? createClient(supabaseUrl, supabaseAnonKey, {
+          global: { headers: { Authorization: `Bearer ${token}` } },
+        })
+      : anonClient();
 
     if (token) {
       // Valida o token antes de executar as leituras pesadas.
@@ -29,7 +29,11 @@ export async function GET(request: Request) {
         data: { user },
       } = await supabase.auth.getUser(token);
       if (!user) {
-        return NextResponse.json({ error: 'Não autorizado' }, { status: 401 });
+        // Token presente porém inválido/expirado (ex.: sessão antiga do
+        // navegador). O catálogo retornado é PÚBLICO, então não bloqueamos a
+        // página com 401: caímos no caminho anônimo (sem Authorization) e
+        // seguimos com as mesmas SELECTs públicas do visitante.
+        supabase = anonClient();
       }
     }
 
@@ -48,7 +52,10 @@ export async function GET(request: Request) {
       songsCount: songsResult.count ?? 0,
       lotoWordsCount: lotoWordsResult.count ?? 0,
     });
-  } catch {
+  } catch (error) {
+    // Log server-side para facilitar diagnóstico (um 500 aqui indica falha de
+    // leitura do catálogo público, não de autenticação).
+    console.error('Erro ao montar o dashboard (/api/dashboard):', error);
     return NextResponse.json({ error: 'Erro interno' }, { status: 500 });
   }
 }
