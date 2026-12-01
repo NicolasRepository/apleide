@@ -17,10 +17,11 @@ interface DashboardClientProps {
   games: GameRecord[];
   songsCount: number;
   lotoWordsCount: number;
+  dataLoading?: boolean;
   loadError?: boolean;
 }
 
-export function DashboardClient({ games, songsCount, lotoWordsCount, loadError = false }: DashboardClientProps) {
+export function DashboardClient({ games, songsCount, lotoWordsCount, dataLoading = false, loadError = false }: DashboardClientProps) {
   const router = useRouter();
   const { user, profile, loading } = useAuth();
   const [query, setQuery] = useState('');
@@ -40,7 +41,9 @@ export function DashboardClient({ games, songsCount, lotoWordsCount, loadError =
     );
   }, [games, query]);
 
-  if (loading) {
+  // Mostra o skeleton enquanto a sessão é resolvida ou enquanto o catálogo
+  // ainda está sendo carregado para um usuário autenticado.
+  if (loading || (user && dataLoading)) {
     return (
       <div className="min-h-screen flex flex-col bg-gradient-to-b from-brand-50/50 to-white">
         <Navbar />
