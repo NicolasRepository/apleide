@@ -23,20 +23,32 @@ interface DashboardClientProps {
 export function DashboardClient({ games, songsCount, lotoWordsCount, dataLoading = false, loadError = false }: DashboardClientProps) {
   const { profile, loading } = useAuth();
   const [query, setQuery] = useState('');
+  const [category, setCategory] = useState('Todas');
 
   // Visitantes (sem conta) podem navegar e abrir os jogos. Não há
   // redirecionamento para /login; o progresso simplesmente não é salvo.
 
+  // Categorias disponíveis derivadas do catálogo carregado: 'Todas' + únicas.
+  const categories = useMemo(() => {
+    const unique = Array.from(
+      new Set(games.map((game) => game.category).filter((c): c is string => Boolean(c)))
+    ).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+    return ['Todas', ...unique];
+  }, [games]);
+
   const filteredGames = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return games;
-    return games.filter(
-      (game) =>
+    return games.filter((game) => {
+      const matchesCategory = category === 'Todas' || game.category === category;
+      if (!matchesCategory) return false;
+      if (!q) return true;
+      return (
         game.title.toLowerCase().includes(q) ||
         (game.description ?? '').toLowerCase().includes(q) ||
         (game.subject?.name ?? '').toLowerCase().includes(q)
-    );
-  }, [games, query]);
+      );
+    });
+  }, [games, query, category]);
 
   // Mostra o skeleton enquanto a sessão é resolvida ou enquanto o catálogo
   // ainda está sendo carregado (inclusive para visitantes sem conta).
@@ -93,6 +105,32 @@ export function DashboardClient({ games, songsCount, lotoWordsCount, dataLoading
             </p>
           )}
         </div>
+
+        {categories.length > 1 && (
+          <div className="mb-8">
+            <p className="text-sm font-medium text-gray-600 mb-2">Filtrar por categoria</p>
+            <div className="flex flex-wrap gap-2">
+              {categories.map((cat) => {
+                const active = cat === category;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setCategory(cat)}
+                    aria-pressed={active}
+                    className={`rounded-full border-2 px-4 py-1.5 text-sm font-medium transition-colors ${
+                      active
+                        ? 'border-brand-500 bg-brand-500 text-white'
+                        : 'border-brand-200 bg-white text-brand-700 hover:border-brand-400 hover:bg-brand-50'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
 
         {loadError ? (
           <div className="flex flex-col items-center justify-center py-20 text-center">

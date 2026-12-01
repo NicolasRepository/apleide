@@ -4,26 +4,33 @@ import { createClient } from '@supabase/supabase-js';
 export async function GET(request: Request) {
   // Lê o token Bearer enviado pelo cliente (sessão autenticada do navegador).
   const token = request.headers.get('authorization')?.replace('Bearer ', '') ?? '';
-  if (!token) {
-    return NextResponse.json({ error: 'Não autorizado' }, { status: 401 });
-  }
 
   try {
-    // Cria um client anon escopado ao token do usuário, colocando-o no header
-    // Authorization global. Assim as queries rodam no backend como o usuário
-    // autenticado e as políticas de RLS "TO authenticated" são respeitadas.
-    const supabase = createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL as string,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY as string,
-      { global: { headers: { Authorization: `Bearer ${token}` } } }
-    );
+    // Sem token (visitante/anon): usa um client anônimo, sem header de
+    // Authorization, para ler APENAS o catálogo público. As políticas de RLS
+    // "TO anon, authenticated" liberam essas leituras. Nenhum dado específico
+    // de usuário é exposto aqui.
+    // Com token: escopa o client ao token do usuário (header Authorization
+    // global) e valida a sessão via getUser antes das leituras.
+    const supabase = token
+      ? createClient(
+          process.env.NEXT_PUBLIC_SUPABASE_URL as string,
+          process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY as string,
+          { global: { headers: { Authorization: `Bearer ${token}` } } }
+        )
+      : createClient(
+          process.env.NEXT_PUBLIC_SUPABASE_URL as string,
+          process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY as string
+        );
 
-    // Valida o token antes de executar as leituras pesadas.
-    const {
-      data: { user },
-    } = await supabase.auth.getUser(token);
-    if (!user) {
-      return NextResponse.json({ error: 'Não autorizado' }, { status: 401 });
+    if (token) {
+      // Valida o token antes de executar as leituras pesadas.
+      const {
+        data: { user },
+      } = await supabase.auth.getUser(token);
+      if (!user) {
+        return NextResponse.json({ error: 'Não autorizado' }, { status: 401 });
+      }
     }
 
     const [gamesResult, songsResult, lotoWordsResult] = await Promise.all([
