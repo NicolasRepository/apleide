@@ -12,6 +12,14 @@ import type { User } from '@supabase/supabase-js';
 import { supabase } from './supabase/client';
 import type { Profile, UserRole } from './types';
 
+export type RequestedRole = 'aluno' | 'professor';
+
+export interface SignUpResult {
+  error: string | null;
+  needsEmailConfirmation: boolean;
+  pendingProfessor: boolean;
+}
+
 interface AuthContextValue {
   user: User | null;
   profile: Profile | null;
@@ -20,8 +28,9 @@ interface AuthContextValue {
   signUp: (
     email: string,
     password: string,
-    fullName: string
-  ) => Promise<{ error: string | null }>;
+    fullName: string,
+    requestedRole: RequestedRole
+  ) => Promise<SignUpResult>;
   signOut: () => Promise<void>;
   refreshProfile: () => Promise<void>;
 }
@@ -92,18 +101,31 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return { error: error?.message ?? null };
   };
 
-  const signUp = async (email: string, password: string, fullName: string) => {
-    const { data, error } = await supabase.auth.signUp({
+  const signUp = async (
+    email: string,
+    password: string,
+    fullName: string,
+    requestedRole: RequestedRole
+  ): Promise<SignUpResult> => {
+    const pendingProfessor = requestedRole === 'professor';
+    const { error } = await supabase.auth.signUp({
       email,
       password,
-      options: { data: { full_name: fullName } },
+      options: {
+        data: {
+          full_name: fullName,
+          requested_role: pendingProfessor ? 'usuario_autorizado' : 'usuario_comum',
+        },
+      },
     });
-    if (error) return { error: error.message };
-
-    if (data.user) {
-      await supabase.auth.signInWithPassword({ email, password });
+    if (error) {
+      return { error: error.message, needsEmailConfirmation: false, pendingProfessor };
     }
-    return { error: null };
+
+    // Não fazemos login automático: assim, com a confirmação de e-mail do
+    // Supabase habilitada, o usuário precisa confirmar o e-mail antes do
+    // primeiro acesso.
+    return { error: null, needsEmailConfirmation: true, pendingProfessor };
   };
 
   const signOut = async () => {
