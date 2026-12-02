@@ -72,3 +72,18 @@ Mantenha commits pequenos, atômicos e com mensagens claras.
 - **Confirmação de e-mail via Brevo:** a configuração do Brevo para confirmação de e-mail
   **não está implementada** neste repositório. Ela precisa ser configurada manualmente
   (credenciais, templates e integração) fora do código versionado aqui.
+
+## 5. Conflito entre AGENTS.md e o prompt
+
+Quando houver conflito entre as regras deste guia e a instrução do prompt do usuário,
+a **prioridade é do prompt**: a instrução explícita do usuário prevalece sobre o que
+está escrito aqui. As regras das seções 1 a 4 continuam valendo como padrão; esta seção
+só trata do que fazer quando o prompt as sobrepõe explicitamente.
+
+Antes de aplicar a sobreposição, o agente deve **confirmar com o usuário**: perguntar se
+ele tem certeza e **mostrar o conflito específico** (qual regra do guia está sendo
+contrariada). Essa confirmação **não deve parar o fluxo de trabalho** do agente: o
+conflito é apresentado como uma decisão de permitir ou não (o botão de "permitir ou não"),
+e o fluxo segue normalmente assim que a permissão é concedida. Ou seja, não bloqueie nem
+interrompa o trabalho; apenas exiba o conflito para uma decisão rápida de permitir/negar e
+prossiga após a aprovação.
