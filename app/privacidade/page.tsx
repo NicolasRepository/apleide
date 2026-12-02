@@ -22,7 +22,7 @@ export default function PrivacidadePage() {
             Como coletamos, usamos e protegemos os dados de quem utiliza o Apleide. Este texto é
             informativo e não constitui aconselhamento jurídico.
           </p>
-          <p className="mt-4 text-sm text-gray-400">Última atualização: [inserir data]</p>
+          <p className="mt-4 text-sm text-gray-400">Última atualização: 01/12/2026</p>
         </div>
 
         <div className="space-y-8">
@@ -97,7 +97,7 @@ export default function PrivacidadePage() {
             <h2 className="text-2xl font-bold text-gray-900 mb-3">Encarregado e contato</h2>
             <p className="text-gray-600 leading-relaxed">
               Para dúvidas, solicitações ou para exercer seus direitos relacionados à proteção de
-              dados, fale com nosso encarregado pelo e-mail [inserir e-mail de contato]. Você também
+              dados, fale com nosso encarregado pelo e-mail nicolasalmeidafaria@gmail.com. Você também
               encontra outros canais na nossa{' '}
               <a href="/contato" className="text-brand-500 font-medium hover:underline">
                 página de Contato
