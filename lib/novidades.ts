@@ -1,0 +1,47 @@
+export type Novidade = {
+  data: string;
+  titulo: string;
+  descricao: string;
+  tag?: 'Novo' | 'Melhoria';
+};
+
+// Changelog versionado no repositório, voltado a professores e administradores.
+// Ordenado do mais novo para o mais antigo. Edite esta lista para anunciar
+// novas entregas (Fase 1: estático, sem banco de dados e sem editor administrativo).
+export const novidades: Novidade[] = [
+  {
+    data: '15 de março de 2026',
+    tag: 'Novo',
+    titulo: 'Jogo da Forca',
+    descricao:
+      'Chegou o Jogo da Forca! Você escolhe entre o modo normal, com 5 vidas, ou o modo infinito, para brincar sem contar erros. A professora cadastra as próprias palavras e frases, deixando o jogo com a cara da sua turma.',
+  },
+  {
+    data: '2 de março de 2026',
+    tag: 'Novo',
+    titulo: 'Jogo da memória com Lotoleitura',
+    descricao:
+      'Um novo jogo da memória usando a Lotoleitura. Dá para montar partidas com 5, 10 ou 20 imagens, e a criança associa cada palavra à imagem correspondente, treinando leitura de um jeito divertido.',
+  },
+  {
+    data: '18 de fevereiro de 2026',
+    tag: 'Melhoria',
+    titulo: 'Jogar novamente ficou mais fácil',
+    descricao:
+      'Ao terminar um exercício, você pode jogar novamente com o mesmo conteúdo, para reforçar o que a turma viu, ou pedir um conteúdo sorteado, para variar as atividades sem precisar configurar tudo de novo.',
+  },
+  {
+    data: '5 de fevereiro de 2026',
+    tag: 'Melhoria',
+    titulo: 'Ajustes de texto e de interface',
+    descricao:
+      'Fizemos correções de texto, como o plural de "imagens", e pequenos ajustes na interface para deixar as telas mais claras e agradáveis de usar no dia a dia da sala de aula.',
+  },
+  {
+    data: '22 de janeiro de 2026',
+    tag: 'Melhoria',
+    titulo: 'Tela de carregamento das imagens',
+    descricao:
+      'Adicionamos uma tela de carregamento que espera as imagens ficarem prontas antes de mostrar o exercício. Assim a atividade começa completa, sem figuras aparecendo aos poucos durante o jogo.',
+  },
+];
