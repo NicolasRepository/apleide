@@ -22,7 +22,7 @@ export default function TermosPage() {
             As regras para o uso da plataforma Apleide. Ao utilizar o serviço, você concorda
             com os termos descritos abaixo.
           </p>
-          <p className="mt-4 text-sm text-gray-400">Última atualização: [inserir data]</p>
+          <p className="mt-4 text-sm text-gray-400">Última atualização: 01/12/2026</p>
         </div>
 
         <div className="space-y-8">

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Navbar } from '@/components/site/Navbar';
 import { Footer } from '@/components/site/Footer';
-import { Mail, MessageCircle } from 'lucide-react';
+import { Mail } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Contato — Apleide',
@@ -20,14 +20,14 @@ export default function ContatoPage() {
             <span className="text-brand-500">Contato</span>
           </h1>
           <p className="text-lg text-gray-500 max-w-2xl mx-auto">
-            Precisa de ajuda ou quer enviar uma sugestão? Fale com a equipe do Apleide pelos canais
+            Precisa de ajuda ou quer enviar uma sugestão? Fale com a equipe do Apleide pelo e-mail
             abaixo.
           </p>
         </div>
 
         <div className="space-y-8">
           <section>
-            <div className="grid md:grid-cols-2 gap-4">
+            <div className="max-w-md">
               <div className="flex gap-4 rounded-xl border-2 border-brand-100 p-5 transition-all hover:border-brand-300">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-100 text-brand-600">
                   <Mail className="h-5 w-5" />
@@ -35,19 +35,7 @@ export default function ContatoPage() {
                 <div>
                   <h2 className="font-bold text-gray-900">E-mail</h2>
                   <p className="text-sm text-gray-500 mt-1">
-                    Escreva para [inserir e-mail de contato] e responderemos assim que possível.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex gap-4 rounded-xl border-2 border-brand-100 p-5 transition-all hover:border-brand-300">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-100 text-brand-600">
-                  <MessageCircle className="h-5 w-5" />
-                </div>
-                <div>
-                  <h2 className="font-bold text-gray-900">Outros canais</h2>
-                  <p className="text-sm text-gray-500 mt-1">
-                    [inserir outros canais de contato, como redes sociais ou telefone].
+                    Escreva para nicolasalmeidafaria@gmail.com e responderemos assim que possível.
                   </p>
                 </div>
               </div>
@@ -58,7 +46,7 @@ export default function ContatoPage() {
             <h2 className="text-2xl font-bold text-gray-900 mb-3">Para professores e responsáveis</h2>
             <p className="text-gray-600 leading-relaxed">
               Se você é professor ou responsável e tem dúvidas sobre o cadastro, a gestão das contas
-              das crianças ou o uso da plataforma em sala de aula, utilize os canais acima. Para
+              das crianças ou o uso da plataforma em sala de aula, utilize o e-mail acima. Para
               assuntos relacionados à privacidade e à proteção de dados, consulte a nossa{' '}
               <a href="/privacidade" className="text-brand-500 font-medium hover:underline">
                 Política de Privacidade

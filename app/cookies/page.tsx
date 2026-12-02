@@ -22,7 +22,7 @@ export default function CookiesPage() {
             Como o Apleide utiliza cookies e armazenamento no seu navegador para que a plataforma
             funcione corretamente.
           </p>
-          <p className="mt-4 text-sm text-gray-400">Última atualização: [inserir data]</p>
+          <p className="mt-4 text-sm text-gray-400">Última atualização: 01/12/2026</p>
         </div>
 
         <div className="space-y-8">
