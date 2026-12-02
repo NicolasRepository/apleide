@@ -31,6 +31,7 @@ export function Navbar() {
     { href: '/', label: 'Início' },
     { href: '/dashboard', label: 'Jogos' },
     { href: '/sobre', label: 'Sobre' },
+    { href: '/novidades', label: 'Novidades' },
     // Mostra "Criar Conteúdo" se for autorizado ou admin
     ...(isAutorizado ? [{ href: '/conteudo', label: 'Criar Conteúdo' }] : []),
     // Mostra "Administração" apenas se for admin
