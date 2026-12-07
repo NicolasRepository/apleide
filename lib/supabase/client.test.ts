@@ -11,10 +11,21 @@ import { describe, it, expect, vi } from 'vitest';
 // que as opções relevantes ao fluxo de recuperação de senha (flowType pkce +
 // detectSessionInUrl) sejam preservadas. Este teste FALHA se a migração for
 // revertida para createClient do @supabase/supabase-js.
-const createBrowserClient = vi.fn(() => ({ auth: {} }));
+type BrowserClientOptions = {
+  auth?: {
+    flowType?: string;
+    autoRefreshToken?: boolean;
+    detectSessionInUrl?: boolean;
+  };
+};
+
+const createBrowserClient = vi.fn(
+  (_url?: string, _key?: string, _options?: BrowserClientOptions) => ({ auth: {} }),
+);
 
 vi.mock('@supabase/ssr', () => ({
-  createBrowserClient: (...args: unknown[]) => createBrowserClient(...args),
+  createBrowserClient: (url: string, key: string, options?: BrowserClientOptions) =>
+    createBrowserClient(url, key, options),
 }));
 
 describe('lib/supabase/client', () => {
@@ -25,23 +36,13 @@ describe('lib/supabase/client', () => {
 
     expect(createBrowserClient).toHaveBeenCalledTimes(1);
 
-    const [url, anonKey, options] = createBrowserClient.mock.calls[0] as [
-      string,
-      string,
-      {
-        auth?: {
-          flowType?: string;
-          autoRefreshToken?: boolean;
-          detectSessionInUrl?: boolean;
-        };
-      },
-    ];
+    const [url, anonKey, options] = createBrowserClient.mock.calls[0];
 
     expect(typeof url).toBe('string');
     expect(typeof anonKey).toBe('string');
     // Preservados para o fluxo de /redefinir-senha (PASSWORD_RECOVERY).
-    expect(options.auth?.flowType).toBe('pkce');
-    expect(options.auth?.detectSessionInUrl).toBe(true);
-    expect(options.auth?.autoRefreshToken).toBe(true);
+    expect(options?.auth?.flowType).toBe('pkce');
+    expect(options?.auth?.detectSessionInUrl).toBe(true);
+    expect(options?.auth?.autoRefreshToken).toBe(true);
   });
 });

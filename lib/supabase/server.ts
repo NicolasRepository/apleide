@@ -1,6 +1,5 @@
 import { createServerClient, type CookieOptions } from '@supabase/ssr';
 import { cookies } from 'next/headers';
-import type { SupabaseClient } from '@supabase/supabase-js';
 
 // Cliente de servidor baseado em cookies (@supabase/ssr).
 //
@@ -11,7 +10,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 // então a sessão escrita pelo cliente do navegador é lida corretamente no
 // servidor. Usa SOMENTE a anon key; a service_role continua exclusiva de
 // lib/supabase/admin.ts e nunca chega ao cliente.
-export async function createSupabaseServerClient(): Promise<SupabaseClient> {
+export async function createSupabaseServerClient() {
   const cookieStore = cookies();
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL as string;
