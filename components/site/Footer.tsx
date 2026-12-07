@@ -4,7 +4,7 @@ import logo from '@/components/site/logo.png';
 
 export function Footer() {
   return (
-    <footer className="border-t border-brand-100 bg-white">
+    <footer className="border-t border-brand-100 bg-gradient-to-b from-white to-brand-50/40">
       <div className="mx-auto max-w-7xl px-4 py-8 md:px-6">
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
