@@ -53,3 +53,23 @@ jobs:
           # Supabase. Não são segredos reais; servem só para a compilação.
           NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
           NEXT_PUBLIC_SUPABASE_ANON_KEY: dummy-anon-key
+
+  # Varredura de segredos: roda o gitleaks sobre o código e o histórico para
+  # detectar credenciais (chaves, tokens, senhas) commitadas por engano. A
+  # auditoria da Fase 1 não encontrou segredos reais; este job é prevenção
+  # contínua e falha o build quando algo suspeito é detectado.
+  secret-scan:
+    name: Varredura de segredos (gitleaks)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+        with:
+          # fetch-depth 0 traz todo o histórico para o gitleaks varrer os commits.
+          fetch-depth: 0
+
+      - name: Executa gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
