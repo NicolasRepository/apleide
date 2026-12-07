@@ -60,30 +60,29 @@ export default function ConteudoPage() {
     }
 
     setLotoSaving(true);
-    const ext = lotoImage.name.split('.').pop();
-    const path = `${crypto.randomUUID()}.${ext}`;
 
-    const { error: uploadError } = await supabase.storage
-      .from('lotoleitura-images')
-      .upload(path, lotoImage);
+    // A imagem é enviada PARA uma rota de servidor, que valida os bytes reais
+    // (magic bytes), bloqueia SVG/não-imagem, aplica limite de tamanho e deriva
+    // a extensão do tipo detectado antes de gravar no bucket público. O
+    // navegador não é mais confiado para o conteúdo nem para a extensão. A
+    // sessão viaja em cookie (@supabase/ssr): credentials 'same-origin' envia o
+    // cookie e o servidor valida o usuário/papel (getRequestProfile).
+    const formData = new FormData();
+    formData.append('word', lotoWord.trim());
+    formData.append('literacy_level_id', lotoLevelId || '');
+    formData.append('image', lotoImage);
 
-    if (uploadError) {
-      toast.error(`Erro ao enviar imagem: ${uploadError.message}`);
-      setLotoSaving(false);
-      return;
-    }
-
-    const { data: publicUrl } = supabase.storage.from('lotoleitura-images').getPublicUrl(path);
-
-    const { error: insertError } = await supabase.from('lotoleitura_words').insert({
-      word: lotoWord.trim(),
-      image_url: publicUrl.publicUrl,
-      literacy_level_id: lotoLevelId || null,
+    const res = await fetch('/api/conteudo/lotoleitura-upload', {
+      method: 'POST',
+      credentials: 'same-origin',
+      body: formData,
     });
 
+    const data = await res.json().catch(() => ({}));
+
     setLotoSaving(false);
-    if (insertError) {
-      toast.error(`Erro ao cadastrar palavra: ${insertError.message}`);
+    if (!res.ok) {
+      toast.error(data.error ?? 'Erro ao cadastrar palavra');
       return;
     }
 

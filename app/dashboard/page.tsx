@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { supabase } from '@/lib/supabase/client';
 import type { GameRecord } from '@/lib/types';
 import { DashboardClient } from './DashboardClient';
 
@@ -21,16 +20,13 @@ export default function DashboardPage() {
 
     (async () => {
       try {
-        // A leitura do catálogo acontece no backend (/api/dashboard). O cliente
-        // apenas envia o token da sessão autenticada no header Authorization;
-        // a rota usa esse token para que as políticas de RLS "TO authenticated"
-        // sejam respeitadas nas SELECTs executadas no servidor.
-        const {
-          data: { session },
-        } = await supabase.auth.getSession();
-
+        // A leitura do catálogo acontece no backend (/api/dashboard). A sessão
+        // autenticada viaja em cookie (@supabase/ssr); com credentials
+        // 'same-origin' o navegador envia esse cookie automaticamente, e a rota
+        // valida a sessão para que as políticas de RLS "TO authenticated" sejam
+        // respeitadas nas SELECTs executadas no servidor.
         const res = await fetch('/api/dashboard', {
-          headers: { Authorization: `Bearer ${session?.access_token ?? ''}` },
+          credentials: 'same-origin',
         });
 
         if (!res.ok) throw new Error(`Falha ao carregar o dashboard: ${res.status}`);
