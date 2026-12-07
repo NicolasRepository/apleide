@@ -17,7 +17,7 @@ export const novidades: Novidade[] = [
       'Corrigimos uma falha que impedia o progresso dos jogos de ser salvo e deixamos o site mais resistente, pronto para muitas pessoas usando ao mesmo tempo. Também criamos verificações automáticas que conferem cada página antes de qualquer novidade ir para o ar, para que tudo continue funcionando direitinho.',
   },
   {
-    data: '01/12/2026',
+    data: '07/12/2026',
     tag: 'Melhoria',
     titulo: 'Visual novo do site',
     descricao:
