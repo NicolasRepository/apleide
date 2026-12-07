@@ -58,7 +58,7 @@ describe('Página /redefinir-senha', () => {
     expect(screen.getByLabelText('Confirmar nova senha')).toBeInTheDocument();
   });
 
-  it('submissão válida chama verifyOtp(type:recovery) e depois updateUser', async () => {
+  it('submissão válida chama verifyOtp(type:email) e depois updateUser', async () => {
     render(<RedefinirSenhaPage />);
 
     preencher('Email', 'maria@example.com');
@@ -73,7 +73,7 @@ describe('Página /redefinir-senha', () => {
     expect(verifyOtp).toHaveBeenCalledWith({
       email: 'maria@example.com',
       token: '123456',
-      type: 'recovery',
+      type: 'email',
     });
 
     await waitFor(() => expect(updateUser).toHaveBeenCalledWith({ password: 'novaSenha1' }));
