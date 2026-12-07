@@ -30,8 +30,8 @@ function RedefinirSenhaInner() {
     setError(null);
     setSuccess(false);
 
-    if (!/^\d{6}$/.test(code)) {
-      setError('Digite o código de 6 dígitos enviado para o seu email');
+    if (!/^\d{8}$/.test(code)) {
+      setError('Digite o código de 8 dígitos enviado para o seu email');
       return;
     }
 
@@ -50,7 +50,7 @@ function RedefinirSenhaInner() {
     // O código chega via signInWithOtp (endpoint de OTP por e-mail), que emite
     // um token do tipo 'email'. Esse tipo é o par correto de verificação; o
     // tipo 'recovery' pertence ao resetPasswordForEmail, que no flowType 'pkce'
-    // envia um link PKCE em vez do código de 6 dígitos. Após verificar o código,
+    // envia um link PKCE em vez do código de 8 dígitos. Após verificar o código,
     // a sessão fica ativa e updateUser({ password }) redefine a senha.
     const { error: verifyError } = await supabase.auth.verifyOtp({
       email: email.trim(),
@@ -89,7 +89,7 @@ function RedefinirSenhaInner() {
             </div>
             <CardTitle className="text-2xl font-bold">Definir nova senha</CardTitle>
             <CardDescription>
-              Digite o código de 6 dígitos que enviamos para o seu email e escolha uma nova senha
+              Digite o código de 8 dígitos que enviamos para o seu email e escolha uma nova senha
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -136,7 +136,7 @@ function RedefinirSenhaInner() {
                     <Label htmlFor="code">Código de verificação</Label>
                     <InputOTP
                       id="code"
-                      maxLength={6}
+                      maxLength={8}
                       pattern="[0-9]*"
                       inputMode="numeric"
                       value={code}
@@ -149,6 +149,8 @@ function RedefinirSenhaInner() {
                         <InputOTPSlot index={3} />
                         <InputOTPSlot index={4} />
                         <InputOTPSlot index={5} />
+                        <InputOTPSlot index={6} />
+                        <InputOTPSlot index={7} />
                       </InputOTPGroup>
                     </InputOTP>
                   </div>
