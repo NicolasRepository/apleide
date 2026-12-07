@@ -14,7 +14,7 @@ export function Footer() {
             className="h-10 w-10 object-contain"
             priority
             />
-            <span className="text-lg font-bold text-brand-500">
+            <span className="font-logo text-lg font-bold tracking-tight text-brand-500">
               Apleide
             </span>
           </div>
@@ -44,7 +44,7 @@ export function Footer() {
               </Link>
             </nav>
             <span className="text-sm text-gray-400">
-              © 2026 <span className="font-bold text-brand-500">Apleide</span>
+              © 2026 <span className="font-logo font-bold text-brand-500">Apleide</span>
             </span>
           </div>
         </div>
