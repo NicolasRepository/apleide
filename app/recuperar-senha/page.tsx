@@ -55,7 +55,7 @@ export default function RecuperarSenhaPage() {
               <Mail className="h-7 w-7" />
             </div>
             <CardTitle className="text-2xl font-bold">Recuperar senha</CardTitle>
-            <CardDescription>Enviaremos um link para você redefinir sua senha</CardDescription>
+            <CardDescription>Enviaremos um código para você redefinir sua senha</CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-4">
@@ -67,9 +67,23 @@ export default function RecuperarSenhaPage() {
               )}
 
               {sent && (
-                <div className="flex items-start gap-2 rounded-lg bg-green-50 border-2 border-green-200 px-4 py-3 text-sm text-green-700">
-                  <Check className="h-4 w-4 shrink-0 mt-0.5" />
-                  <span>Se o email existir, enviamos um link para redefinir a senha.</span>
+                <div className="space-y-3">
+                  <div className="flex items-start gap-2 rounded-lg bg-green-50 border-2 border-green-200 px-4 py-3 text-sm text-green-700">
+                    <Check className="h-4 w-4 shrink-0 mt-0.5" />
+                    <span>Se o email existir, enviamos um código para redefinir a senha.</span>
+                  </div>
+                  <Link
+                    href={`/redefinir-senha${email.trim() ? `?email=${encodeURIComponent(email.trim())}` : ''}`}
+                    className="block"
+                  >
+                    <Button
+                      type="button"
+                      className="w-full bg-brand-500 hover:bg-brand-600 text-white shadow-md shadow-brand-500/30"
+                    >
+                      Já tenho um código
+                      <ArrowRight className="ml-2 h-4 w-4" />
+                    </Button>
+                  </Link>
                 </div>
               )}
 
@@ -102,7 +116,7 @@ export default function RecuperarSenhaPage() {
                 disabled={submitting}
                 className="w-full bg-brand-500 hover:bg-brand-600 text-white shadow-md shadow-brand-500/30"
               >
-                {submitting ? 'Enviando...' : 'Enviar link'}
+                {submitting ? 'Enviando...' : 'Enviar código'}
                 {!submitting && <ArrowRight className="ml-2 h-4 w-4" />}
               </Button>
             </form>
