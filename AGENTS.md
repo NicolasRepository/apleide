@@ -13,7 +13,7 @@ e acessibilidade para lousas interativas.
 - **Next.js 13.5.1** (App Router) + **TypeScript** + **React 18**
 - **Supabase** como backend (autenticação e banco de dados PostgreSQL)
 - **Tailwind CSS** + **Radix UI / shadcn** na interface
-- Deploy via **Netlify** (`netlify.toml`, `@netlify/plugin-nextjs`)
+- Deploy via **Vercel** (Next.js detectado automaticamente; sem arquivo de configuração de deploy)
 
 **Estrutura de pastas:**
 
