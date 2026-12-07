@@ -73,11 +73,22 @@ Mantenha commits pequenos, atômicos e com mensagens claras.
   configurada em produção (SMTP no painel do Supabase); credenciais/templates ficam
   fora do código versionado.
 
-## 5. Conflito entre AGENTS.md e o prompt
+## 5. Execução de testes e build
+
+Os testes (`vitest`), o `typecheck`, o `lint` e o `build` são executados automaticamente
+pelo workflow de CI em `.github/workflows/ci.yml` a cada push/PR — essa é a validação
+autoritativa. Em ambientes de agente sem acesso ao registro npm (onde `npm install` falha
+e não há `node_modules`), não tente rodar `npm test`/`npm run build`/`typecheck`/`lint`
+localmente: eles vão falhar por falta de dependências, não por erro do código. Nesses
+casos, valide por revisão de código e testes corretos por construção, faça o push e confie
+no CI como gate. Quando o ambiente tiver dependências instaláveis, rode os testes
+normalmente antes de publicar.
+
+## 6. Conflito entre AGENTS.md e o prompt
 
 Quando houver conflito entre as regras deste guia e a instrução do prompt do usuário,
 a **prioridade é do prompt**: a instrução explícita do usuário prevalece sobre o que
-está escrito aqui. As regras das seções 1 a 4 continuam valendo como padrão; esta seção
+está escrito aqui. As regras das seções 1 a 5 continuam valendo como padrão; esta seção
 só trata do que fazer quando o prompt as sobrepõe explicitamente.
 
 Antes de aplicar a sobreposição, o agente deve **confirmar com o usuário**: perguntar se
