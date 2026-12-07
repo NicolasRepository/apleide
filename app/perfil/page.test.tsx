@@ -49,6 +49,10 @@ describe('Página /perfil', () => {
     expect(screen.getByText('Alterar nome')).toBeInTheDocument();
     expect(screen.getByText('Trocar email')).toBeInTheDocument();
     expect(screen.getByText('Redefinir senha')).toBeInTheDocument();
-    expect(screen.getByText('Apagar minha conta')).toBeInTheDocument();
+    // "Apagar minha conta" aparece como rótulo (<p>) e como botão de ação;
+    // miramos no botão, que é o elemento acionável relevante.
+    expect(
+      screen.getByRole('button', { name: 'Apagar minha conta' })
+    ).toBeInTheDocument();
   });
 });

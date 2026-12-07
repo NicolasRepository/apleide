@@ -10,6 +10,7 @@ describe('Página /privacidade', () => {
   it('renderiza o título Política de Privacidade', () => {
     render(<PrivacidadePage />);
     expect(screen.getByRole('heading', { name: /Política de Privacidade/i })).toBeInTheDocument();
-    expect(screen.getByText(/LGPD/i)).toBeInTheDocument();
+    // "LGPD" aparece em vários parágrafos; miramos no heading único da seção.
+    expect(screen.getByRole('heading', { name: /LGPD/i })).toBeInTheDocument();
   });
 });
