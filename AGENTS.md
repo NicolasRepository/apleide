@@ -69,9 +69,9 @@ Mantenha commits pequenos, atômicos e com mensagens claras.
 
 ## 4. Manual / Fora de escopo
 
-- **Confirmação de e-mail via Brevo:** a configuração do Brevo para confirmação de e-mail
-  **não está implementada** neste repositório. Ela precisa ser configurada manualmente
-  (credenciais, templates e integração) fora do código versionado aqui.
+- **Confirmação de e-mail via Brevo:** a confirmação de e-mail via Brevo já está
+  configurada em produção (SMTP no painel do Supabase); credenciais/templates ficam
+  fora do código versionado.
 
 ## 5. Conflito entre AGENTS.md e o prompt
 
