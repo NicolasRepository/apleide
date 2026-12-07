@@ -11,17 +11,6 @@
     "test": "vitest run",
     "test:watch": "vitest"
   },
-  "devDependencies": {
-    "@testing-library/jest-dom": "^6.4.8",
-    "@testing-library/react": "^16.0.1",
-    "@testing-library/user-event": "^14.5.2",
-    "@vitejs/plugin-react": "~4.3.4",
-    "jsdom": "^25.0.0",
-    "vitest": "^2.1.9"
-  },
-  "overrides": {
-    "vite": "^5.4.11"
-  },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",
     "@netlify/plugin-nextjs": "^5.15.1",
@@ -83,5 +72,16 @@
     "typescript": "5.2.2",
     "vaul": "^0.9.9",
     "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "6.5.0",
+    "@testing-library/react": "16.0.1",
+    "@testing-library/user-event": "14.5.2",
+    "@vitejs/plugin-react": "4.3.4",
+    "jsdom": "25.0.1",
+    "vitest": "1.6.1"
+  },
+  "overrides": {
+    "vite": "5.4.20"
   }
 }
