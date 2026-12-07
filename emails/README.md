@@ -10,6 +10,16 @@ cabeçalho e rodapé já inline), pensado para ser colado diretamente. O arquivo
 `_base.html` documenta o esqueleto compartilhado (cabeçalho com logo em barra laranja +
 rodapé) e marca onde o corpo de cada e-mail entra.
 
+> **Nunca use comentários HTML (`<!-- ... -->`) nos templates enviáveis.** O editor de
+> templates do Supabase falha de forma **silenciosa** ao salvar quando o HTML contém
+> comentários: ele mantém o conteúdo antigo sem erro aparente e o e-mail desatualizado
+> continua sendo enviado. Por isso os quatro templates enviáveis
+> (`confirmar-cadastro.html`, `redefinir-senha.html`, `alterar-email.html`,
+> `magic-link.html`) **não** têm comentários; toda documentação sobre eles mora aqui,
+> neste README. O `_base.html` mantém comentários apenas porque é um esqueleto de
+> referência e **nunca** é colado no Supabase — se copiar um trecho dele para um template
+> enviável, remova os comentários antes de colar. (Ver AGENTS.md, seção 4.)
+
 ## Premissa de entrega
 
 > **Assumimos que o Brevo é o provedor SMTP do Supabase Auth.**
