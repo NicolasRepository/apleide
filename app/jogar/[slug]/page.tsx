@@ -3,6 +3,7 @@
 import { useCallback } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import { useAuth } from '@/lib/auth-context';
+import { supabase } from '@/lib/supabase/client';
 import { useGameBySlug } from '@/hooks/use-games';
 import { getGameComponent } from '@/lib/game-registry';
 import { GameLoadingSkeleton } from '@/components/ui/page-skeletons';
@@ -22,9 +23,19 @@ export default function PlayGamePage() {
     async (finalScore: number) => {
       if (!user) return;
       try {
+        // A rota /api/progress autentica pelo Bearer token da sessão atual
+        // (mesmo padrão de /api/dashboard). Sem este header o backend devolve
+        // 401 e o progresso não é salvo.
+        const {
+          data: { session },
+        } = await supabase.auth.getSession();
+
         await fetch('/api/progress', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${session?.access_token ?? ''}`,
+          },
           body: JSON.stringify({ gameSlug: slug, score: finalScore, completed: true }),
         });
       } catch (err) {
@@ -49,7 +60,7 @@ export default function PlayGamePage() {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-white gap-4">
         <h1 className="text-2xl font-bold text-gray-900">Jogo não encontrado</h1>
-        <p className="text-gray-500">O jogo "{slug}" não existe ou não está disponível.</p>
+        <p className="text-gray-500">O jogo &quot;{slug}&quot; não existe ou não está disponível.</p>
         <button
           onClick={() => router.push('/dashboard')}
           className="px-6 py-3 rounded-xl bg-brand-500 text-white font-semibold hover:bg-brand-600 transition-colors"
@@ -66,7 +77,7 @@ export default function PlayGamePage() {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-white gap-4">
         <h1 className="text-2xl font-bold text-gray-900">Tipo de jogo não suportado</h1>
-        <p className="text-gray-500">O tipo "{game.game_type}" ainda não tem um componente registrado.</p>
+        <p className="text-gray-500">O tipo &quot;{game.game_type}&quot; ainda não tem um componente registrado.</p>
         <button
           onClick={() => router.push('/dashboard')}
           className="px-6 py-3 rounded-xl bg-brand-500 text-white font-semibold hover:bg-brand-600 transition-colors"

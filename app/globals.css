@@ -29,6 +29,7 @@
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
     --radius: 0.75rem;
+    --font-logo: 'Baloo 2', 'Trebuchet MS', 'Segoe UI', 'Verdana', ui-rounded, system-ui, sans-serif;
   }
 
   .dark {
@@ -97,5 +98,23 @@
   }
   .scrollbar-hide::-webkit-scrollbar {
     display: none;
+  }
+
+  /* Subtle dotted accent used behind the home hero (brand colored, very light). */
+  .bg-brand-grid {
+    background-image: radial-gradient(
+      rgba(255, 102, 0, 0.12) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+  }
+
+  /* Soft layered card: light border + gentle outer shadow + inner highlight.
+     Inspired by modern bento cards; works with rounded-2xl/3xl. */
+  .card-soft {
+    box-shadow:
+      0 1px 2px rgba(17, 24, 39, 0.04),
+      0 8px 24px -12px rgba(255, 102, 0, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.6);
   }
 }
