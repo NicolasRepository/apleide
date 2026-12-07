@@ -43,17 +43,17 @@ export function Navbar() {
     : profile?.email?.[0]?.toUpperCase() ?? 'U';
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-brand-100 bg-white/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-50 w-full border-b border-brand-100/80 bg-white/80 backdrop-blur-md shadow-sm shadow-brand-500/[0.03]">
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 md:px-6">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2">
+        <Link href="/" className="flex items-center gap-2 transition-transform active:scale-[0.98]">
           <Image
             src={logo}
             alt="Apleide"
             className="h-10 w-10 object-contain"
             priority
           />
-          <span className="text-xl font-bold text-brand-500 hidden sm:block">
+          <span className="font-logo text-xl font-bold tracking-tight text-brand-500 hidden sm:block">
             Apleide
           </span>
         </Link>
@@ -119,12 +119,12 @@ export function Navbar() {
           ) : (
             <div className="flex items-center gap-2">
               <Link href="/login">
-                <Button variant="ghost" size="sm" className="text-brand-600 hover:bg-brand-50">
+                <Button variant="ghost" size="sm" className="rounded-full text-brand-600 hover:bg-brand-50">
                   Entrar
                 </Button>
               </Link>
               <Link href="/cadastro">
-                <Button size="sm" className="bg-brand-500 hover:bg-brand-600 text-white">
+                <Button size="sm" className="rounded-full bg-brand-500 hover:bg-brand-600 text-white shadow-sm shadow-brand-500/20">
                   Cadastrar
                 </Button>
               </Link>
