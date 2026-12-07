@@ -15,6 +15,18 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
     // dispara o evento PASSWORD_RECOVERY. Deixamos explícito para não
     // depender do default da versão instalada do @supabase/supabase-js.
     detectSessionInUrl: true,
-    flowType: 'implicit',
+    // flowType 'pkce': o token de acesso NÃO fica mais exposto no hash da URL
+    // (como acontecia com o fluxo 'implicit'), reduzindo a superfície de
+    // exfiltração por XSS. O pkce continua emitindo o evento PASSWORD_RECOVERY
+    // ao abrir o link de recuperação, então o fluxo de /redefinir-senha segue
+    // funcionando com detectSessionInUrl acima.
+    //
+    // NOTE (residual): o passo seguinte pretendido é migrar a sessão para
+    // cookie HttpOnly usando o padrão @supabase/ssr, de modo que o token deixe
+    // de ficar em storage acessível por JavaScript. Isso foi adiado porque a
+    // dependência @supabase/ssr não pôde ser instalada neste ambiente (registry
+    // npm bloqueado). Até lá, a sessão continua em storage do navegador, mas
+    // sem o token no hash da URL.
+    flowType: 'pkce',
   },
 });
