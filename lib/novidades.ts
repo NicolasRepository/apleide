@@ -12,6 +12,13 @@ export const novidades: Novidade[] = [
   {
     data: '07/12/2026',
     tag: 'Melhoria',
+    titulo: 'Mais segurança para contas, imagens e acesso',
+    descricao:
+      'Reforçamos a segurança da plataforma: as contas ficaram mais protegidas contra tentativas de acesso indevido às áreas administrativas, o envio de imagens agora passa por uma conferência que só aceita fotos de verdade (bloqueando arquivos disfarçados), e o login ganhou proteções extras para manter os dados de cada pessoa mais seguros. Tudo isso acontece nos bastidores, sem mudar o jeito de usar o site.',
+  },
+  {
+    data: '07/12/2026',
+    tag: 'Melhoria',
     titulo: 'Site mais estável e salvamento de progresso corrigido',
     descricao:
       'Corrigimos uma falha que impedia o progresso dos jogos de ser salvo e deixamos o site mais resistente, pronto para muitas pessoas usando ao mesmo tempo. Também criamos verificações automáticas que conferem cada página antes de qualquer novidade ir para o ar, para que tudo continue funcionando direitinho.',
