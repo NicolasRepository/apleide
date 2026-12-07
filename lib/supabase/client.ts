@@ -18,9 +18,13 @@ const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY as string;
 //
 // O createBrowserClient usa, por padrão, flowType 'pkce' e detectSessionInUrl
 // true. Mantemos essas opções EXPLÍCITAS para não depender do default da versão
-// instalada e para preservar o fluxo de recuperação de senha: ao abrir o link
-// de /redefinir-senha, o SDK lê o token da URL e dispara o evento
-// PASSWORD_RECOVERY, exatamente como antes.
+// instalada e para preservar os demais fluxos de autenticação (login, OAuth e
+// a troca de código PKCE). A recuperação de senha NÃO depende mais de ler o
+// token da URL nem do evento PASSWORD_RECOVERY: agora ela usa um código OTP
+// numérico (6 dígitos) enviado por e-mail e verificado com
+// supabase.auth.verifyOtp({ type: 'recovery' }) na página /redefinir-senha.
+// Assim a redefinição funciona mesmo quando o e-mail é aberto em outro
+// navegador ou dispositivo (cross-device).
 export const supabase = createBrowserClient(supabaseUrl, supabaseAnonKey, {
   auth: {
     autoRefreshToken: true,
