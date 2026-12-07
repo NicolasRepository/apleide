@@ -62,7 +62,7 @@ describe('Página /redefinir-senha', () => {
     render(<RedefinirSenhaPage />);
 
     preencher('Email', 'maria@example.com');
-    preencherCodigo('123456');
+    preencherCodigo('12345678');
     preencher('Nova senha', 'novaSenha1');
     preencher('Confirmar nova senha', 'novaSenha1');
 
@@ -72,7 +72,7 @@ describe('Página /redefinir-senha', () => {
 
     expect(verifyOtp).toHaveBeenCalledWith({
       email: 'maria@example.com',
-      token: '123456',
+      token: '12345678',
       type: 'email',
     });
 
@@ -95,7 +95,7 @@ describe('Página /redefinir-senha', () => {
     render(<RedefinirSenhaPage />);
 
     preencher('Email', 'maria@example.com');
-    preencherCodigo('123456');
+    preencherCodigo('12345678');
     preencher('Nova senha', 'novaSenha1');
     preencher('Confirmar nova senha', 'novaSenha1');
 
@@ -109,17 +109,17 @@ describe('Página /redefinir-senha', () => {
     expect(updateUser).not.toHaveBeenCalled();
   });
 
-  it('código com menos de 6 dígitos curto-circuita antes de qualquer chamada Supabase', () => {
+  it('código com menos de 8 dígitos curto-circuita antes de qualquer chamada Supabase', () => {
     render(<RedefinirSenhaPage />);
 
     preencher('Email', 'maria@example.com');
-    preencherCodigo('123');
+    preencherCodigo('12345');
     preencher('Nova senha', 'novaSenha1');
     preencher('Confirmar nova senha', 'novaSenha1');
 
     fireEvent.click(screen.getByRole('button', { name: /Redefinir senha/i }));
 
-    expect(screen.getByText('Digite o código de 6 dígitos enviado para o seu email')).toBeInTheDocument();
+    expect(screen.getByText('Digite o código de 8 dígitos enviado para o seu email')).toBeInTheDocument();
     expect(verifyOtp).not.toHaveBeenCalled();
     expect(updateUser).not.toHaveBeenCalled();
   });
@@ -128,7 +128,7 @@ describe('Página /redefinir-senha', () => {
     render(<RedefinirSenhaPage />);
 
     preencher('Email', 'maria@example.com');
-    preencherCodigo('123456');
+    preencherCodigo('12345678');
     preencher('Nova senha', 'novaSenha1');
     preencher('Confirmar nova senha', 'outraSenha2');
 
