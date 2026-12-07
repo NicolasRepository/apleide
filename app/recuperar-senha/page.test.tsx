@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 
 const authState: { user: unknown; loading: boolean } = { user: null, loading: false };
 const push = vi.fn();
@@ -9,8 +9,9 @@ vi.mock('@/lib/auth-context', () => ({
 }));
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push }) }));
 vi.mock('@/components/site/Navbar', () => ({ Navbar: () => <nav data-testid="navbar" /> }));
+const signInWithOtp = vi.fn();
 vi.mock('@/lib/supabase/client', () => ({
-  supabase: { auth: { resetPasswordForEmail: vi.fn() } },
+  supabase: { auth: { signInWithOtp: (...args: unknown[]) => signInWithOtp(...args) } },
 }));
 
 import RecuperarSenhaPage from './page';
@@ -19,6 +20,8 @@ beforeEach(() => {
   authState.user = null;
   authState.loading = false;
   push.mockClear();
+  signInWithOtp.mockReset();
+  signInWithOtp.mockResolvedValue({ error: null });
 });
 
 describe('Página /recuperar-senha', () => {
@@ -35,5 +38,28 @@ describe('Página /recuperar-senha', () => {
     authState.user = { id: 'u1' };
     render(<RecuperarSenhaPage />);
     expect(push).toHaveBeenCalledWith('/dashboard');
+  });
+
+  it('dispara signInWithOtp (OTP de recuperação) com shouldCreateUser:false e não resetPasswordForEmail', async () => {
+    render(<RecuperarSenhaPage />);
+
+    fireEvent.change(screen.getByLabelText('Email'), {
+      target: { value: 'maria@example.com' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Enviar código/i }));
+
+    await waitFor(() => expect(signInWithOtp).toHaveBeenCalledTimes(1));
+
+    expect(signInWithOtp).toHaveBeenCalledWith(
+      expect.objectContaining({
+        email: 'maria@example.com',
+        options: expect.objectContaining({ shouldCreateUser: false }),
+      })
+    );
+
+    // Mensagem de sucesso segura contra enumeração permanece.
+    expect(
+      await screen.findByText(/Se o email existir, enviamos um código/i)
+    ).toBeInTheDocument();
   });
 });
