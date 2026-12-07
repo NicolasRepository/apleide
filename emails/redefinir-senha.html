@@ -1,14 +1,21 @@
 <!DOCTYPE html>
 <!--
-  redefinir-senha.html — Supabase Auth: "Reset password".
+  redefinir-senha.html — e-mail de recuperação de senha do Apleide (fluxo por código OTP).
   Assunto sugerido: Redefinição de senha — Apleide
-  Variável usada: {{ .Token }} (código de 6 dígitos que o usuário digita em /redefinir-senha).
-    O código funciona entre dispositivos/navegadores, ao contrário do link PKCE
-    ({{ .ConfirmationURL }}), que só pode ser trocado no navegador que pediu a recuperação.
-    O link é mantido apenas como atalho secundário (funciona no mesmo navegador).
+  Variável usada: {{ .Token }} — código de 6 dígitos que o usuário digita em /redefinir-senha.
+    NÃO usa {{ .ConfirmationURL }}: no fluxo atual o app dispara a recuperação via
+    signInWithOtp, e esse link mágico AUTENTICA/LOGA o usuário ao ser clicado. Por decisão
+    de segurança (Opção C), nenhum link deste e-mail pode logar o usuário. A troca de senha
+    é feita apenas digitando o código {{ .Token }}.
+    O único link presente é um link "burro" de navegação (URL absoluta e fixa, sem token)
+    para a página /redefinir-senha; ele só abre a página onde o código é digitado e nunca
+    autentica.
   Substitua {{LOGO_URL}} por uma URL pública do PNG da logo.
   ATENÇÃO: este template precisa ser colado MANUALMENTE no painel do Supabase em
-    Authentication -> Email Templates -> Reset password.
+    Authentication -> Email Templates. Como o disparo da recuperação usa signInWithOtp
+    (OTP por e-mail), o código {{ .Token }} é renderizado pelo template de Magic Link /
+    e-mail OTP; confirme no painel qual template está efetivamente sendo usado para o
+    disparo de recuperação antes de colar (pode ser "Magic Link" em vez de "Reset password").
 -->
 <html lang="pt-BR">
   <head>
@@ -60,12 +67,12 @@
                   "Código de verificação", em <strong>/redefinir-senha</strong>.
                 </p>
 
-                <p style="margin:24px 0 0 0; color:#6B7280; font-size:13px; line-height:20px;">
-                  Prefere usar o mesmo dispositivo? Você também pode abrir este link
-                  (funciona apenas no navegador que pediu a recuperação):
+                <p style="margin:24px 0 0 0; color:#6B7280; font-size:14px; line-height:20px;">
+                  Ainda não está na página de redefinição? Abra o endereço abaixo e digite o
+                  código acima (este link apenas abre a página, não acessa a sua conta):
                 </p>
                 <p style="margin:8px 0 0 0; font-size:14px; line-height:20px; word-break:break-all;">
-                  <a href="{{ .ConfirmationURL }}" target="_blank" style="color:#FF6600; text-decoration:underline; word-break:break-all;">{{ .ConfirmationURL }}</a>
+                  <a href="https://apleide.vercel.app/redefinir-senha" target="_blank" style="color:#FF6600; text-decoration:underline; word-break:break-all;">https://apleide.vercel.app/redefinir-senha</a>
                 </p>
 
                 <p style="margin:24px 0 0 0; color:#6B7280; font-size:13px; line-height:20px;">
