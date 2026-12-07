@@ -10,6 +10,13 @@ export type Novidade = {
 // novas entregas (Fase 1: estático, sem banco de dados e sem editor administrativo).
 export const novidades: Novidade[] = [
   {
+    data: '07/12/2026',
+    tag: 'Melhoria',
+    titulo: 'Site mais estável e salvamento de progresso corrigido',
+    descricao:
+      'Corrigimos uma falha que impedia o progresso dos jogos de ser salvo e deixamos o site mais resistente, pronto para muitas pessoas usando ao mesmo tempo. Também criamos verificações automáticas que conferem cada página antes de qualquer novidade ir para o ar, para que tudo continue funcionando direitinho.',
+  },
+  {
     data: '01/12/2026',
     tag: 'Novo',
     titulo: 'Jogo da Forca',
