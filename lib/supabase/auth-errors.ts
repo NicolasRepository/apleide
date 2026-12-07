@@ -52,6 +52,14 @@ export function traduzirErroAuth(message: string | undefined | null): string {
     return 'Muitas tentativas. Aguarde alguns instantes e tente novamente.';
   }
   if (
+    normalized.includes('otp') ||
+    normalized.includes('token has expired or is invalid') ||
+    normalized.includes('invalid token') ||
+    normalized.includes('token is invalid')
+  ) {
+    return 'Código inválido ou expirado. Solicite um novo código.';
+  }
+  if (
     normalized.includes('token has expired') ||
     normalized.includes('expired') ||
     normalized.includes('invalid or has expired')
