@@ -83,6 +83,34 @@ CREATE POLICY "update_own_profile" ON profiles
   FOR UPDATE TO authenticated
   USING (auth.uid() = id) WITH CHECK (auth.uid() = id);
 
+-- Guarda de colunas sensíveis: role, account_status e requested_role só podem
+-- ser escritas via service_role (rotas admin). A política update_own_profile
+-- acima não restringe colunas, então um trigger BEFORE UPDATE rejeita qualquer
+-- alteração dessas colunas feita pelo papel 'authenticated' (usuário logado via
+-- anon key), evitando auto-promoção a usuario_admin. service_role ignora RLS e
+-- roda sob outro papel, então o caminho admin continua funcionando.
+-- (Definido na migration 20261007000000_restrict_profile_sensitive_columns.sql.)
+CREATE OR REPLACE FUNCTION guard_profile_sensitive_columns()
+RETURNS TRIGGER AS $$
+BEGIN
+  IF auth.role() = 'authenticated' AND (
+       NEW.role           IS DISTINCT FROM OLD.role
+    OR NEW.account_status  IS DISTINCT FROM OLD.account_status
+    OR NEW.requested_role  IS DISTINCT FROM OLD.requested_role
+  ) THEN
+    RAISE EXCEPTION 'Alteracao de role/account_status/requested_role nao permitida para o proprio usuario (somente via service_role)'
+      USING ERRCODE = 'insufficient_privilege';
+  END IF;
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER
+  SET search_path = public, pg_temp;
+
+DROP TRIGGER IF EXISTS on_profiles_guard_sensitive ON profiles;
+CREATE TRIGGER on_profiles_guard_sensitive
+  BEFORE UPDATE ON profiles
+  FOR EACH ROW EXECUTE FUNCTION guard_profile_sensitive_columns();
+
 -- SUBJECTS: leitura pública para usuários autenticados.
 DROP POLICY IF EXISTS "select_subjects" ON subjects;
 CREATE POLICY "select_subjects" ON subjects
