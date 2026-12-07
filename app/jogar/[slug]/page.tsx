@@ -3,7 +3,6 @@
 import { useCallback } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import { useAuth } from '@/lib/auth-context';
-import { supabase } from '@/lib/supabase/client';
 import { useGameBySlug } from '@/hooks/use-games';
 import { getGameComponent } from '@/lib/game-registry';
 import { GameLoadingSkeleton } from '@/components/ui/page-skeletons';
@@ -23,18 +22,14 @@ export default function PlayGamePage() {
     async (finalScore: number) => {
       if (!user) return;
       try {
-        // A rota /api/progress autentica pelo Bearer token da sessão atual
-        // (mesmo padrão de /api/dashboard). Sem este header o backend devolve
-        // 401 e o progresso não é salvo.
-        const {
-          data: { session },
-        } = await supabase.auth.getSession();
-
+        // A rota /api/progress autentica pela sessão em cookie (@supabase/ssr).
+        // Com credentials 'same-origin' o cookie é enviado automaticamente;
+        // sem sessão válida o backend devolve 401 e o progresso não é salvo.
         await fetch('/api/progress', {
           method: 'POST',
+          credentials: 'same-origin',
           headers: {
             'Content-Type': 'application/json',
-            Authorization: `Bearer ${session?.access_token ?? ''}`,
           },
           body: JSON.stringify({ gameSlug: slug, score: finalScore, completed: true }),
         });

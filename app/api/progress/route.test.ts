@@ -1,38 +1,50 @@
 // @vitest-environment node
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
-// Mock do SDK do Supabase: a rota importa createClient de '@supabase/supabase-js'.
-// Controlamos getUser (sessão) e as leituras/escritas por tabela a cada teste.
+// Mock do SDK do Supabase: a rota importa createClient de '@supabase/supabase-js'
+// (caminho Bearer) e createSupabaseServerClient (caminho cookie, via
+// '@supabase/ssr'). Ambos devolvem o MESMO client fake, então controlamos
+// getUser (sessão) e as leituras/escritas por tabela a cada teste,
+// independentemente de o teste usar Bearer ou cookie.
 const state: {
   user: { id: string } | null;
   game: { id: string } | null;
   insertError: unknown;
 } = { user: null, game: null, insertError: null };
 
-vi.mock('@supabase/supabase-js', () => {
+function makeFakeClient() {
   return {
-    createClient: () => ({
-      auth: {
-        getUser: vi.fn().mockImplementation(() =>
-          Promise.resolve({ data: { user: state.user }, error: null })
-        ),
-      },
-      from: (_table: string) => {
-        const chain: Record<string, unknown> = {};
-        chain.select = () => chain;
-        chain.eq = () => chain;
-        chain.maybeSingle = () => Promise.resolve({ data: state.game, error: null });
-        chain.insert = () => chain;
-        chain.single = () =>
-          Promise.resolve({
-            data: state.insertError ? null : { id: 'progress-1' },
-            error: state.insertError,
-          });
-        return chain;
-      },
-    }),
+    auth: {
+      getUser: vi.fn().mockImplementation(() =>
+        Promise.resolve({ data: { user: state.user }, error: null })
+      ),
+    },
+    from: (_table: string) => {
+      const chain: Record<string, unknown> = {};
+      chain.select = () => chain;
+      chain.eq = () => chain;
+      chain.maybeSingle = () => Promise.resolve({ data: state.game, error: null });
+      chain.insert = () => chain;
+      chain.single = () =>
+        Promise.resolve({
+          data: state.insertError ? null : { id: 'progress-1' },
+          error: state.insertError,
+        });
+      return chain;
+    },
   };
+}
+
+vi.mock('@supabase/supabase-js', () => {
+  return { createClient: () => makeFakeClient() };
 });
+
+// Caminho cookie (sem Bearer): createSupabaseServerClient devolve o mesmo
+// client fake. Assim o teste "sem Bearer" exercita o fallback de cookie e
+// continua retornando 401 quando não há usuário na sessão.
+vi.mock('@/lib/supabase/server', () => ({
+  createSupabaseServerClient: vi.fn(async () => makeFakeClient()),
+}));
 
 import { POST } from './route';
 import { makeRequest } from '@/test/helpers';
@@ -46,11 +58,26 @@ beforeEach(() => {
 });
 
 describe('POST /api/progress', () => {
-  it('retorna 401 quando não há Bearer token (regressão do bug de progresso)', async () => {
+  it('retorna 401 sem Bearer e sem sessão em cookie (caminho cookie, getUser vazio)', async () => {
+    state.user = null;
     const res = await POST(
       makeRequest(URL, { method: 'POST', body: { gameSlug: 'forca', score: 10 } }) as never
     );
     expect(res.status).toBe(401);
+  });
+
+  it('retorna 200 pela sessão em cookie (sem Bearer) quando há usuário', async () => {
+    state.user = { id: 'user-cookie' };
+    state.game = { id: 'game-1' };
+    const res = await POST(
+      makeRequest(URL, {
+        method: 'POST',
+        body: { gameSlug: 'forca', score: 7, completed: true },
+      }) as never
+    );
+    expect(res.status).toBe(200);
+    const json = await res.json();
+    expect(json.success).toBe(true);
   });
 
   it('retorna 401 quando o token é inválido (getUser sem usuário)', async () => {
