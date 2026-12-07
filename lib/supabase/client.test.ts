@@ -1,39 +1,47 @@
 import { describe, it, expect, vi } from 'vitest';
 
-// Regressão do item de auditoria 03 (sessão em storage do navegador).
+// Regressão do item de auditoria 03 (sessão fora de storage acessível por JS).
 //
-// Mockamos createClient do @supabase/supabase-js para capturar as opções com
-// que o cliente do navegador é construído. O objetivo é garantir que o fluxo
-// seja 'pkce' (o token NÃO fica mais no hash da URL) e que a sessão continue
-// persistida, preservando o fluxo de recuperação de senha.
+// O cliente do navegador passou a ser construído com createBrowserClient do
+// @supabase/ssr, que guarda a sessão em COOKIES em vez de localStorage,
+// removendo o token de acesso de longa duração do storage acessível por
+// JavaScript (causa-raiz de exfiltração por XSS).
 //
-// Este teste FALHA enquanto flowType for 'implicit' e PASSA com 'pkce'.
-const createClient = vi.fn(() => ({ auth: {} }));
+// Mockamos @supabase/ssr para capturar como o cliente é construído e garantir
+// que as opções relevantes ao fluxo de recuperação de senha (flowType pkce +
+// detectSessionInUrl) sejam preservadas. Este teste FALHA se a migração for
+// revertida para createClient do @supabase/supabase-js.
+const createBrowserClient = vi.fn(() => ({ auth: {} }));
 
-vi.mock('@supabase/supabase-js', () => ({
-  createClient: (...args: unknown[]) => createClient(...args),
+vi.mock('@supabase/ssr', () => ({
+  createBrowserClient: (...args: unknown[]) => createBrowserClient(...args),
 }));
 
 describe('lib/supabase/client', () => {
-  it('cria o cliente do navegador com flowType pkce e sessão persistida', async () => {
-    // Import dinâmico para que o mock acima já esteja ativo no carregamento
-    // do módulo (que chama createClient no topo).
+  it('cria o cliente do navegador via createBrowserClient (@supabase/ssr) com pkce', async () => {
+    // Import dinâmico para que o mock acima já esteja ativo no carregamento do
+    // módulo (que chama createBrowserClient no topo).
     await import('./client');
 
-    expect(createClient).toHaveBeenCalledTimes(1);
-    const options = createClient.mock.calls[0][2] as {
-      auth?: {
-        flowType?: string;
-        persistSession?: boolean;
-        autoRefreshToken?: boolean;
-        detectSessionInUrl?: boolean;
-      };
-    };
+    expect(createBrowserClient).toHaveBeenCalledTimes(1);
 
-    expect(options.auth?.flowType).toBe('pkce');
-    expect(options.auth?.persistSession).toBe(true);
+    const [url, anonKey, options] = createBrowserClient.mock.calls[0] as [
+      string,
+      string,
+      {
+        auth?: {
+          flowType?: string;
+          autoRefreshToken?: boolean;
+          detectSessionInUrl?: boolean;
+        };
+      },
+    ];
+
+    expect(typeof url).toBe('string');
+    expect(typeof anonKey).toBe('string');
     // Preservados para o fluxo de /redefinir-senha (PASSWORD_RECOVERY).
-    expect(options.auth?.autoRefreshToken).toBe(true);
+    expect(options.auth?.flowType).toBe('pkce');
     expect(options.auth?.detectSessionInUrl).toBe(true);
+    expect(options.auth?.autoRefreshToken).toBe(true);
   });
 });

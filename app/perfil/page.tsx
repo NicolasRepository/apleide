@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/auth-context';
-import { supabase } from '@/lib/supabase/client';
 import { Navbar } from '@/components/site/Navbar';
 import { Footer } from '@/components/site/Footer';
 import { Card } from '@/components/ui/card';
@@ -56,10 +55,11 @@ export default function PerfilPage() {
 
   const handleDeleteAccount = async () => {
     setDeleting(true);
-    const { data: { session } } = await supabase.auth.getSession();
+    // A sessão viaja em cookie (@supabase/ssr); credentials 'same-origin'
+    // garante o envio do cookie para a rota validar o usuário no servidor.
     const res = await fetch('/api/me/delete', {
       method: 'DELETE',
-      headers: { Authorization: `Bearer ${session?.access_token ?? ''}` },
+      credentials: 'same-origin',
     });
     const data = await res.json().catch(() => ({}));
     if (res.ok) {
