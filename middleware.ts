@@ -1,41 +1,57 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { createServerClient, type CookieOptions } from '@supabase/ssr';
 
-// Middleware de defesa em profundidade para rotas sensíveis.
+// Middleware de defesa em profundidade para rotas sensíveis (/admin, /conteudo).
 //
-// Contexto: a sessão do Supabase é guardada no navegador e enviada como
-// Authorization: Bearer para as rotas de API, que verificam o token e o papel
-// de forma autoritativa (lib/supabase/auth-helpers.ts e as rotas admin via
-// service_role). As páginas /admin e /conteudo também fazem checagem de papel
-// no cliente. Este middleware adiciona uma CAMADA EXTRA no edge: bloqueia
-// (fail-closed) o acesso a essas rotas quando não há sequer um cookie de
-// sessão do Supabase, redirecionando para /login antes de a página carregar.
+// A sessão do Supabase agora vive em cookie (@supabase/ssr). Aqui, no edge,
+// construímos um client de servidor ligado aos cookies da requisição/resposta
+// e chamamos supabase.auth.getUser(), que valida o token de forma
+// CRIPTOGRÁFICA (não apenas a presença do cookie, como na versão anterior) e,
+// quando necessário, RENOVA a sessão. Os cookies renovados são reescritos na
+// resposta (padrão de middleware do @supabase/ssr), para que o navegador e as
+// requisições seguintes recebam o token atualizado.
 //
-// NOTE (residual): a verificação criptográfica completa do token no edge faz
-// parte do trabalho adiado com @supabase/ssr (que não pôde ser instalado neste
-// ambiente). Aqui apenas confirmamos a PRESENÇA do cookie de sessão; as rotas
-// de API continuam sendo a verificação autoritativa de token/papel. Este
-// middleware é uma camada adicional, não o único portão. NÃO usamos a
-// service_role key aqui (ela é server-only e nunca deve chegar ao edge/cliente).
+// Fail-closed: sem usuário válido, redirecionamos para /login antes de a página
+// carregar. As rotas de API continuam sendo a verificação autoritativa de
+// token/papel; este middleware é uma camada adicional. NÃO usamos a service_role
+// key aqui (server-only; nunca deve chegar ao edge/cliente); apenas a anon key.
+export async function middleware(request: NextRequest) {
+  let response = NextResponse.next({ request: { headers: request.headers } });
 
-// O supabase-js grava a sessão em um cookie da família `sb-<project-ref>-auth-token`
-// (podendo ser fragmentado em `.0`, `.1`, ...). Detectamos por prefixo/sufixo
-// em vez de fixar o project-ref, para não acoplar ao ambiente.
-function hasSupabaseSessionCookie(request: NextRequest): boolean {
-  return request.cookies.getAll().some(({ name, value }) => {
-    if (!value) return false;
-    const base = name.replace(/\.\d+$/, '');
-    return base.startsWith('sb-') && base.endsWith('-auth-token');
-  });
-}
+  const supabase = createServerClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL as string,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY as string,
+    {
+      cookies: {
+        getAll() {
+          return request.cookies.getAll();
+        },
+        setAll(cookiesToSet) {
+          cookiesToSet.forEach(({ name, value }: { name: string; value: string }) => {
+            request.cookies.set(name, value);
+          });
+          response = NextResponse.next({ request: { headers: request.headers } });
+          cookiesToSet.forEach(
+            ({ name, value, options }: { name: string; value: string; options: CookieOptions }) => {
+              response.cookies.set(name, value, options);
+            }
+          );
+        },
+      },
+    }
+  );
 
-export function middleware(request: NextRequest) {
-  if (hasSupabaseSessionCookie(request)) {
-    return NextResponse.next();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    const loginUrl = new URL('/login', request.url);
+    return NextResponse.redirect(loginUrl);
   }
 
-  const loginUrl = new URL('/login', request.url);
-  return NextResponse.redirect(loginUrl);
+  return response;
 }
 
 export const config = {

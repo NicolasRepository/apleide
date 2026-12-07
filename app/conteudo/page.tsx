@@ -64,11 +64,9 @@ export default function ConteudoPage() {
     // A imagem é enviada PARA uma rota de servidor, que valida os bytes reais
     // (magic bytes), bloqueia SVG/não-imagem, aplica limite de tamanho e deriva
     // a extensão do tipo detectado antes de gravar no bucket público. O
-    // navegador não é mais confiado para o conteúdo nem para a extensão.
-    const {
-      data: { session },
-    } = await supabase.auth.getSession();
-
+    // navegador não é mais confiado para o conteúdo nem para a extensão. A
+    // sessão viaja em cookie (@supabase/ssr): credentials 'same-origin' envia o
+    // cookie e o servidor valida o usuário/papel (getRequestProfile).
     const formData = new FormData();
     formData.append('word', lotoWord.trim());
     formData.append('literacy_level_id', lotoLevelId || '');
@@ -76,7 +74,7 @@ export default function ConteudoPage() {
 
     const res = await fetch('/api/conteudo/lotoleitura-upload', {
       method: 'POST',
-      headers: { Authorization: `Bearer ${session?.access_token ?? ''}` },
+      credentials: 'same-origin',
       body: formData,
     });
 

@@ -1,31 +1,31 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
+import { createSupabaseServerClient } from '@/lib/supabase/server';
 
 export async function POST(request: NextRequest) {
   try {
-    // A sessão do navegador neste app vive no storage (persistSession) e é
-    // enviada como Bearer token no header Authorization, igual ao padrão de
-    // /api/dashboard e das rotas de administração. Autenticamos por esse token
-    // em vez do cookie sb-access-token (que não existe aqui), senão o getUser
-    // devolveria sempre vazio e o progresso nunca seria salvo (401).
+    // A sessão do navegador agora vive em cookie (@supabase/ssr). Quando a
+    // requisição traz esse cookie (same-origin), autenticamos por ele via
+    // createServerClient. Mantemos o caminho Bearer como fallback para clientes
+    // que ainda enviam Authorization, de modo que progresso continue sendo
+    // salvo em ambos os casos.
     const token = request.headers.get('authorization')?.replace('Bearer ', '') ?? '';
 
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL as string;
     const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY as string;
 
-    if (!token) {
-      return NextResponse.json({ error: 'Não autorizado' }, { status: 401 });
-    }
-
-    // Client escopado ao token do usuário: o header Authorization global faz as
-    // SELECT/INSERT respeitarem as políticas de RLS "TO authenticated".
-    const supabase = createClient(supabaseUrl, supabaseAnonKey, {
-      global: { headers: { Authorization: `Bearer ${token}` } },
-    });
+    // Client escopado à sessão do usuário: com Bearer usa o header Authorization
+    // global; sem Bearer usa o client de cookie. Em ambos os casos as
+    // SELECT/INSERT respeitam as políticas de RLS "TO authenticated".
+    const supabase = token
+      ? createClient(supabaseUrl, supabaseAnonKey, {
+          global: { headers: { Authorization: `Bearer ${token}` } },
+        })
+      : await createSupabaseServerClient();
 
     const {
       data: { user },
-    } = await supabase.auth.getUser(token);
+    } = token ? await supabase.auth.getUser(token) : await supabase.auth.getUser();
 
     if (!user) {
       return NextResponse.json({ error: 'Não autorizado' }, { status: 401 });
