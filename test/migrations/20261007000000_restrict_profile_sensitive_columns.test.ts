@@ -13,6 +13,10 @@ import { join } from 'node:path';
 
 const migrationPath = join(
   __dirname,
+  '..',
+  '..',
+  'supabase',
+  'migrations',
   '20261007000000_restrict_profile_sensitive_columns.sql'
 );
 
