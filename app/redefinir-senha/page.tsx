@@ -47,10 +47,15 @@ function RedefinirSenhaInner() {
 
     setSubmitting(true);
 
+    // O código chega via signInWithOtp (endpoint de OTP por e-mail), que emite
+    // um token do tipo 'email'. Esse tipo é o par correto de verificação; o
+    // tipo 'recovery' pertence ao resetPasswordForEmail, que no flowType 'pkce'
+    // envia um link PKCE em vez do código de 6 dígitos. Após verificar o código,
+    // a sessão fica ativa e updateUser({ password }) redefine a senha.
     const { error: verifyError } = await supabase.auth.verifyOtp({
       email: email.trim(),
       token: code,
-      type: 'recovery',
+      type: 'email',
     });
     if (verifyError) {
       setError(traduzirErroAuth(verifyError.message));
