@@ -1,0 +1,55 @@
+name: CI
+
+# Roda a validação a cada push nas branches de trabalho e em todo pull request.
+# O objetivo é garantir que os testes (Vitest) e o build do Next passem antes do merge.
+on:
+  push:
+    branches:
+      - main
+      - develop
+      - 'issue/**'
+  pull_request:
+
+# Cancela execuções antigas da mesma ref quando um novo push chega.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validacao:
+    name: Typecheck, lint, testes e build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configura Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # Usamos `npm install` (e não `npm ci`) porque o package-lock.json ainda
+      # não inclui as devDependencies de teste nem o campo `overrides`. Assim o
+      # install atualiza a árvore a partir do package.json sem exigir um lock em
+      # sincronia. Quando o lock for regenerado e commitado, pode-se trocar por
+      # `npm ci` + `cache: npm` no passo acima para builds mais reproduzíveis.
+      - name: Instala dependências
+        run: npm install
+
+      - name: Typecheck (tsc --noEmit)
+        run: npm run typecheck
+
+      - name: Lint (next lint)
+        run: npm run lint
+
+      - name: Testes (vitest run)
+        run: npm test
+
+      - name: Build (next build)
+        run: npm run build
+        env:
+          # Valores dummy para o build não falhar por falta das variáveis do
+          # Supabase. Não são segredos reais; servem só para a compilação.
+          NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: dummy-anon-key
