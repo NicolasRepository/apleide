@@ -72,6 +72,13 @@ Mantenha commits pequenos, atômicos e com mensagens claras.
 - **Confirmação de e-mail via Brevo:** a confirmação de e-mail via Brevo já está
   configurada em produção (SMTP no painel do Supabase); credenciais/templates ficam
   fora do código versionado.
+- **Sem comentários HTML nos templates de e-mail:** NÃO use comentários HTML
+  (`<!-- ... -->`) dentro dos templates enviáveis em `emails/*.html`. O editor de
+  templates de e-mail do Supabase falha de forma SILENCIOSA ao salvar quando há
+  comentários: ele mantém o conteúdo antigo sem apresentar erro, então o e-mail
+  desatualizado continua sendo enviado. Qualquer documentação ou anotação sobre os
+  templates deve ficar em `emails/README.md` (markdown), nunca como comentário no HTML.
+  O `<!DOCTYPE html>` é uma declaração de doctype, não um comentário, e deve ser mantido.
 
 ## 5. Execução de testes e build
 
