@@ -26,7 +26,9 @@ describe('Página /recuperar-senha', () => {
     render(<RecuperarSenhaPage />);
     expect(screen.getByRole('heading', { name: /Recuperar senha/i })).toBeInTheDocument();
     expect(screen.getByLabelText('Email')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Enviar link/i })).toBeInTheDocument();
+    // O fluxo agora envia um código (OTP), não mais um link clicável.
+    expect(screen.getByRole('button', { name: /Enviar código/i })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Enviar link/i })).not.toBeInTheDocument();
   });
 
   it('redireciona usuário logado para /dashboard', () => {

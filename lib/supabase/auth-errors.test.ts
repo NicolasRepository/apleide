@@ -44,8 +44,18 @@ describe('traduzirErroAuth', () => {
     );
   });
 
-  it('traduz link expirado', () => {
+  it('traduz código de recuperação inválido/expirado', () => {
+    // Com o fluxo de recuperação por OTP, "Token has expired or is invalid"
+    // (retornado por verifyOtp) é tratado como código inválido/expirado.
     expect(traduzirErroAuth('Token has expired or is invalid')).toBe(
+      'Código inválido ou expirado. Solicite um novo código.'
+    );
+  });
+
+  it('traduz link expirado (confirmação de e-mail e similares)', () => {
+    // Mensagens genéricas de expiração que NÃO são do OTP continuam caindo na
+    // mensagem de link (ex.: link de confirmação de e-mail).
+    expect(traduzirErroAuth('Email link is invalid or has expired')).toBe(
       'Link inválido ou expirado. Solicite um novo link.'
     );
   });
