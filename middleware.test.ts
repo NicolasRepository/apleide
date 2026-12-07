@@ -1,57 +1,67 @@
 // @vitest-environment node
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { NextRequest } from 'next/server';
-import { middleware, config } from './middleware';
 
 // Regressão do item de auditoria 03 (defesa em profundidade no edge).
 //
-// O middleware deve bloquear (fail-closed) /admin e /conteudo quando NÃO há
-// cookie de sessão do Supabase (sb-<ref>-auth-token), redirecionando para
-// /login; e deixar passar (NextResponse.next) quando o cookie existe.
+// O middleware agora usa createServerClient do @supabase/ssr e valida a sessão
+// via supabase.auth.getUser() (validação criptográfica + refresh), em vez de
+// apenas checar a presença do cookie. Deve:
+//   - redirecionar (fail-closed) /admin e /conteudo para /login quando getUser
+//     NÃO devolve usuário;
+//   - deixar passar (NextResponse.next) quando getUser devolve um usuário.
 //
-// Antes do middleware existir, estes testes nem compilam/importam; depois,
-// passam. As assertivas estão atreladas ao nome de cookie realmente usado.
+// Mockamos @supabase/ssr para controlar o retorno de getUser por teste. O teste
+// FALHA se a migração for revertida (volta a checar presença de cookie), pois
+// aqui não há cookie algum e o pass-through depende de getUser -> usuário.
+const state: { user: { id: string } | null } = { user: null };
 
-function makeRequest(path: string, cookie?: string): NextRequest {
-  const headers = new Headers();
-  if (cookie) headers.set('cookie', cookie);
-  return new NextRequest(new URL(`http://localhost${path}`), { headers });
+vi.mock('@supabase/ssr', () => ({
+  createServerClient: vi.fn(() => ({
+    auth: {
+      getUser: vi.fn(async () => ({ data: { user: state.user }, error: null })),
+    },
+  })),
+}));
+
+import { middleware, config } from './middleware';
+
+function makeRequest(path: string): NextRequest {
+  return new NextRequest(new URL(`http://localhost${path}`));
 }
 
-const AUTH_COOKIE = 'sb-abcdefghijklmnop-auth-token=some-session-value';
+beforeEach(() => {
+  state.user = null;
+});
 
 describe('middleware (defesa em profundidade)', () => {
-  it('redireciona /admin para /login quando não há cookie de sessão', () => {
-    const res = middleware(makeRequest('/admin'));
+  it('redireciona /admin para /login quando getUser não devolve usuário', async () => {
+    state.user = null;
+    const res = await middleware(makeRequest('/admin'));
     expect([307, 308]).toContain(res.status);
     expect(res.headers.get('location')).toContain('/login');
   });
 
-  it('redireciona /conteudo para /login quando não há cookie de sessão', () => {
-    const res = middleware(makeRequest('/conteudo'));
+  it('redireciona /conteudo para /login quando getUser não devolve usuário', async () => {
+    state.user = null;
+    const res = await middleware(makeRequest('/conteudo'));
     expect([307, 308]).toContain(res.status);
     expect(res.headers.get('location')).toContain('/login');
   });
 
-  it('deixa passar /admin quando o cookie de sessão do Supabase está presente', () => {
-    const res = middleware(makeRequest('/admin', AUTH_COOKIE));
+  it('deixa passar /admin quando getUser devolve um usuário válido', async () => {
+    state.user = { id: 'user-1' };
+    const res = await middleware(makeRequest('/admin'));
     // NextResponse.next() não define redirecionamento.
     expect(res.headers.get('location')).toBeNull();
     expect(res.status).toBe(200);
   });
 
-  it('deixa passar quando o cookie de sessão está fragmentado (sufixo .0)', () => {
-    const res = middleware(
-      makeRequest('/conteudo', 'sb-abcdefghijklmnop-auth-token.0=parte-da-sessao')
-    );
+  it('deixa passar /conteudo quando getUser devolve um usuário válido', async () => {
+    state.user = { id: 'user-1' };
+    const res = await middleware(makeRequest('/conteudo'));
     expect(res.headers.get('location')).toBeNull();
     expect(res.status).toBe(200);
-  });
-
-  it('ignora cookies que não são de sessão do Supabase (fail-closed)', () => {
-    const res = middleware(makeRequest('/admin', 'outro-cookie=valor'));
-    expect([307, 308]).toContain(res.status);
-    expect(res.headers.get('location')).toContain('/login');
   });
 
   it('escopa o matcher apenas para /admin e /conteudo', () => {

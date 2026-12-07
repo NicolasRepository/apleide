@@ -4,7 +4,6 @@ import { useEffect, useState, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/auth-context';
 import { isAdmin, isPending, type AccountStatus, type UserRole } from '@/lib/types';
-import { supabase } from '@/lib/supabase/client';
 import { Navbar } from '@/components/site/Navbar';
 import { Footer } from '@/components/site/Footer';
 import { Card } from '@/components/ui/card';
@@ -63,18 +62,15 @@ export default function AdminPage() {
     }
   }, [user, profile, loading, router]);
 
-  const authHeader = useCallback(async () => {
-    const { data: { session } } = await supabase.auth.getSession();
-    return { Authorization: `Bearer ${session?.access_token ?? ''}` };
-  }, []);
-
+  // A sessão viaja em cookie (@supabase/ssr). Todas as chamadas às rotas de
+  // administração usam credentials 'same-origin' para enviar o cookie; o
+  // servidor valida a sessão e o papel (getRequestProfile).
   const loadUsers = useCallback(async () => {
-    const headers = await authHeader();
-    const res = await fetch('/api/admin/users', { headers });
+    const res = await fetch('/api/admin/users', { credentials: 'same-origin' });
     const data = await res.json();
     if (res.ok) setUsers(data.users);
     else toast.error(data.error ?? 'Erro ao carregar usuários');
-  }, [authHeader]);
+  }, []);
 
   useEffect(() => {
     if (user && isAdmin(profile?.role)) loadUsers();
@@ -84,10 +80,10 @@ export default function AdminPage() {
 
   const handleRoleChange = async (id: string, role: UserRole) => {
     setBusyId(id);
-    const headers = await authHeader();
     const res = await fetch(`/api/admin/users/${id}`, {
       method: 'PATCH',
-      headers: { ...headers, 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ role }),
     });
     const data = await res.json();
@@ -107,10 +103,10 @@ export default function AdminPage() {
       return;
     }
     setBusyId(id);
-    const headers = await authHeader();
     const res = await fetch(`/api/admin/users/${id}/password`, {
       method: 'POST',
-      headers: { ...headers, 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ password }),
     });
     const data = await res.json();
@@ -125,10 +121,10 @@ export default function AdminPage() {
 
   const handleApprove = async (id: string) => {
     setBusyId(id);
-    const headers = await authHeader();
     const res = await fetch(`/api/admin/users/${id}`, {
       method: 'PATCH',
-      headers: { ...headers, 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ approve: true }),
     });
     const data = await res.json();
@@ -143,10 +139,9 @@ export default function AdminPage() {
 
   const handleDeleteUser = async (id: string) => {
     setBusyId(id);
-    const headers = await authHeader();
     const res = await fetch(`/api/admin/users/${id}`, {
       method: 'DELETE',
-      headers,
+      credentials: 'same-origin',
     });
     const data = await res.json();
     setBusyId(null);
