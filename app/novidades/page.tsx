@@ -17,7 +17,7 @@ export default function NovidadesPage() {
 
       <main className="flex-1 mx-auto max-w-4xl w-full px-4 py-12 md:px-6 md:py-20">
         <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+          <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-gray-900 mb-4">
             <span className="text-brand-500">Novidades</span>
           </h1>
           <p className="text-lg text-gray-500 max-w-2xl mx-auto">
@@ -32,10 +32,10 @@ export default function NovidadesPage() {
             return (
               <li
                 key={`${novidade.data}-${novidade.titulo}`}
-                className="rounded-2xl border-2 border-brand-100 p-6 md:p-8 transition-all hover:border-brand-300"
+                className="group rounded-2xl border border-brand-100 bg-white p-6 md:p-8 card-soft transition-all duration-300 hover:-translate-y-1 hover:border-brand-300"
               >
                 <div className="flex items-start gap-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-100 text-brand-600">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-100 text-brand-600 transition-colors group-hover:bg-brand-500 group-hover:text-white">
                     <Icon className="h-5 w-5" />
                   </div>
                   <div className="min-w-0">
