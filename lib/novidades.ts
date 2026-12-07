@@ -18,6 +18,13 @@ export const novidades: Novidade[] = [
   },
   {
     data: '01/12/2026',
+    tag: 'Melhoria',
+    titulo: 'Visual novo do site',
+    descricao:
+      'Deixamos a página inicial mais bonita e moderna e demos uma repaginada no visual do site inteiro, com cores e espaços mais harmoniosos. O nome Apleide ganhou uma fonte mais caprichada, e o restante do site manteve uma letra fácil de ler para as crianças. As telas dos jogos continuam como você já conhece.',
+  },
+  {
+    data: '01/12/2026',
     tag: 'Novo',
     titulo: 'Jogo da Forca',
     descricao:
