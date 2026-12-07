@@ -8,10 +8,22 @@ import { describe, it, expect, vi } from 'vitest';
 // persistida, preservando o fluxo de recuperação de senha.
 //
 // Este teste FALHA enquanto flowType for 'implicit' e PASSA com 'pkce'.
-const createClient = vi.fn(() => ({ auth: {} }));
+type ClientOptions = {
+  auth?: {
+    flowType?: string;
+    persistSession?: boolean;
+    autoRefreshToken?: boolean;
+    detectSessionInUrl?: boolean;
+  };
+};
+
+const createClient = vi.fn(
+  (_url?: string, _key?: string, _options?: ClientOptions) => ({ auth: {} }),
+);
 
 vi.mock('@supabase/supabase-js', () => ({
-  createClient: (...args: unknown[]) => createClient(...args),
+  createClient: (url: string, key: string, options?: ClientOptions) =>
+    createClient(url, key, options),
 }));
 
 describe('lib/supabase/client', () => {
@@ -21,19 +33,12 @@ describe('lib/supabase/client', () => {
     await import('./client');
 
     expect(createClient).toHaveBeenCalledTimes(1);
-    const options = createClient.mock.calls[0][2] as {
-      auth?: {
-        flowType?: string;
-        persistSession?: boolean;
-        autoRefreshToken?: boolean;
-        detectSessionInUrl?: boolean;
-      };
-    };
+    const options = createClient.mock.calls[0][2];
 
-    expect(options.auth?.flowType).toBe('pkce');
-    expect(options.auth?.persistSession).toBe(true);
+    expect(options?.auth?.flowType).toBe('pkce');
+    expect(options?.auth?.persistSession).toBe(true);
     // Preservados para o fluxo de /redefinir-senha (PASSWORD_RECOVERY).
-    expect(options.auth?.autoRefreshToken).toBe(true);
-    expect(options.auth?.detectSessionInUrl).toBe(true);
+    expect(options?.auth?.autoRefreshToken).toBe(true);
+    expect(options?.auth?.detectSessionInUrl).toBe(true);
   });
 });
