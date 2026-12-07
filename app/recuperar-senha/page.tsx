@@ -30,8 +30,24 @@ export default function RecuperarSenhaPage() {
     setError(null);
     setSubmitting(true);
 
-    const { error: resetError } = await supabase.auth.resetPasswordForEmail(email.trim(), {
-      redirectTo: `${window.location.origin}/redefinir-senha`,
+    // Dispara o OTP de recuperação (código de 6 dígitos) em vez de um link PKCE.
+    //
+    // O cliente do navegador usa flowType 'pkce' globalmente, então
+    // resetPasswordForEmail gera um magic link PKCE (token=pkce_...&type=recovery)
+    // e NÃO preenche o {{ .Token }} de 6 dígitos do template de e-mail. O
+    // endpoint de OTP (signInWithOtp) não participa da troca de código PKCE:
+    // ele emite um código numérico que preenche {{ .Token }} e é verificado na
+    // página /redefinir-senha com verifyOtp({ type: 'email' }).
+    //
+    // shouldCreateUser: false garante que isto se comporte como recuperação de
+    // um usuário existente e não possa ser abusado para criar contas nem para
+    // enumerar e-mails (a mensagem de sucesso é genérica de qualquer forma).
+    const { error: resetError } = await supabase.auth.signInWithOtp({
+      email: email.trim(),
+      options: {
+        shouldCreateUser: false,
+        emailRedirectTo: `${window.location.origin}/redefinir-senha`,
+      },
     });
 
     if (resetError) {

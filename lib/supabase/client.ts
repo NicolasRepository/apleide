@@ -20,9 +20,11 @@ const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY as string;
 // true. Mantemos essas opções EXPLÍCITAS para não depender do default da versão
 // instalada e para preservar os demais fluxos de autenticação (login, OAuth e
 // a troca de código PKCE). A recuperação de senha NÃO depende mais de ler o
-// token da URL nem do evento PASSWORD_RECOVERY: agora ela usa um código OTP
-// numérico (6 dígitos) enviado por e-mail e verificado com
-// supabase.auth.verifyOtp({ type: 'recovery' }) na página /redefinir-senha.
+// token da URL nem do evento PASSWORD_RECOVERY: agora a página
+// /recuperar-senha dispara um código OTP numérico (6 dígitos) por e-mail com
+// supabase.auth.signInWithOtp({ shouldCreateUser: false }) — fora da troca de
+// código PKCE, para preencher o {{ .Token }} do template — e a página
+// /redefinir-senha o verifica com supabase.auth.verifyOtp({ type: 'email' }).
 // Assim a redefinição funciona mesmo quando o e-mail é aberto em outro
 // navegador ou dispositivo (cross-device).
 export const supabase = createBrowserClient(supabaseUrl, supabaseAnonKey, {
