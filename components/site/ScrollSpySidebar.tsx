@@ -51,10 +51,10 @@ export function ScrollSpySidebar({ sections }: Props) {
           </span>
           <span
             className={cn(
-              'h-2.5 w-2.5 rounded-full border-2 transition-all',
+              'h-2.5 w-2.5 rounded-full border-2 transition-all duration-300',
               active === s.id
-                ? 'bg-brand-500 border-brand-500 scale-125'
-                : 'bg-white border-brand-200 group-hover:border-brand-400'
+                ? 'bg-brand-500 border-brand-500 scale-125 shadow-sm shadow-brand-500/40'
+                : 'bg-white border-brand-200 group-hover:border-brand-400 group-hover:scale-110'
             )}
           />
         </button>
