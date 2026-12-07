@@ -44,11 +44,28 @@ Cada arquivo corresponde a um e-mail do Supabase Auth (Authentication → Email 
 | Arquivo                  | E-mail do Supabase Auth | Assunto sugerido                   | Variáveis                                       |
 | ------------------------ | ----------------------- | ---------------------------------- | ----------------------------------------------- |
 | `confirmar-cadastro.html` | Confirm signup          | Confirme seu e-mail — Apleide      | `{{ .ConfirmationURL }}`                        |
-| `redefinir-senha.html`    | Reset password          | Redefinição de senha — Apleide     | `{{ .ConfirmationURL }}` (rota `/redefinir-senha`) |
+| `redefinir-senha.html`    | Recuperação (OTP por e-mail; ver nota) | Redefinição de senha — Apleide     | `{{ .Token }}` (código de 6 dígitos; **sem** link que autentica) |
 | `alterar-email.html`      | Change email address    | Confirme seu novo e-mail — Apleide | `{{ .ConfirmationURL }}`, `{{ .Email }}`, `{{ .NewEmail }}` |
 | `magic-link.html`         | Magic Link (opcional)   | Seu link de acesso — Apleide       | `{{ .ConfirmationURL }}`                        |
 
 `_base.html` é apenas o esqueleto documentado; não é um e-mail enviável por si só.
+
+### Nota sobre `redefinir-senha.html` (recuperação por código)
+
+Este e-mail **não** usa `{{ .ConfirmationURL }}`. O app dispara a recuperação via
+`signInWithOtp`, cujo link mágico **autentica/loga** o usuário ao ser clicado. Por decisão
+de segurança (Opção C), o e-mail de recuperação não pode conter nenhum link que logue o
+usuário: ele traz apenas o código de 6 dígitos `{{ .Token }}`, que o usuário digita em
+`/redefinir-senha`. O único link do e-mail é um link "burro" de navegação (URL absoluta e
+fixa `https://apleide.vercel.app/redefinir-senha`, sem token) que só abre a página.
+
+Como o disparo usa `signInWithOtp` (OTP por e-mail), o código `{{ .Token }}` é renderizado
+pelo template de **Magic Link / e-mail OTP** do Supabase — e não necessariamente pelo
+template "Reset password". **Confirme no painel** (Authentication → Email Templates) qual
+template está efetivamente sendo usado no disparo de recuperação antes de colar este HTML.
+
+> As variáveis `{{ .Token }}` (código OTP) e `{{ .ConfirmationURL }}` são mutuamente
+> exclusivas neste e-mail: use **apenas** `{{ .Token }}`.
 
 ## Logo (`{{LOGO_URL}}`)
 
