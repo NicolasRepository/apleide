@@ -39,6 +39,12 @@ export default function RecuperarSenhaPage() {
     // ele emite um código numérico que preenche {{ .Token }} e é verificado na
     // página /redefinir-senha com verifyOtp({ type: 'email' }).
     //
+    // NÃO passamos emailRedirectTo: esse parâmetro estimula o Supabase a incluir
+    // um {{ .ConfirmationURL }} (magic link que autentica o usuário ao clicar) no
+    // e-mail, exatamente o que a Opção C proíbe para recuperação de senha. Sem
+    // ele, o disparo favorece um e-mail apenas com o código {{ .Token }}, que o
+    // usuário digita manualmente em /redefinir-senha.
+    //
     // shouldCreateUser: false garante que isto se comporte como recuperação de
     // um usuário existente e não possa ser abusado para criar contas nem para
     // enumerar e-mails (a mensagem de sucesso é genérica de qualquer forma).
@@ -46,7 +52,6 @@ export default function RecuperarSenhaPage() {
       email: email.trim(),
       options: {
         shouldCreateUser: false,
-        emailRedirectTo: `${window.location.origin}/redefinir-senha`,
       },
     });
 
