@@ -126,13 +126,13 @@ ALTER TABLE games ADD CONSTRAINT games_game_type_check
   ));
 
 INSERT INTO games (title, slug, description, subject_id, game_type) VALUES
-  ('Fabrica de Palavras', 'fabrica-de-palavras', 'Arraste as letras do monte e descubra todas as palavras escondidas!',
+  ('Fabrica de Palavras', 'fabrica-de-palavras', 'Toque nas letras do monte para montar palavras na bandeja e descubra todas as palavras escondidas!',
     (SELECT id FROM subjects WHERE slug = 'portugues'), 'fabrica_palavras'),
   ('Troca-Letra', 'troca-letra', 'Troque uma letra de cada vez e forme uma nova palavra na corrente!',
     (SELECT id FROM subjects WHERE slug = 'portugues'), 'troca_letra')
 ON CONFLICT (slug) DO NOTHING;
 
--- Banco curado de palavras (1443 palavras)
+-- Banco curado de palavras (1434 palavras)
 TRUNCATE palavras;
 INSERT INTO palavras (word, length) VALUES
   ('aba', 3),
@@ -263,7 +263,6 @@ INSERT INTO palavras (word, length) VALUES
   ('bando', 5),
   ('banha', 5),
   ('banho', 5),
-  ('bano', 4),
   ('bar', 3),
   ('barba', 5),
   ('barca', 5),
@@ -297,9 +296,9 @@ INSERT INTO palavras (word, length) VALUES
   ('boa', 3),
   ('bobo', 4),
   ('boca', 4),
-  ('bocado', 6);
+  ('bocado', 6),
+  ('bode', 4);
 INSERT INTO palavras (word, length) VALUES
-  ('bode', 4),
   ('boi', 3),
   ('bola', 4),
   ('bolha', 5),
@@ -338,16 +337,14 @@ INSERT INTO palavras (word, length) VALUES
   ('cabide', 6),
   ('cabo', 4),
   ('cabra', 5),
-  ('caca', 4);
-INSERT INTO palavras (word, length) VALUES
   ('cacao', 5),
-  ('cacho', 5),
+  ('cacho', 5);
+INSERT INTO palavras (word, length) VALUES
   ('cacto', 5),
   ('cada', 4),
   ('cadeia', 6),
   ('cadela', 6),
   ('cafe', 4),
-  ('caga', 4),
   ('cair', 4),
   ('cais', 4),
   ('caixa', 5),
@@ -379,11 +376,11 @@ INSERT INTO palavras (word, length) VALUES
   ('capuz', 5),
   ('cara', 4),
   ('careca', 6),
-  ('carga', 5);
-INSERT INTO palavras (word, length) VALUES
+  ('carga', 5),
   ('carne', 5),
   ('caro', 4),
-  ('carro', 5),
+  ('carro', 5);
+INSERT INTO palavras (word, length) VALUES
   ('carta', 5),
   ('carteira', 8),
   ('casa', 4),
@@ -415,17 +412,16 @@ INSERT INTO palavras (word, length) VALUES
   ('cesta', 5),
   ('cesto', 5),
   ('ceu', 3),
-  ('ceua', 4),
   ('cevada', 6),
   ('cha', 3),
   ('chama', 5),
   ('chao', 4),
-  ('chave', 5);
-INSERT INTO palavras (word, length) VALUES
+  ('chave', 5),
   ('cheia', 5),
   ('cheio', 5),
   ('cheque', 6),
-  ('chiar', 5),
+  ('chiar', 5);
+INSERT INTO palavras (word, length) VALUES
   ('chico', 5),
   ('chip', 4),
   ('chita', 5),
@@ -461,12 +457,12 @@ INSERT INTO palavras (word, length) VALUES
   ('comida', 6),
   ('como', 4),
   ('conta', 5),
-  ('conto', 5);
-INSERT INTO palavras (word, length) VALUES
+  ('conto', 5),
   ('copa', 4),
   ('copia', 5),
   ('copo', 4),
-  ('cor', 3),
+  ('cor', 3);
+INSERT INTO palavras (word, length) VALUES
   ('cora', 4),
   ('coracao', 7),
   ('corda', 5),
@@ -489,8 +485,6 @@ INSERT INTO palavras (word, length) VALUES
   ('crista', 6),
   ('cru', 3),
   ('crua', 4),
-  ('crue', 4),
-  ('cua', 3),
   ('cuba', 4),
   ('cubo', 4),
   ('cuia', 4),
@@ -502,19 +496,17 @@ INSERT INTO palavras (word, length) VALUES
   ('curto', 5),
   ('curva', 5),
   ('custa', 5),
-  ('dado', 4);
-INSERT INTO palavras (word, length) VALUES
+  ('dado', 4),
   ('dama', 4),
   ('danca', 5),
   ('dancar', 6),
   ('dar', 3),
   ('dardo', 5),
-  ('data', 4),
+  ('data', 4);
+INSERT INTO palavras (word, length) VALUES
   ('de', 2),
   ('dedal', 5),
-  ('dede', 4),
   ('dedo', 4),
-  ('deia', 4),
   ('deita', 5),
   ('deixa', 5),
   ('deixar', 6),
@@ -543,8 +535,7 @@ INSERT INTO palavras (word, length) VALUES
   ('doente', 6),
   ('doer', 4),
   ('doido', 5),
-  ('dois', 4);
-INSERT INTO palavras (word, length) VALUES
+  ('dois', 4),
   ('domingo', 7),
   ('dona', 4),
   ('dono', 4),
@@ -552,9 +543,9 @@ INSERT INTO palavras (word, length) VALUES
   ('dorme', 5),
   ('dormir', 6),
   ('dose', 4),
-  ('doze', 4),
+  ('doze', 4);
+INSERT INTO palavras (word, length) VALUES
   ('dragao', 6),
-  ('dua', 3),
   ('duas', 4),
   ('duna', 4),
   ('duque', 5),
@@ -584,8 +575,7 @@ INSERT INTO palavras (word, length) VALUES
   ('espada', 6),
   ('espelho', 7),
   ('esponja', 7),
-  ('esposa', 6);
-INSERT INTO palavras (word, length) VALUES
+  ('esposa', 6),
   ('esposo', 6),
   ('esta', 4),
   ('estaca', 6),
@@ -594,7 +584,8 @@ INSERT INTO palavras (word, length) VALUES
   ('estrela', 7),
   ('estudo', 6),
   ('eu', 2),
-  ('exame', 5),
+  ('exame', 5);
+INSERT INTO palavras (word, length) VALUES
   ('extra', 5),
   ('fabrica', 7),
   ('faca', 4),
@@ -625,8 +616,7 @@ INSERT INTO palavras (word, length) VALUES
   ('fechar', 6),
   ('feia', 4),
   ('feijao', 6),
-  ('feio', 4);
-INSERT INTO palavras (word, length) VALUES
+  ('feio', 4),
   ('feira', 5),
   ('feixe', 5),
   ('feliz', 5),
@@ -635,7 +625,8 @@ INSERT INTO palavras (word, length) VALUES
   ('ferro', 5),
   ('festa', 5),
   ('fi', 2),
-  ('fiapo', 5),
+  ('fiapo', 5);
+INSERT INTO palavras (word, length) VALUES
   ('fibra', 5),
   ('fica', 4),
   ('ficar', 5),
@@ -666,8 +657,7 @@ INSERT INTO palavras (word, length) VALUES
   ('fonte', 5),
   ('fora', 4),
   ('forca', 5),
-  ('forma', 5);
-INSERT INTO palavras (word, length) VALUES
+  ('forma', 5),
   ('forno', 5),
   ('forte', 5),
   ('fosco', 5),
@@ -676,7 +666,8 @@ INSERT INTO palavras (word, length) VALUES
   ('foto', 4),
   ('fraco', 5),
   ('frango', 6),
-  ('franja', 6),
+  ('franja', 6);
+INSERT INTO palavras (word, length) VALUES
   ('frase', 5),
   ('frente', 6),
   ('fresco', 6),
@@ -707,8 +698,7 @@ INSERT INTO palavras (word, length) VALUES
   ('ganso', 5),
   ('garca', 5),
   ('garfo', 5),
-  ('garota', 6);
-INSERT INTO palavras (word, length) VALUES
+  ('garota', 6),
   ('garoto', 6),
   ('gasto', 5),
   ('gato', 4),
@@ -717,7 +707,8 @@ INSERT INTO palavras (word, length) VALUES
   ('geada', 5),
   ('gela', 4),
   ('gelado', 6),
-  ('gelo', 4),
+  ('gelo', 4);
+INSERT INTO palavras (word, length) VALUES
   ('gema', 4),
   ('gente', 5),
   ('gesso', 5),
@@ -748,8 +739,7 @@ INSERT INTO palavras (word, length) VALUES
   ('graxa', 5),
   ('greve', 5),
   ('grilo', 5),
-  ('gripe', 5);
-INSERT INTO palavras (word, length) VALUES
+  ('gripe', 5),
   ('grito', 5),
   ('groselha', 8),
   ('grude', 5),
@@ -758,7 +748,8 @@ INSERT INTO palavras (word, length) VALUES
   ('guache', 6),
   ('guarda', 6),
   ('guerra', 6),
-  ('guia', 4),
+  ('guia', 4);
+INSERT INTO palavras (word, length) VALUES
   ('guri', 4),
   ('homem', 5),
   ('honra', 5),
@@ -789,8 +780,7 @@ INSERT INTO palavras (word, length) VALUES
   ('iria', 4),
   ('irma', 4),
   ('irmao', 5),
-  ('isca', 4);
-INSERT INTO palavras (word, length) VALUES
+  ('isca', 4),
   ('jaca', 4),
   ('jacare', 6),
   ('jamais', 6),
@@ -799,7 +789,8 @@ INSERT INTO palavras (word, length) VALUES
   ('jardim', 6),
   ('jarra', 5),
   ('jarro', 5),
-  ('jato', 4),
+  ('jato', 4);
+INSERT INTO palavras (word, length) VALUES
   ('jaula', 5),
   ('jeca', 4),
   ('jeito', 5),
@@ -830,8 +821,7 @@ INSERT INTO palavras (word, length) VALUES
   ('lama', 4),
   ('lanca', 5),
   ('lanche', 6),
-  ('lapis', 5);
-INSERT INTO palavras (word, length) VALUES
+  ('lapis', 5),
   ('laranja', 7),
   ('lareira', 7),
   ('largo', 5),
@@ -840,7 +830,8 @@ INSERT INTO palavras (word, length) VALUES
   ('lata', 4),
   ('latir', 5),
   ('lavar', 5),
-  ('lave', 4),
+  ('lave', 4);
+INSERT INTO palavras (word, length) VALUES
   ('lavo', 4),
   ('le', 2),
   ('leao', 4),
@@ -871,8 +862,7 @@ INSERT INTO palavras (word, length) VALUES
   ('limo', 4),
   ('limpa', 5),
   ('limpo', 5),
-  ('lindo', 5);
-INSERT INTO palavras (word, length) VALUES
+  ('lindo', 5),
   ('linha', 5),
   ('lira', 4),
   ('liso', 4),
@@ -881,7 +871,8 @@ INSERT INTO palavras (word, length) VALUES
   ('livro', 5),
   ('lixa', 4),
   ('lixo', 4),
-  ('lo', 2),
+  ('lo', 2);
+INSERT INTO palavras (word, length) VALUES
   ('lobo', 4),
   ('logo', 4),
   ('loja', 4),
@@ -912,8 +903,7 @@ INSERT INTO palavras (word, length) VALUES
   ('magro', 5),
   ('maia', 4),
   ('maior', 5),
-  ('mal', 3);
-INSERT INTO palavras (word, length) VALUES
+  ('mal', 3),
   ('mala', 4),
   ('malha', 5),
   ('maluco', 6),
@@ -922,7 +912,8 @@ INSERT INTO palavras (word, length) VALUES
   ('manada', 6),
   ('manca', 5),
   ('mancha', 6),
-  ('manda', 5),
+  ('manda', 5);
+INSERT INTO palavras (word, length) VALUES
   ('manga', 5),
   ('mangue', 6),
   ('manha', 5),
@@ -953,8 +944,7 @@ INSERT INTO palavras (word, length) VALUES
   ('mela', 4),
   ('melancia', 8),
   ('melao', 5),
-  ('membro', 6);
-INSERT INTO palavras (word, length) VALUES
+  ('membro', 6),
   ('menina', 6),
   ('menino', 6),
   ('menor', 5),
@@ -963,7 +953,8 @@ INSERT INTO palavras (word, length) VALUES
   ('mergulho', 8),
   ('mes', 3),
   ('mesa', 4),
-  ('meta', 4),
+  ('meta', 4);
+INSERT INTO palavras (word, length) VALUES
   ('metro', 5),
   ('meu', 3),
   ('mica', 4),
@@ -994,8 +985,7 @@ INSERT INTO palavras (word, length) VALUES
   ('mole', 4),
   ('molho', 5),
   ('monge', 5),
-  ('mono', 4);
-INSERT INTO palavras (word, length) VALUES
+  ('mono', 4),
   ('montanha', 8),
   ('monte', 5),
   ('moo', 3),
@@ -1004,7 +994,8 @@ INSERT INTO palavras (word, length) VALUES
   ('morar', 5),
   ('morcego', 7),
   ('morde', 5),
-  ('morno', 5),
+  ('morno', 5);
+INSERT INTO palavras (word, length) VALUES
   ('morro', 5),
   ('mostra', 6),
   ('moto', 4),
@@ -1035,8 +1026,7 @@ INSERT INTO palavras (word, length) VALUES
   ('nele', 4),
   ('neta', 4),
   ('neto', 4),
-  ('neve', 4);
-INSERT INTO palavras (word, length) VALUES
+  ('neve', 4),
   ('nina', 4),
   ('ninho', 5),
   ('nino', 4),
@@ -1045,7 +1035,8 @@ INSERT INTO palavras (word, length) VALUES
   ('nobre', 5),
   ('noite', 5),
   ('noiva', 5),
-  ('noivo', 5),
+  ('noivo', 5);
+INSERT INTO palavras (word, length) VALUES
   ('nome', 4),
   ('nora', 4),
   ('norte', 5),
@@ -1076,8 +1067,7 @@ INSERT INTO palavras (word, length) VALUES
   ('ostra', 5),
   ('otimo', 5),
   ('ouro', 4),
-  ('outono', 6);
-INSERT INTO palavras (word, length) VALUES
+  ('outono', 6),
   ('ovelha', 6),
   ('ovo', 3),
   ('pa', 2),
@@ -1086,7 +1076,8 @@ INSERT INTO palavras (word, length) VALUES
   ('paga', 4),
   ('pagar', 5),
   ('pago', 4),
-  ('pai', 3),
+  ('pai', 3);
+INSERT INTO palavras (word, length) VALUES
   ('paisagem', 8),
   ('pala', 4),
   ('palco', 5),
@@ -1117,8 +1108,7 @@ INSERT INTO palavras (word, length) VALUES
   ('paz', 3),
   ('pe', 2),
   ('peba', 4),
-  ('peca', 4);
-INSERT INTO palavras (word, length) VALUES
+  ('peca', 4),
   ('pedaco', 6),
   ('pede', 4),
   ('pedi', 4),
@@ -1127,7 +1117,8 @@ INSERT INTO palavras (word, length) VALUES
   ('pega', 4),
   ('pegar', 5),
   ('peito', 5),
-  ('peixe', 5),
+  ('peixe', 5);
+INSERT INTO palavras (word, length) VALUES
   ('pele', 4),
   ('pena', 4),
   ('penca', 5),
@@ -1158,8 +1149,7 @@ INSERT INTO palavras (word, length) VALUES
   ('pinga', 5),
   ('pingo', 5),
   ('pinha', 5),
-  ('pinho', 5);
-INSERT INTO palavras (word, length) VALUES
+  ('pinho', 5),
   ('pino', 4),
   ('pinta', 5),
   ('pinto', 5),
@@ -1168,7 +1158,8 @@ INSERT INTO palavras (word, length) VALUES
   ('pira', 4),
   ('pirata', 6),
   ('pisa', 4),
-  ('piscina', 7),
+  ('piscina', 7);
+INSERT INTO palavras (word, length) VALUES
   ('piso', 4),
   ('pista', 5),
   ('pito', 4),
@@ -1199,8 +1190,7 @@ INSERT INTO palavras (word, length) VALUES
   ('pos', 3),
   ('pose', 4),
   ('posse', 5),
-  ('poste', 5);
-INSERT INTO palavras (word, length) VALUES
+  ('poste', 5),
   ('pote', 4),
   ('pouco', 5),
   ('poupa', 5),
@@ -1209,7 +1199,8 @@ INSERT INTO palavras (word, length) VALUES
   ('prancha', 7),
   ('prata', 5),
   ('prato', 5),
-  ('prazo', 5),
+  ('prazo', 5);
+INSERT INTO palavras (word, length) VALUES
   ('preco', 5),
   ('prega', 5),
   ('prego', 5),
@@ -1240,8 +1231,7 @@ INSERT INTO palavras (word, length) VALUES
   ('queda', 5),
   ('queijo', 6),
   ('queimar', 7),
-  ('quente', 6);
-INSERT INTO palavras (word, length) VALUES
+  ('quente', 6),
   ('querer', 6),
   ('quieto', 6),
   ('quilo', 5),
@@ -1250,7 +1240,8 @@ INSERT INTO palavras (word, length) VALUES
   ('quinze', 6),
   ('rabo', 4),
   ('raca', 4),
-  ('rade', 4),
+  ('rade', 4);
+INSERT INTO palavras (word, length) VALUES
   ('radio', 5),
   ('raia', 4),
   ('rainha', 6),
@@ -1281,8 +1272,7 @@ INSERT INTO palavras (word, length) VALUES
   ('reino', 5),
   ('rela', 4),
   ('relva', 5),
-  ('rema', 4);
-INSERT INTO palavras (word, length) VALUES
+  ('rema', 4),
   ('remar', 5),
   ('remedio', 7),
   ('remo', 4),
@@ -1291,7 +1281,8 @@ INSERT INTO palavras (word, length) VALUES
   ('repolho', 7),
   ('reta', 4),
   ('reto', 4),
-  ('retrato', 7),
+  ('retrato', 7);
+INSERT INTO palavras (word, length) VALUES
   ('reunir', 6),
   ('revista', 7),
   ('ria', 3),
@@ -1322,8 +1313,7 @@ INSERT INTO palavras (word, length) VALUES
   ('roxa', 4),
   ('roxo', 4),
   ('rua', 3),
-  ('ruas', 4);
-INSERT INTO palavras (word, length) VALUES
+  ('ruas', 4),
   ('ruela', 5),
   ('ruga', 4),
   ('ruim', 4),
@@ -1332,7 +1322,8 @@ INSERT INTO palavras (word, length) VALUES
   ('saber', 5),
   ('sabia', 5),
   ('sabor', 5),
-  ('saca', 4),
+  ('saca', 4);
+INSERT INTO palavras (word, length) VALUES
   ('sacar', 5),
   ('saco', 4),
   ('sacola', 6),
@@ -1363,8 +1354,7 @@ INSERT INTO palavras (word, length) VALUES
   ('selo', 4),
   ('selva', 5),
   ('semana', 6),
-  ('sena', 4);
-INSERT INTO palavras (word, length) VALUES
+  ('sena', 4),
   ('senha', 5),
   ('senhor', 6),
   ('serra', 5),
@@ -1373,7 +1363,8 @@ INSERT INTO palavras (word, length) VALUES
   ('seta', 4),
   ('sete', 4),
   ('setenta', 7),
-  ('sexta', 5),
+  ('sexta', 5);
+INSERT INTO palavras (word, length) VALUES
   ('silva', 5),
   ('sim', 3),
   ('sino', 4),
@@ -1404,8 +1395,7 @@ INSERT INTO palavras (word, length) VALUES
   ('sua', 3),
   ('subir', 5),
   ('suco', 4),
-  ('sujar', 5);
-INSERT INTO palavras (word, length) VALUES
+  ('sujar', 5),
   ('sujo', 4),
   ('sumir', 5),
   ('suor', 4),
@@ -1414,7 +1404,8 @@ INSERT INTO palavras (word, length) VALUES
   ('surpresa', 8),
   ('susto', 5),
   ('tabu', 4),
-  ('tabua', 5),
+  ('tabua', 5);
+INSERT INTO palavras (word, length) VALUES
   ('taca', 4),
   ('tacho', 5),
   ('taco', 4),
@@ -1445,8 +1436,7 @@ INSERT INTO palavras (word, length) VALUES
   ('tema', 4),
   ('teme', 4),
   ('tempo', 5),
-  ('tenda', 5);
-INSERT INTO palavras (word, length) VALUES
+  ('tenda', 5),
   ('tenis', 5),
   ('tenro', 5),
   ('terno', 5),
@@ -1455,7 +1445,8 @@ INSERT INTO palavras (word, length) VALUES
   ('teu', 3),
   ('texto', 5),
   ('tia', 3),
-  ('tias', 4),
+  ('tias', 4);
+INSERT INTO palavras (word, length) VALUES
   ('tigela', 6),
   ('tigre', 5),
   ('tijolo', 6),
@@ -1486,8 +1477,7 @@ INSERT INTO palavras (word, length) VALUES
   ('tordo', 5),
   ('toro', 4),
   ('torre', 5),
-  ('torta', 5);
-INSERT INTO palavras (word, length) VALUES
+  ('torta', 5),
   ('torto', 5),
   ('tosa', 4),
   ('tosse', 5),
@@ -1496,7 +1486,8 @@ INSERT INTO palavras (word, length) VALUES
   ('trabalho', 8),
   ('traca', 5),
   ('trago', 5),
-  ('trator', 6),
+  ('trator', 6);
+INSERT INTO palavras (word, length) VALUES
   ('trave', 5),
   ('trem', 4),
   ('treno', 5),
@@ -1527,8 +1518,7 @@ INSERT INTO palavras (word, length) VALUES
   ('ufa', 3),
   ('ultimo', 6),
   ('unha', 4),
-  ('uniao', 5);
-INSERT INTO palavras (word, length) VALUES
+  ('uniao', 5),
   ('unir', 4),
   ('urna', 4),
   ('urso', 4),
@@ -1537,7 +1527,8 @@ INSERT INTO palavras (word, length) VALUES
   ('uva', 3),
   ('vaca', 4),
   ('vacina', 6),
-  ('vaga', 4),
+  ('vaga', 4);
+INSERT INTO palavras (word, length) VALUES
   ('vagao', 5),
   ('vagar', 5),
   ('vago', 4),
@@ -1568,8 +1559,7 @@ INSERT INTO palavras (word, length) VALUES
   ('verao', 5),
   ('verde', 5),
   ('verme', 5),
-  ('vespa', 5);
-INSERT INTO palavras (word, length) VALUES
+  ('vespa', 5),
   ('vestido', 7),
   ('vestir', 6),
   ('vez', 3),
@@ -1578,7 +1568,8 @@ INSERT INTO palavras (word, length) VALUES
   ('vida', 4),
   ('vidro', 5),
   ('viela', 5),
-  ('vila', 4),
+  ('vila', 4);
+INSERT INTO palavras (word, length) VALUES
   ('vim', 3),
   ('vime', 4),
   ('vinagre', 7),
@@ -1609,8 +1600,7 @@ INSERT INTO palavras (word, length) VALUES
   ('vovoa', 5),
   ('zebra', 5),
   ('zero', 4),
-  ('zinco', 5);
-INSERT INTO palavras (word, length) VALUES
+  ('zinco', 5),
   ('zona', 4),
   ('zumbi', 5),
   ('zumbido', 7);
@@ -1727,8 +1717,6 @@ UNION ALL
 UNION ALL
   SELECT id, 'banco' FROM inseridos WHERE letras = 'branco'
 UNION ALL
-  SELECT id, 'bano' FROM inseridos WHERE letras = 'branco'
-UNION ALL
   SELECT id, 'bar' FROM inseridos WHERE letras = 'branco'
 UNION ALL
   SELECT id, 'barco' FROM inseridos WHERE letras = 'branco'
@@ -1806,8 +1794,6 @@ UNION ALL
   SELECT id, 'cru' FROM inseridos WHERE letras = 'buraco'
 UNION ALL
   SELECT id, 'crua' FROM inseridos WHERE letras = 'buraco'
-UNION ALL
-  SELECT id, 'cua' FROM inseridos WHERE letras = 'buraco'
 UNION ALL
   SELECT id, 'cuba' FROM inseridos WHERE letras = 'buraco'
 UNION ALL
@@ -2041,8 +2027,6 @@ UNION ALL
 UNION ALL
   SELECT id, 'ceu' FROM inseridos WHERE letras = 'cenoura'
 UNION ALL
-  SELECT id, 'ceua' FROM inseridos WHERE letras = 'cenoura'
-UNION ALL
   SELECT id, 'cor' FROM inseridos WHERE letras = 'cenoura'
 UNION ALL
   SELECT id, 'cora' FROM inseridos WHERE letras = 'cenoura'
@@ -2050,10 +2034,6 @@ UNION ALL
   SELECT id, 'cru' FROM inseridos WHERE letras = 'cenoura'
 UNION ALL
   SELECT id, 'crua' FROM inseridos WHERE letras = 'cenoura'
-UNION ALL
-  SELECT id, 'crue' FROM inseridos WHERE letras = 'cenoura'
-UNION ALL
-  SELECT id, 'cua' FROM inseridos WHERE letras = 'cenoura'
 UNION ALL
   SELECT id, 'cura' FROM inseridos WHERE letras = 'cenoura'
 UNION ALL
@@ -2551,8 +2531,6 @@ UNION ALL
 UNION ALL
   SELECT id, 'dar' FROM inseridos WHERE letras = 'madeira'
 UNION ALL
-  SELECT id, 'deia' FROM inseridos WHERE letras = 'madeira'
-UNION ALL
   SELECT id, 'dia' FROM inseridos WHERE letras = 'madeira'
 UNION ALL
   SELECT id, 'ema' FROM inseridos WHERE letras = 'madeira'
@@ -2602,8 +2580,6 @@ UNION ALL
   SELECT id, 'doa' FROM inseridos WHERE letras = 'maduro'
 UNION ALL
   SELECT id, 'dor' FROM inseridos WHERE letras = 'maduro'
-UNION ALL
-  SELECT id, 'dua' FROM inseridos WHERE letras = 'maduro'
 UNION ALL
   SELECT id, 'duro' FROM inseridos WHERE letras = 'maduro'
 UNION ALL
@@ -3243,8 +3219,6 @@ UNION ALL
 UNION ALL
   SELECT id, 'dedo' FROM inseridos WHERE letras = 'novidade'
 UNION ALL
-  SELECT id, 'deia' FROM inseridos WHERE letras = 'novidade'
-UNION ALL
   SELECT id, 'dia' FROM inseridos WHERE letras = 'novidade'
 UNION ALL
   SELECT id, 'doa' FROM inseridos WHERE letras = 'novidade'
@@ -3579,29 +3553,21 @@ UNION ALL
 UNION ALL
   SELECT id, 'ceu' FROM inseridos WHERE letras = 'sanduiche'
 UNION ALL
-  SELECT id, 'ceua' FROM inseridos WHERE letras = 'sanduiche'
-UNION ALL
   SELECT id, 'cha' FROM inseridos WHERE letras = 'sanduiche'
 UNION ALL
   SELECT id, 'cheia' FROM inseridos WHERE letras = 'sanduiche'
 UNION ALL
   SELECT id, 'cisne' FROM inseridos WHERE letras = 'sanduiche'
 UNION ALL
-  SELECT id, 'cua' FROM inseridos WHERE letras = 'sanduiche'
-UNION ALL
   SELECT id, 'cuia' FROM inseridos WHERE letras = 'sanduiche'
 UNION ALL
   SELECT id, 'cunha' FROM inseridos WHERE letras = 'sanduiche'
-UNION ALL
-  SELECT id, 'deia' FROM inseridos WHERE letras = 'sanduiche'
 UNION ALL
   SELECT id, 'deus' FROM inseridos WHERE letras = 'sanduiche'
 UNION ALL
   SELECT id, 'dia' FROM inseridos WHERE letras = 'sanduiche'
 UNION ALL
   SELECT id, 'dica' FROM inseridos WHERE letras = 'sanduiche'
-UNION ALL
-  SELECT id, 'dua' FROM inseridos WHERE letras = 'sanduiche'
 UNION ALL
   SELECT id, 'duas' FROM inseridos WHERE letras = 'sanduiche'
 UNION ALL
@@ -4095,14 +4061,8 @@ UNION ALL
 TRUNCATE troca_letra_cadeias;
 INSERT INTO troca_letra_cadeias (palavra_inicial, tamanho_alvo) VALUES
   ('bala', 4),
-  ('caca', 4),
   ('cala', 4),
-  ('cama', 4),
-  ('cana', 4),
-  ('capa', 4),
   ('cara', 4),
-  ('cela', 4),
-  ('faca', 4),
   ('fala', 4),
   ('gala', 4),
   ('maca', 4),
@@ -4110,16 +4070,22 @@ INSERT INTO troca_letra_cadeias (palavra_inicial, tamanho_alvo) VALUES
   ('mela', 4),
   ('pala', 4),
   ('para', 4),
+  ('pira', 4),
+  ('pora', 4),
   ('raca', 4),
   ('rala', 4),
+  ('rama', 4),
+  ('rato', 4),
   ('rela', 4),
   ('rola', 4),
+  ('sala', 4),
   ('sela', 4),
   ('tala', 4),
   ('tora', 4),
-  ('vala', 4);
+  ('vala', 4),
+  ('vela', 4);
 
--- Troca-Letra: grafo de vizinhanca (3754 arestas direcionadas)
+-- Troca-Letra: grafo de vizinhanca (3636 arestas direcionadas)
 TRUNCATE troca_letra_vizinhancas;
 INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('aba', 'ala'),
@@ -4284,9 +4250,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('bamba', 'bomba'),
   ('bana', 'baba'),
   ('bana', 'bala'),
-  ('bana', 'bano');
+  ('bana', 'cana');
 INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
-  ('bana', 'cana'),
   ('bana', 'gana'),
   ('bana', 'mana'),
   ('banca', 'banco'),
@@ -4316,21 +4281,18 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('banho', 'bando'),
   ('banho', 'banha'),
   ('banho', 'manho'),
-  ('bano', 'bana'),
-  ('bano', 'mano'),
-  ('bano', 'pano'),
   ('bar', 'dar'),
   ('bar', 'mar'),
   ('bar', 'par'),
   ('barba', 'bamba'),
   ('barba', 'barca'),
   ('barba', 'barra'),
-  ('barca', 'banca');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('barca', 'banca'),
   ('barca', 'barba'),
   ('barca', 'barco'),
   ('barca', 'barra'),
-  ('barca', 'garca'),
+  ('barca', 'garca');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('barca', 'marca'),
   ('barco', 'banco'),
   ('barco', 'barca'),
@@ -4366,12 +4328,12 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('benca', 'penca'),
   ('besta', 'basta'),
   ('besta', 'cesta'),
-  ('besta', 'festa');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('besta', 'festa'),
   ('beta', 'bela'),
   ('beta', 'bita'),
   ('beta', 'bota'),
-  ('beta', 'meta'),
+  ('beta', 'meta');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('beta', 'neta'),
   ('beta', 'reta'),
   ('beta', 'seta'),
@@ -4407,12 +4369,12 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('boa', 'boi'),
   ('boa', 'bom'),
   ('boa', 'doa'),
-  ('boa', 'moa');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('boa', 'moa'),
   ('boa', 'poa'),
   ('boa', 'voa'),
   ('bobo', 'bolo'),
-  ('bobo', 'lobo'),
+  ('bobo', 'lobo');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('boca', 'bica'),
   ('boca', 'bola'),
   ('boca', 'bota'),
@@ -4448,12 +4410,12 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('borda', 'boroa'),
   ('borda', 'corda'),
   ('boroa', 'borda'),
-  ('boroa', 'coroa');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('boroa', 'coroa'),
   ('bota', 'beta'),
   ('bota', 'bita'),
   ('bota', 'boca'),
-  ('bota', 'bola'),
+  ('bota', 'bola');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('bota', 'bote'),
   ('bota', 'gota'),
   ('bota', 'nota'),
@@ -4485,23 +4447,6 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('cabo', 'nabo'),
   ('cabo', 'rabo'),
   ('cabra', 'cobra'),
-  ('caca', 'cada'),
-  ('caca', 'caga'),
-  ('caca', 'cala'),
-  ('caca', 'cama'),
-  ('caca', 'cana');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
-  ('caca', 'capa'),
-  ('caca', 'cara'),
-  ('caca', 'casa'),
-  ('caca', 'cava'),
-  ('caca', 'faca'),
-  ('caca', 'jaca'),
-  ('caca', 'maca'),
-  ('caca', 'raca'),
-  ('caca', 'saca'),
-  ('caca', 'taca'),
-  ('caca', 'vaca'),
   ('cacao', 'cacho'),
   ('cacao', 'cacto'),
   ('cacho', 'cacao'),
@@ -4510,9 +4455,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('cacto', 'cacao'),
   ('cacto', 'cacho'),
   ('cacto', 'canto'),
-  ('cada', 'caca'),
-  ('cada', 'caga'),
-  ('cada', 'cala'),
+  ('cada', 'cala');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('cada', 'cama'),
   ('cada', 'cana'),
   ('cada', 'capa'),
@@ -4526,18 +4470,6 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('cadela', 'cadeia'),
   ('cadela', 'canela'),
   ('cafe', 'cabe'),
-  ('caga', 'caca'),
-  ('caga', 'cada'),
-  ('caga', 'cala'),
-  ('caga', 'cama'),
-  ('caga', 'cana');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
-  ('caga', 'capa'),
-  ('caga', 'cara'),
-  ('caga', 'casa'),
-  ('caga', 'cava'),
-  ('caga', 'paga'),
-  ('caga', 'vaga'),
   ('cair', 'cais'),
   ('cair', 'sair'),
   ('cais', 'cair'),
@@ -4547,9 +4479,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('cal', 'mal'),
   ('cal', 'sal'),
   ('cala', 'bala'),
-  ('cala', 'caca'),
   ('cala', 'cada'),
-  ('cala', 'caga'),
   ('cala', 'calo'),
   ('cala', 'cama'),
   ('cala', 'cana'),
@@ -4566,13 +4496,13 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('cala', 'rala'),
   ('cala', 'sala'),
   ('cala', 'tala'),
-  ('cala', 'vala'),
+  ('cala', 'vala');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('calar', 'calor'),
   ('calar', 'catar'),
   ('calar', 'cavar'),
   ('calar', 'colar'),
-  ('calar', 'falar');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('calar', 'falar'),
   ('calar', 'ralar'),
   ('caldo', 'calmo'),
   ('calma', 'calmo'),
@@ -4590,9 +4520,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('calor', 'calos'),
   ('calor', 'valor'),
   ('calos', 'calor'),
-  ('cama', 'caca'),
   ('cama', 'cada'),
-  ('cama', 'caga'),
   ('cama', 'cala'),
   ('cama', 'cana'),
   ('cama', 'capa'),
@@ -4605,15 +4533,13 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('cama', 'lama'),
   ('cama', 'rama'),
   ('cana', 'bana'),
-  ('cana', 'caca'),
   ('cana', 'cada'),
-  ('cana', 'caga'),
   ('cana', 'cala'),
   ('cana', 'cama'),
   ('cana', 'capa'),
-  ('cana', 'cara'),
-  ('cana', 'casa');
+  ('cana', 'cara');
 INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('cana', 'casa'),
   ('cana', 'cava'),
   ('cana', 'cena'),
   ('cana', 'gana'),
@@ -4647,24 +4573,20 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('cao', 'nao'),
   ('cao', 'pao'),
   ('cao', 'tao'),
-  ('capa', 'caca'),
   ('capa', 'cada'),
-  ('capa', 'caga'),
   ('capa', 'cala'),
   ('capa', 'cama'),
   ('capa', 'cana'),
-  ('capa', 'cara');
+  ('capa', 'cara'),
+  ('capa', 'casa');
 INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
-  ('capa', 'casa'),
   ('capa', 'cava'),
   ('capa', 'copa'),
   ('capa', 'mapa'),
   ('capa', 'papa'),
   ('capa', 'rapa'),
   ('capa', 'tapa'),
-  ('cara', 'caca'),
   ('cara', 'cada'),
-  ('cara', 'caga'),
   ('cara', 'cala'),
   ('cara', 'cama'),
   ('cara', 'cana'),
@@ -4689,18 +4611,16 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('carta', 'canta'),
   ('carta', 'carga'),
   ('carta', 'casta'),
-  ('casa', 'caca'),
   ('casa', 'cada'),
-  ('casa', 'caga'),
   ('casa', 'cala'),
   ('casa', 'cama'),
-  ('casa', 'cana');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('casa', 'cana'),
   ('casa', 'capa'),
   ('casa', 'cara'),
   ('casa', 'caso'),
   ('casa', 'cava'),
-  ('casca', 'casco'),
+  ('casca', 'casco');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('casca', 'casta'),
   ('casca', 'lasca'),
   ('casco', 'casca'),
@@ -4720,9 +4640,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('casta', 'pasta'),
   ('catar', 'calar'),
   ('catar', 'cavar'),
-  ('cava', 'caca'),
   ('cava', 'cada'),
-  ('cava', 'caga'),
   ('cava', 'cala'),
   ('cava', 'cama'),
   ('cava', 'cana'),
@@ -4735,20 +4653,18 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('cavar', 'calar'),
   ('cavar', 'catar'),
   ('cavar', 'lavar'),
-  ('cedo', 'cego');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('cedo', 'cego'),
   ('cedo', 'dedo'),
   ('cedo', 'medo'),
   ('cegar', 'pegar'),
   ('cegar', 'regar'),
   ('cego', 'cedo'),
   ('cego', 'rego'),
-  ('ceia', 'cela'),
+  ('ceia', 'cela');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('ceia', 'cena'),
-  ('ceia', 'ceua'),
   ('ceia', 'cria'),
   ('ceia', 'cuia'),
-  ('ceia', 'deia'),
   ('ceia', 'feia'),
   ('ceia', 'meia'),
   ('ceia', 'reia'),
@@ -4757,7 +4673,6 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('cela', 'cala'),
   ('cela', 'ceia'),
   ('cela', 'cena'),
-  ('cela', 'ceua'),
   ('cela', 'cola'),
   ('cela', 'gela'),
   ('cela', 'mela'),
@@ -4771,13 +4686,11 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('cena', 'cana'),
   ('cena', 'ceia'),
   ('cena', 'cela'),
-  ('cena', 'ceua'),
   ('cena', 'pena'),
   ('cena', 'sena'),
   ('cena', 'vena'),
   ('centro', 'dentro'),
-  ('certo', 'cesto');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('certo', 'cesto'),
   ('certo', 'curto'),
   ('cesta', 'besta'),
   ('cesta', 'casta'),
@@ -4788,14 +4701,10 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('cesto', 'certo'),
   ('cesto', 'cesta'),
   ('ceu', 'cem'),
-  ('ceu', 'cru'),
+  ('ceu', 'cru');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('ceu', 'meu'),
   ('ceu', 'teu'),
-  ('ceua', 'ceia'),
-  ('ceua', 'cela'),
-  ('ceua', 'cena'),
-  ('ceua', 'crua'),
-  ('cha', 'cua'),
   ('cheia', 'cheio'),
   ('cheio', 'cheia'),
   ('ci', 'fi'),
@@ -4817,8 +4726,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('cinto', 'cinta'),
   ('cinto', 'conto'),
   ('cinto', 'pinto'),
-  ('cinza', 'cinta');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('cinza', 'cinta'),
   ('circo', 'cinco'),
   ('clara', 'claro'),
   ('claro', 'clara'),
@@ -4834,7 +4742,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('coco', 'colo'),
   ('coco', 'como'),
   ('coco', 'copo'),
-  ('coco', 'poco'),
+  ('coco', 'poco');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('coco', 'toco'),
   ('coelho', 'joelho'),
   ('cofre', 'cobre'),
@@ -4858,8 +4767,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('colo', 'cola'),
   ('colo', 'como'),
   ('colo', 'copo'),
-  ('colo', 'rolo');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('colo', 'rolo'),
   ('come', 'como'),
   ('come', 'cume'),
   ('come', 'fome'),
@@ -4875,7 +4783,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('conta', 'costa'),
   ('conto', 'canto'),
   ('conto', 'cinto'),
-  ('conto', 'conta'),
+  ('conto', 'conta');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('conto', 'ponto'),
   ('copa', 'capa'),
   ('copa', 'cola'),
@@ -4899,8 +4808,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('cora', 'coxa'),
   ('cora', 'cura'),
   ('cora', 'fora'),
-  ('cora', 'hora');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('cora', 'hora'),
   ('cora', 'mora'),
   ('cora', 'nora'),
   ('cora', 'pora'),
@@ -4916,7 +4824,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('corte', 'corre'),
   ('corte', 'forte'),
   ('corte', 'norte'),
-  ('corte', 'sorte'),
+  ('corte', 'sorte');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('costa', 'casta'),
   ('costa', 'cesta'),
   ('costa', 'conta'),
@@ -4938,19 +4847,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('cria', 'cuia'),
   ('cria', 'iria'),
   ('cru', 'ceu'),
-  ('crua', 'ceua'),
   ('crua', 'cria'),
-  ('crua', 'crue');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
-  ('crue', 'crua'),
-  ('cua', 'cha'),
-  ('cua', 'dua'),
-  ('cua', 'lua'),
-  ('cua', 'nua'),
-  ('cua', 'pua'),
-  ('cua', 'rua'),
-  ('cua', 'sua'),
-  ('cua', 'tua'),
   ('cuba', 'cubo'),
   ('cuba', 'cuia'),
   ('cuba', 'cura'),
@@ -4968,7 +4865,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('cume', 'come'),
   ('cura', 'cara'),
   ('cura', 'cora'),
-  ('cura', 'cuba'),
+  ('cura', 'cuba');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('cura', 'cuia'),
   ('cura', 'pura'),
   ('curto', 'certo'),
@@ -4981,8 +4879,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('dama', 'data'),
   ('dama', 'fama'),
   ('dama', 'lama'),
-  ('dama', 'rama');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('dama', 'rama'),
   ('danca', 'banca'),
   ('danca', 'lanca'),
   ('danca', 'manca'),
@@ -5004,30 +4901,19 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('de', 're'),
   ('de', 'se'),
   ('de', 'te'),
-  ('dede', 'dedo'),
-  ('dede', 'pede'),
-  ('dede', 'rede'),
-  ('dede', 'sede'),
   ('dedo', 'cedo'),
   ('dedo', 'dado'),
-  ('dedo', 'dede'),
   ('dedo', 'medo'),
-  ('deia', 'ceia'),
-  ('deia', 'feia'),
-  ('deia', 'meia'),
-  ('deia', 'reia'),
-  ('deia', 'teia'),
   ('deita', 'deixa'),
   ('deixa', 'deita'),
-  ('dente', 'gente'),
+  ('dente', 'gente');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('dente', 'lente'),
   ('dente', 'pente'),
-  ('dente', 'rente');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('dente', 'rente'),
   ('dentro', 'centro'),
   ('dia', 'bia'),
   ('dia', 'doa'),
-  ('dia', 'dua'),
   ('dia', 'jia'),
   ('dia', 'pia'),
   ('dia', 'ria'),
@@ -5056,15 +4942,14 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('doa', 'boa'),
   ('doa', 'dia'),
   ('doa', 'dor'),
-  ('doa', 'dua'),
   ('doa', 'moa'),
   ('doa', 'poa'),
   ('doa', 'voa'),
   ('doado', 'doido'),
   ('dobra', 'cobra'),
-  ('dobra', 'sobra'),
-  ('doce', 'dose');
+  ('dobra', 'sobra');
 INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('doce', 'dose'),
   ('doce', 'doze'),
   ('doce', 'voce'),
   ('doer', 'moer'),
@@ -5086,15 +4971,6 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('dose', 'pose'),
   ('doze', 'doce'),
   ('doze', 'dose'),
-  ('dua', 'cua'),
-  ('dua', 'dia'),
-  ('dua', 'doa'),
-  ('dua', 'lua'),
-  ('dua', 'nua'),
-  ('dua', 'pua'),
-  ('dua', 'rua'),
-  ('dua', 'sua'),
-  ('dua', 'tua'),
   ('duas', 'ruas'),
   ('duna', 'dona'),
   ('duna', 'tuna'),
@@ -5104,8 +4980,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('duro', 'ouro'),
   ('duro', 'puro'),
   ('echo', 'acho'),
-  ('eco', 'elo');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('eco', 'elo'),
   ('eixo', 'lixo'),
   ('ela', 'ala'),
   ('ela', 'ele'),
@@ -5113,7 +4988,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('ela', 'ema'),
   ('elas', 'eles'),
   ('ele', 'ela'),
-  ('ele', 'elo'),
+  ('ele', 'elo');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('eles', 'elas'),
   ('elo', 'eco'),
   ('elo', 'ela'),
@@ -5131,7 +5007,6 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('este', 'esta'),
   ('eu', 'lu'),
   ('extra', 'entra'),
-  ('faca', 'caca'),
   ('faca', 'fada'),
   ('faca', 'fala'),
   ('faca', 'fama'),
@@ -5145,8 +5020,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('faca', 'taca'),
   ('faca', 'vaca'),
   ('fada', 'cada'),
-  ('fada', 'faca');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('fada', 'faca'),
   ('fada', 'fala'),
   ('fada', 'fama'),
   ('fada', 'fava'),
@@ -5155,7 +5029,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('faixa', 'baixa'),
   ('faixa', 'caixa'),
   ('fala', 'bala'),
-  ('fala', 'cala'),
+  ('fala', 'cala');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('fala', 'faca'),
   ('fala', 'fada'),
   ('fala', 'fama'),
@@ -5186,8 +5061,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('fato', 'foto'),
   ('fato', 'gato'),
   ('fato', 'jato'),
-  ('fato', 'mato');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('fato', 'mato'),
   ('fato', 'pato'),
   ('fato', 'rato'),
   ('fato', 'tato'),
@@ -5196,7 +5070,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('fava', 'fada'),
   ('fava', 'fala'),
   ('fava', 'fama'),
-  ('fava', 'pava'),
+  ('fava', 'pava');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('faz', 'paz'),
   ('fe', 'de'),
   ('fe', 'fi'),
@@ -5207,7 +5082,6 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('fe', 'se'),
   ('fe', 'te'),
   ('feia', 'ceia'),
-  ('feia', 'deia'),
   ('feia', 'feio'),
   ('feia', 'meia'),
   ('feia', 'reia'),
@@ -5227,8 +5101,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('fica', 'dica'),
   ('fica', 'faca'),
   ('fica', 'fila'),
-  ('fica', 'fita');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('fica', 'fita'),
   ('fica', 'foca'),
   ('fica', 'mica'),
   ('fica', 'pica'),
@@ -5238,7 +5111,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('figo', 'fino'),
   ('figo', 'fogo'),
   ('fila', 'fala'),
-  ('fila', 'fica'),
+  ('fila', 'fica');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('fila', 'fita'),
   ('fila', 'mila'),
   ('fila', 'vila'),
@@ -5268,8 +5142,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('fixar', 'ficar'),
   ('floco', 'bloco'),
   ('foca', 'boca'),
-  ('foca', 'faca');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('foca', 'faca'),
   ('foca', 'fica'),
   ('foca', 'fora'),
   ('foca', 'roca'),
@@ -5279,7 +5152,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('fofo', 'mofo'),
   ('fogo', 'figo'),
   ('fogo', 'fofo'),
-  ('fogo', 'foto'),
+  ('fogo', 'foto');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('fogo', 'jogo'),
   ('fogo', 'logo'),
   ('folga', 'folha'),
@@ -5309,8 +5183,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('forte', 'corte'),
   ('forte', 'fonte'),
   ('forte', 'norte'),
-  ('forte', 'sorte');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('forte', 'sorte'),
   ('foto', 'fato'),
   ('foto', 'fofo'),
   ('foto', 'fogo'),
@@ -5320,7 +5193,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('frente', 'crente'),
   ('frio', 'feio'),
   ('frito', 'grito'),
-  ('fruta', 'gruta'),
+  ('fruta', 'gruta');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('fuba', 'cuba'),
   ('fuba', 'fuga'),
   ('fuba', 'juba'),
@@ -5350,8 +5224,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('gala', 'galo'),
   ('gala', 'gana'),
   ('gala', 'gela'),
-  ('gala', 'gola');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('gala', 'gola'),
   ('gala', 'mala'),
   ('gala', 'pala'),
   ('gala', 'rala'),
@@ -5361,7 +5234,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('galo', 'calo'),
   ('galo', 'gado'),
   ('galo', 'gala'),
-  ('galo', 'gato'),
+  ('galo', 'gato');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('galo', 'gelo'),
   ('galo', 'talo'),
   ('gana', 'bana'),
@@ -5391,8 +5265,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('gela', 'gola'),
   ('gela', 'mela'),
   ('gela', 'nela'),
-  ('gela', 'rela');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('gela', 'rela'),
   ('gela', 'sela'),
   ('gela', 'tela'),
   ('gela', 'vela'),
@@ -5402,7 +5275,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('gelo', 'selo'),
   ('gelo', 'velo'),
   ('gema', 'gela'),
-  ('gema', 'lema'),
+  ('gema', 'lema');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('gema', 'rema'),
   ('gema', 'tema'),
   ('gente', 'dente'),
@@ -5432,8 +5306,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('gola', 'sola'),
   ('gole', 'gola'),
   ('gole', 'mole'),
-  ('gole', 'pole');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('gole', 'pole'),
   ('gordo', 'gorro'),
   ('gordo', 'tordo'),
   ('gorro', 'gordo'),
@@ -5443,7 +5316,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('gosto', 'gasto'),
   ('gosto', 'gosta'),
   ('gosto', 'rosto'),
-  ('gota', 'bota'),
+  ('gota', 'bota');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('gota', 'gola'),
   ('gota', 'nota'),
   ('gota', 'rota'),
@@ -5473,8 +5347,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('greve', 'grave'),
   ('grilo', 'grito'),
   ('grito', 'frito'),
-  ('grito', 'grilo');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('grito', 'grilo'),
   ('grude', 'grade'),
   ('gruta', 'fruta'),
   ('guia', 'cuia'),
@@ -5484,7 +5357,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('hora', 'mora'),
   ('hora', 'nora'),
   ('hora', 'pora'),
-  ('hora', 'tora'),
+  ('hora', 'tora');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('horta', 'porta'),
   ('horta', 'torta'),
   ('iate', 'bate'),
@@ -5494,7 +5368,6 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('iria', 'cria'),
   ('iria', 'irma'),
   ('irma', 'iria'),
-  ('jaca', 'caca'),
   ('jaca', 'faca'),
   ('jaca', 'jeca'),
   ('jaca', 'maca'),
@@ -5514,8 +5387,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('jato', 'pato'),
   ('jato', 'rato'),
   ('jato', 'tato'),
-  ('jeca', 'jaca');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('jeca', 'jaca'),
   ('jeca', 'peca'),
   ('jeca', 'seca'),
   ('jeca', 'teca'),
@@ -5526,7 +5398,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('jia', 'ria'),
   ('jia', 'tia'),
   ('jia', 'via'),
-  ('joelho', 'coelho'),
+  ('joelho', 'coelho');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('joga', 'ioga'),
   ('joga', 'jogo'),
   ('joga', 'joia'),
@@ -5555,8 +5428,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('la', 'lu'),
   ('la', 'ma'),
   ('la', 'pa'),
-  ('lada', 'cada');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('lada', 'cada'),
   ('lada', 'fada'),
   ('lada', 'lama'),
   ('lada', 'lata'),
@@ -5567,7 +5439,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('lago', 'mago'),
   ('lago', 'pago'),
   ('lago', 'vago'),
-  ('laje', 'lave'),
+  ('laje', 'lave');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('lama', 'cama'),
   ('lama', 'dama'),
   ('lama', 'fama'),
@@ -5596,8 +5469,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('lave', 'leve'),
   ('lave', 'nave'),
   ('lavo', 'lago'),
-  ('lavo', 'lave');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('lavo', 'lave'),
   ('lavo', 'levo'),
   ('le', 'de'),
   ('le', 'fe'),
@@ -5608,7 +5480,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('le', 'me'),
   ('le', 'pe'),
   ('le', 're'),
-  ('le', 'se'),
+  ('le', 'se');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('le', 'te'),
   ('leao', 'levo'),
   ('lega', 'lema'),
@@ -5637,8 +5510,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('lenha', 'linha'),
   ('lenha', 'senha'),
   ('lente', 'dente'),
-  ('lente', 'gente');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('lente', 'gente'),
   ('lente', 'leite'),
   ('lente', 'lento'),
   ('lente', 'pente'),
@@ -5649,7 +5521,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('leoa', 'lega'),
   ('leoa', 'lema'),
   ('leoa', 'leva'),
-  ('leva', 'lega'),
+  ('leva', 'lega');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('leva', 'lema'),
   ('leva', 'leoa'),
   ('leva', 'leve'),
@@ -5678,8 +5551,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('lida', 'lixa'),
   ('lida', 'vida'),
   ('liga', 'lega'),
-  ('liga', 'lida');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('liga', 'lida'),
   ('liga', 'lima'),
   ('liga', 'lira'),
   ('liga', 'lixa'),
@@ -5690,7 +5562,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('lima', 'lida'),
   ('lima', 'liga'),
   ('lima', 'limo'),
-  ('lima', 'lira'),
+  ('lima', 'lira');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('lima', 'lixa'),
   ('lima', 'rima'),
   ('limao', 'limpo'),
@@ -5719,8 +5592,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('liso', 'riso'),
   ('lista', 'pista'),
   ('livre', 'livro'),
-  ('livro', 'livre');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('livro', 'livre'),
   ('lixa', 'lida'),
   ('lixa', 'liga'),
   ('lixa', 'lima'),
@@ -5731,7 +5603,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('lixo', 'liso'),
   ('lixo', 'lixa'),
   ('lixo', 'luxo'),
-  ('lo', 'do'),
+  ('lo', 'do');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('lo', 'la'),
   ('lo', 'le'),
   ('lo', 'li'),
@@ -5759,9 +5632,6 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('lu', 'le'),
   ('lu', 'li'),
   ('lu', 'lo'),
-  ('lua', 'cua'),
-  ('lua', 'dua');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('lua', 'luz'),
   ('lua', 'nua'),
   ('lua', 'pua'),
@@ -5774,13 +5644,13 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('luta', 'luva'),
   ('lutar', 'lugar'),
   ('luva', 'leva'),
-  ('luva', 'luta'),
+  ('luva', 'luta');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('luxo', 'lixo'),
   ('luz', 'lua'),
   ('ma', 'la'),
   ('ma', 'me'),
   ('ma', 'pa'),
-  ('maca', 'caca'),
   ('maca', 'faca'),
   ('maca', 'jaca'),
   ('maca', 'maco'),
@@ -5801,8 +5671,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('macio', 'macia'),
   ('maco', 'maca'),
   ('maco', 'mago'),
-  ('maco', 'mano');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('maco', 'mano'),
   ('maco', 'mato'),
   ('maco', 'mico'),
   ('maco', 'saco'),
@@ -5816,7 +5685,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('mago', 'pago'),
   ('mago', 'vago'),
   ('maia', 'gaia'),
-  ('maia', 'maca'),
+  ('maia', 'maca');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('maia', 'mala'),
   ('maia', 'mana'),
   ('maia', 'mapa'),
@@ -5842,8 +5712,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('mala', 'mela'),
   ('mala', 'mila'),
   ('mala', 'mola'),
-  ('mala', 'mula');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('mala', 'mula'),
   ('mala', 'pala'),
   ('mala', 'rala'),
   ('mala', 'sala'),
@@ -5857,7 +5726,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('mana', 'gana'),
   ('mana', 'maca'),
   ('mana', 'maia'),
-  ('mana', 'mala'),
+  ('mana', 'mala');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('mana', 'mano'),
   ('mana', 'mapa'),
   ('mana', 'mata'),
@@ -5883,8 +5753,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('mangue', 'sangue'),
   ('manha', 'banha'),
   ('manha', 'malha'),
-  ('manha', 'manca');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('manha', 'manca'),
   ('manha', 'manda'),
   ('manha', 'manga'),
   ('manha', 'manho'),
@@ -5892,14 +5761,14 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('manho', 'banho'),
   ('manho', 'manha'),
   ('manho', 'manso'),
-  ('mano', 'bano'),
   ('mano', 'maco'),
   ('mano', 'mago'),
   ('mano', 'mana'),
   ('mano', 'mato'),
   ('mano', 'mono'),
   ('mano', 'pano'),
-  ('manso', 'ganso'),
+  ('manso', 'ganso');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('manso', 'manho'),
   ('manta', 'canta'),
   ('manta', 'manca'),
@@ -5924,8 +5793,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('mapa', 'tapa'),
   ('mar', 'bar'),
   ('mar', 'dar'),
-  ('mar', 'mal');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('mar', 'mal'),
   ('mar', 'mao'),
   ('mar', 'par'),
   ('marca', 'barca'),
@@ -5940,7 +5808,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('mata', 'lata'),
   ('mata', 'maca'),
   ('mata', 'maia'),
-  ('mata', 'mala'),
+  ('mata', 'mala');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('mata', 'mana'),
   ('mata', 'mapa'),
   ('mata', 'mato'),
@@ -5965,15 +5834,13 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('me', 'pe'),
   ('me', 're'),
   ('me', 'se'),
-  ('me', 'te');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('me', 'te'),
   ('medir', 'pedir'),
   ('medo', 'cedo'),
   ('medo', 'dedo'),
   ('medo', 'meio'),
   ('medo', 'mudo'),
   ('meia', 'ceia'),
-  ('meia', 'deia'),
   ('meia', 'feia'),
   ('meia', 'maia'),
   ('meia', 'meio'),
@@ -5982,7 +5849,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('meia', 'meta'),
   ('meia', 'reia'),
   ('meia', 'teia'),
-  ('meiga', 'meigo'),
+  ('meiga', 'meigo');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('meigo', 'meiga'),
   ('meio', 'feio'),
   ('meio', 'medo'),
@@ -6006,8 +5874,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('mela', 'sela'),
   ('mela', 'tela'),
   ('mela', 'vela'),
-  ('menina', 'menino');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('menina', 'menino'),
   ('menino', 'menina'),
   ('mes', 'mel'),
   ('mes', 'meu'),
@@ -6023,7 +5890,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('meta', 'neta'),
   ('meta', 'reta'),
   ('meta', 'seta'),
-  ('meu', 'ceu'),
+  ('meu', 'ceu');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('meu', 'mel'),
   ('meu', 'mes'),
   ('meu', 'teu'),
@@ -6047,8 +5915,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('mika', 'mica'),
   ('mika', 'mila'),
   ('mika', 'mina'),
-  ('mika', 'mira');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('mika', 'mira'),
   ('mil', 'mal'),
   ('mil', 'mel'),
   ('mil', 'mim'),
@@ -6064,7 +5931,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('mila', 'vila'),
   ('milho', 'filho'),
   ('milho', 'molho'),
-  ('mim', 'fim'),
+  ('mim', 'fim');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('mim', 'mil'),
   ('mim', 'rim'),
   ('mim', 'sim'),
@@ -6088,8 +5956,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('mira', 'mora'),
   ('mira', 'pira'),
   ('mira', 'tira'),
-  ('mira', 'vira');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('mira', 'vira'),
   ('mirar', 'girar'),
   ('mirar', 'morar'),
   ('mirar', 'tirar'),
@@ -6105,7 +5972,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('moda', 'muda'),
   ('moda', 'poda'),
   ('moda', 'roda'),
-  ('moda', 'soda'),
+  ('moda', 'soda');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('moda', 'toda'),
   ('moer', 'doer'),
   ('mofo', 'fofo'),
@@ -6129,8 +5997,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('mole', 'pole'),
   ('molho', 'milho'),
   ('molho', 'mocho'),
-  ('monge', 'longe');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('monge', 'longe'),
   ('monge', 'monte'),
   ('mono', 'dono'),
   ('mono', 'mano'),
@@ -6146,7 +6013,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('moo', 'voo'),
   ('mora', 'cora'),
   ('mora', 'fora'),
-  ('mora', 'hora'),
+  ('mora', 'hora');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('mora', 'mira'),
   ('mora', 'moda'),
   ('mora', 'mola'),
@@ -6170,8 +6038,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('mudo', 'medo'),
   ('mudo', 'muda'),
   ('mudo', 'muro'),
-  ('mudo', 'tudo');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('mudo', 'tudo'),
   ('mula', 'aula'),
   ('mula', 'mala'),
   ('mula', 'mela'),
@@ -6187,7 +6054,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('muro', 'puro'),
   ('nabo', 'cabo'),
   ('nabo', 'rabo'),
-  ('nada', 'cada'),
+  ('nada', 'cada');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('nada', 'fada'),
   ('nada', 'lada'),
   ('nada', 'nata'),
@@ -6211,8 +6079,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('nega', 'pega'),
   ('nega', 'rega'),
   ('nela', 'bela'),
-  ('nela', 'cela');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('nela', 'cela'),
   ('nela', 'gela'),
   ('nela', 'mela'),
   ('nela', 'nega'),
@@ -6228,7 +6095,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('neta', 'beta'),
   ('neta', 'meta'),
   ('neta', 'nata'),
-  ('neta', 'nega'),
+  ('neta', 'nega');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('neta', 'nela'),
   ('neta', 'neto'),
   ('neta', 'nota'),
@@ -6252,8 +6120,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('nino', 'pino'),
   ('nino', 'sino'),
   ('no', 'do'),
-  ('no', 'lo');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('no', 'lo'),
   ('no', 'so'),
   ('nobre', 'cobre'),
   ('nobre', 'pobre'),
@@ -6269,7 +6136,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('nora', 'mora'),
   ('nora', 'nota'),
   ('nora', 'pora'),
-  ('nora', 'tora'),
+  ('nora', 'tora');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('norte', 'corte'),
   ('norte', 'forte'),
   ('norte', 'noite'),
@@ -6287,14 +6155,11 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('nove', 'novo'),
   ('novo', 'nove'),
   ('novo', 'vovo'),
-  ('nua', 'cua'),
-  ('nua', 'dua'),
   ('nua', 'lua'),
   ('nua', 'nus'),
   ('nua', 'pua'),
   ('nua', 'rua'),
-  ('nua', 'sua');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('nua', 'sua'),
   ('nua', 'tua'),
   ('nus', 'nua'),
   ('oca', 'ora'),
@@ -6312,7 +6177,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('orelha', 'ovelha'),
   ('os', 'as'),
   ('ouro', 'duro'),
-  ('ouro', 'furo'),
+  ('ouro', 'furo');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('ouro', 'juro'),
   ('ouro', 'muro'),
   ('ouro', 'puro'),
@@ -6320,7 +6186,6 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('pa', 'la'),
   ('pa', 'ma'),
   ('pa', 'pe'),
-  ('paga', 'caga'),
   ('paga', 'pago'),
   ('paga', 'pala'),
   ('paga', 'papa'),
@@ -6334,8 +6199,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('pago', 'lago'),
   ('pago', 'mago'),
   ('pago', 'paga'),
-  ('pago', 'pano');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('pago', 'pano'),
   ('pago', 'pato'),
   ('pago', 'vago'),
   ('pai', 'pao'),
@@ -6354,7 +6218,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('pala', 'pula'),
   ('pala', 'rala'),
   ('pala', 'sala'),
-  ('pala', 'tala'),
+  ('pala', 'tala');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('pala', 'vala'),
   ('palco', 'talco'),
   ('palha', 'falha'),
@@ -6365,7 +6230,6 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('palma', 'palha'),
   ('panela', 'canela'),
   ('panela', 'janela'),
-  ('pano', 'bano'),
   ('pano', 'mano'),
   ('pano', 'pago'),
   ('pano', 'pato'),
@@ -6375,8 +6239,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('pao', 'nao'),
   ('pao', 'pai'),
   ('pao', 'par'),
-  ('pao', 'paz');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('pao', 'paz'),
   ('pao', 'tao'),
   ('papa', 'capa'),
   ('papa', 'mapa'),
@@ -6396,7 +6259,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('par', 'pao'),
   ('par', 'paz'),
   ('para', 'cara'),
-  ('para', 'paga'),
+  ('para', 'paga');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('para', 'pala'),
   ('para', 'papa'),
   ('para', 'pare'),
@@ -6416,8 +6280,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('pasta', 'casta'),
   ('pasta', 'passa'),
   ('pasta', 'pista'),
-  ('pata', 'data');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('pata', 'data'),
   ('pata', 'lata'),
   ('pata', 'mata'),
   ('pata', 'nata'),
@@ -6437,7 +6300,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('pato', 'pito'),
   ('pato', 'rato'),
   ('pato', 'tato'),
-  ('pava', 'cava'),
+  ('pava', 'cava');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('pava', 'fava'),
   ('pava', 'paga'),
   ('pava', 'pala'),
@@ -6457,8 +6321,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('pe', 'se'),
   ('pe', 'te'),
   ('peba', 'peca'),
-  ('peba', 'pega');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('peba', 'pega'),
   ('peba', 'pena'),
   ('peba', 'pera'),
   ('peba', 'pesa'),
@@ -6471,7 +6334,6 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('peca', 'pica'),
   ('peca', 'seca'),
   ('peca', 'teca'),
-  ('pede', 'dede'),
   ('pede', 'pedi'),
   ('pede', 'pele'),
   ('pede', 'rede'),
@@ -6479,7 +6341,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('pedi', 'pede'),
   ('pedir', 'medir'),
   ('pega', 'lega'),
-  ('pega', 'nega'),
+  ('pega', 'nega');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('pega', 'paga'),
   ('pega', 'peba'),
   ('pega', 'peca'),
@@ -6498,8 +6361,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('pele', 'pole'),
   ('pena', 'cena'),
   ('pena', 'peba'),
-  ('pena', 'peca');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('pena', 'peca'),
   ('pena', 'pega'),
   ('pena', 'pera'),
   ('pena', 'pesa'),
@@ -6520,7 +6382,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('pera', 'peca'),
   ('pera', 'pega'),
   ('pera', 'pena'),
-  ('pera', 'peru'),
+  ('pera', 'peru');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('pera', 'pesa'),
   ('pera', 'pira'),
   ('pera', 'pora'),
@@ -6539,8 +6402,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('pesca', 'penca'),
   ('peso', 'pesa'),
   ('peso', 'piso'),
-  ('pia', 'bia');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('pia', 'bia'),
   ('pia', 'dia'),
   ('pia', 'jia'),
   ('pia', 'poa'),
@@ -6561,7 +6423,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('pica', 'pisa'),
   ('pica', 'rica'),
   ('picar', 'ficar'),
-  ('pico', 'bico'),
+  ('pico', 'bico');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('pico', 'mico'),
   ('pico', 'pica'),
   ('pico', 'pino'),
@@ -6580,8 +6443,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('pina', 'pipa'),
   ('pina', 'pira'),
   ('pina', 'pisa'),
-  ('pina', 'tina');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('pina', 'tina'),
   ('pinga', 'pingo'),
   ('pinga', 'pinha'),
   ('pinga', 'pinta'),
@@ -6602,7 +6464,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('pinho', 'punho'),
   ('pinho', 'vinho'),
   ('pino', 'fino'),
-  ('pino', 'nino'),
+  ('pino', 'nino');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('pino', 'pano'),
   ('pino', 'pico'),
   ('pino', 'pina'),
@@ -6621,8 +6484,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('pinto', 'pinta'),
   ('pinto', 'ponto'),
   ('pipa', 'papa'),
-  ('pipa', 'pica');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('pipa', 'pica'),
   ('pipa', 'pina'),
   ('pipa', 'pira'),
   ('pipa', 'pisa'),
@@ -6643,7 +6505,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('pisa', 'pesa'),
   ('pisa', 'pica'),
   ('pisa', 'pina'),
-  ('pisa', 'pipa'),
+  ('pisa', 'pipa');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('pisa', 'pira'),
   ('pisa', 'piso'),
   ('piso', 'liso'),
@@ -6662,8 +6525,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('pito', 'pico'),
   ('pito', 'pino'),
   ('pito', 'piso'),
-  ('pito', 'rito');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('pito', 'rito'),
   ('plano', 'piano'),
   ('poa', 'boa'),
   ('poa', 'doa'),
@@ -6684,7 +6546,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('poda', 'pora'),
   ('poda', 'roda'),
   ('poda', 'soda'),
-  ('poda', 'toda'),
+  ('poda', 'toda');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('poema', 'poeta'),
   ('poeta', 'poema'),
   ('poeta', 'porta'),
@@ -6703,8 +6566,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('pomo', 'poco'),
   ('pomo', 'poma'),
   ('ponte', 'fonte'),
-  ('ponte', 'monte');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('ponte', 'monte'),
   ('ponte', 'pente'),
   ('ponte', 'ponto'),
   ('ponte', 'poste'),
@@ -6725,7 +6587,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('pora', 'mora'),
   ('pora', 'nora'),
   ('pora', 'para'),
-  ('pora', 'pera'),
+  ('pora', 'pera');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('pora', 'pira'),
   ('pora', 'poda'),
   ('pora', 'poma'),
@@ -6744,8 +6607,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('pos', 'poa'),
   ('pose', 'dose'),
   ('pose', 'pole'),
-  ('pose', 'pote');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('pose', 'pote'),
   ('posse', 'poste'),
   ('posse', 'tosse'),
   ('poste', 'ponte'),
@@ -6766,7 +6628,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('prata', 'praia'),
   ('prata', 'prato'),
   ('prato', 'prata'),
-  ('prato', 'prazo'),
+  ('prato', 'prazo');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('prato', 'preto'),
   ('prazo', 'prato'),
   ('preco', 'prego'),
@@ -6785,14 +6648,11 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('preso', 'presa'),
   ('preso', 'preto'),
   ('preto', 'prato'),
-  ('preto', 'preco');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('preto', 'preco'),
   ('preto', 'prego'),
   ('preto', 'preso'),
   ('prima', 'primo'),
   ('primo', 'prima'),
-  ('pua', 'cua'),
-  ('pua', 'dua'),
   ('pua', 'lua'),
   ('pua', 'nua'),
   ('pua', 'pia'),
@@ -6809,7 +6669,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('pular', 'puxar'),
   ('pulo', 'pula'),
   ('pulo', 'puro'),
-  ('puma', 'poma'),
+  ('puma', 'poma');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('puma', 'pula'),
   ('puma', 'pura'),
   ('punho', 'pinho'),
@@ -6826,8 +6687,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('puro', 'juro'),
   ('puro', 'muro'),
   ('puro', 'ouro'),
-  ('puro', 'pulo');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('puro', 'pulo'),
   ('puro', 'pura'),
   ('puxar', 'pular'),
   ('quadra', 'quadro'),
@@ -6839,7 +6699,6 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('rabo', 'raro'),
   ('rabo', 'raso'),
   ('rabo', 'rato'),
-  ('raca', 'caca'),
   ('raca', 'faca'),
   ('raca', 'jaca'),
   ('raca', 'maca'),
@@ -6851,7 +6710,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('raca', 'rica'),
   ('raca', 'roca'),
   ('raca', 'saca'),
-  ('raca', 'taca'),
+  ('raca', 'taca');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('raca', 'vaca'),
   ('rade', 'rede'),
   ('raia', 'gaia'),
@@ -6867,8 +6727,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('raia', 'saia'),
   ('raio', 'rabo'),
   ('raio', 'raia'),
-  ('raio', 'raiz');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('raio', 'raiz'),
   ('raio', 'ramo'),
   ('raio', 'raro'),
   ('raio', 'raso'),
@@ -6892,7 +6751,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('rala', 'tala'),
   ('rala', 'vala'),
   ('ralar', 'calar'),
-  ('ralar', 'falar'),
+  ('ralar', 'falar');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('rama', 'cama'),
   ('rama', 'dama'),
   ('rama', 'fama'),
@@ -6908,8 +6768,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('rama', 'roma'),
   ('ramo', 'rabo'),
   ('ramo', 'raio'),
-  ('ramo', 'rama');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('ramo', 'rama'),
   ('ramo', 'raro'),
   ('ramo', 'raso'),
   ('ramo', 'rato'),
@@ -6933,7 +6792,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('rara', 'rapa'),
   ('rara', 'raro'),
   ('rara', 'tara'),
-  ('rara', 'vara'),
+  ('rara', 'vara');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('raro', 'caro'),
   ('raro', 'rabo'),
   ('raro', 'raio'),
@@ -6949,8 +6809,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('raso', 'rato'),
   ('raso', 'riso'),
   ('raso', 'vaso'),
-  ('rato', 'fato');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('rato', 'fato'),
   ('rato', 'gato'),
   ('rato', 'jato'),
   ('rato', 'mato'),
@@ -6974,8 +6833,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('reco', 'remo'),
   ('reco', 'reto'),
   ('reco', 'rico'),
-  ('reco', 'seco'),
-  ('rede', 'dede'),
+  ('reco', 'seco');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('rede', 'pede'),
   ('rede', 'rade'),
   ('rede', 'sede'),
@@ -6990,8 +6849,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('rega', 'ruga'),
   ('regar', 'cegar'),
   ('regar', 'pegar'),
-  ('regar', 'remar');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('regar', 'remar'),
   ('rego', 'cego'),
   ('rego', 'reco'),
   ('rego', 'rega'),
@@ -7000,7 +6858,6 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('rei', 'lei'),
   ('rei', 'sei'),
   ('reia', 'ceia'),
-  ('reia', 'deia'),
   ('reia', 'feia'),
   ('reia', 'meia'),
   ('reia', 'raia'),
@@ -7017,7 +6874,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('rela', 'rala'),
   ('rela', 'rega'),
   ('rela', 'reia'),
-  ('rela', 'rema'),
+  ('rela', 'rema');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('rela', 'reta'),
   ('rela', 'rola'),
   ('rela', 'sela'),
@@ -7031,8 +6889,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('rema', 'reia'),
   ('rema', 'rela'),
   ('rema', 'remo'),
-  ('rema', 'reta');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('rema', 'reta'),
   ('rema', 'rima'),
   ('rema', 'roma'),
   ('rema', 'tema'),
@@ -7058,7 +6915,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('reta', 'rota'),
   ('reta', 'seta'),
   ('reto', 'neto'),
-  ('reto', 'rato'),
+  ('reto', 'rato');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('reto', 'reco'),
   ('reto', 'rego'),
   ('reto', 'remo'),
@@ -7072,8 +6930,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('ria', 'rim'),
   ('ria', 'rio'),
   ('ria', 'rir'),
-  ('ria', 'rua');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('ria', 'rua'),
   ('ria', 'tia'),
   ('ria', 'via'),
   ('riba', 'rica'),
@@ -7099,7 +6956,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('rim', 'mim'),
   ('rim', 'ria'),
   ('rim', 'rio'),
-  ('rim', 'rir'),
+  ('rim', 'rir');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('rim', 'sim'),
   ('rim', 'vim'),
   ('rima', 'cima'),
@@ -7113,8 +6971,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('rinha', 'pinha'),
   ('rio', 'fio'),
   ('rio', 'ria'),
-  ('rio', 'rim');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('rio', 'rim'),
   ('rio', 'rir'),
   ('rio', 'tio'),
   ('rir', 'ria'),
@@ -7140,7 +6997,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('roca', 'roda'),
   ('roca', 'rola'),
   ('roca', 'roma'),
-  ('roca', 'rosa'),
+  ('roca', 'rosa');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('roca', 'rota'),
   ('roca', 'roxa'),
   ('roca', 'toca'),
@@ -7154,8 +7012,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('roda', 'rota'),
   ('roda', 'roxa'),
   ('roda', 'soda'),
-  ('roda', 'toda');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('roda', 'toda'),
   ('rola', 'bola'),
   ('rola', 'cola'),
   ('rola', 'gola'),
@@ -7181,7 +7038,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('roma', 'rama'),
   ('roma', 'rema'),
   ('roma', 'rima'),
-  ('roma', 'roca'),
+  ('roma', 'roca');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('roma', 'roda'),
   ('roma', 'rola'),
   ('roma', 'rosa'),
@@ -7195,8 +7053,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('rosa', 'roxa'),
   ('rosa', 'tosa'),
   ('rosto', 'gosto'),
-  ('rota', 'bota');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('rota', 'bota'),
   ('rota', 'gota'),
   ('rota', 'nota'),
   ('rota', 'reta'),
@@ -7218,13 +7075,12 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('roxa', 'roxo'),
   ('roxo', 'rolo'),
   ('roxo', 'roxa'),
-  ('rua', 'cua'),
-  ('rua', 'dua'),
   ('rua', 'lua'),
   ('rua', 'nua'),
   ('rua', 'pua'),
   ('rua', 'ria'),
-  ('rua', 'sua'),
+  ('rua', 'sua');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('rua', 'tua'),
   ('ruas', 'duas'),
   ('ruga', 'fuga'),
@@ -7235,9 +7091,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('saber', 'caber'),
   ('saber', 'sabor'),
   ('sabor', 'saber'),
-  ('saca', 'caca'),
-  ('saca', 'faca');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('saca', 'faca'),
   ('saca', 'jaca'),
   ('saca', 'maca'),
   ('saca', 'raca'),
@@ -7266,7 +7120,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('sal', 'sol'),
   ('sala', 'bala'),
   ('sala', 'cala'),
-  ('sala', 'fala'),
+  ('sala', 'fala');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('sala', 'gala'),
   ('sala', 'mala'),
   ('sala', 'pala'),
@@ -7277,8 +7132,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('sala', 'sola'),
   ('sala', 'tala'),
   ('sala', 'vala'),
-  ('salao', 'sabao');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('salao', 'sabao'),
   ('salao', 'salto'),
   ('salto', 'salao'),
   ('salto', 'santo'),
@@ -7307,7 +7161,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('seco', 'reco'),
   ('seco', 'saco'),
   ('seco', 'seca'),
-  ('seco', 'selo'),
+  ('seco', 'selo');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('seco', 'suco'),
   ('seda', 'seca'),
   ('seda', 'sede'),
@@ -7315,11 +7170,9 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('seda', 'sena'),
   ('seda', 'seta'),
   ('seda', 'soda'),
-  ('sede', 'dede'),
   ('sede', 'pede'),
   ('sede', 'rede'),
-  ('sede', 'seda');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('sede', 'seda'),
   ('sede', 'sete'),
   ('sei', 'lei'),
   ('sei', 'rei'),
@@ -7349,7 +7202,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('sena', 'pena'),
   ('sena', 'seca'),
   ('sena', 'seda'),
-  ('sena', 'sela'),
+  ('sena', 'sela');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('sena', 'seta'),
   ('sena', 'vena'),
   ('senha', 'lenha'),
@@ -7359,8 +7213,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('seta', 'neta'),
   ('seta', 'reta'),
   ('seta', 'seca'),
-  ('seta', 'seda');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('seta', 'seda'),
   ('seta', 'sela'),
   ('seta', 'sena'),
   ('seta', 'sete'),
@@ -7390,7 +7243,8 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('soda', 'sofa'),
   ('soda', 'sola'),
   ('soda', 'sopa'),
-  ('soda', 'toda'),
+  ('soda', 'toda');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('sofa', 'soda'),
   ('sofa', 'sola'),
   ('sofa', 'sopa'),
@@ -7400,8 +7254,7 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('sogro', 'sopro'),
   ('sol', 'gol'),
   ('sol', 'sal'),
-  ('sol', 'sou');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('sol', 'sou'),
   ('sola', 'bola'),
   ('sola', 'cola'),
   ('sola', 'gola'),
@@ -7429,11 +7282,10 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('sorte', 'norte'),
   ('sou', 'sol'),
   ('sou', 'vou'),
-  ('sua', 'cua'),
-  ('sua', 'dua'),
   ('sua', 'lua'),
   ('sua', 'nua'),
-  ('sua', 'pua'),
+  ('sua', 'pua');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('sua', 'rua'),
   ('sua', 'tua'),
   ('subir', 'sumir'),
@@ -7441,11 +7293,9 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('suco', 'seco'),
   ('suco', 'sujo'),
   ('sujo', 'suco'),
-  ('sumir', 'subir');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('sumir', 'subir'),
   ('susto', 'justo'),
   ('tabu', 'tatu'),
-  ('taca', 'caca'),
   ('taca', 'faca'),
   ('taca', 'jaca'),
   ('taca', 'maca'),
@@ -7475,15 +7325,15 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('tala', 'sala'),
   ('tala', 'taca'),
   ('tala', 'talo'),
-  ('tala', 'tapa'),
+  ('tala', 'tapa');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('tala', 'tara'),
   ('tala', 'tela'),
   ('tala', 'vala'),
   ('talco', 'palco'),
   ('talo', 'calo'),
   ('talo', 'galo'),
-  ('talo', 'taco');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('talo', 'taco'),
   ('talo', 'tala'),
   ('talo', 'tato'),
   ('tao', 'cao'),
@@ -7516,15 +7366,15 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('tato', 'rato'),
   ('tato', 'taco'),
   ('tato', 'talo'),
-  ('tato', 'tatu'),
+  ('tato', 'tatu');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('tato', 'teto'),
   ('tatu', 'tabu'),
   ('tatu', 'tato'),
   ('te', 'de'),
   ('te', 'fe'),
   ('te', 'le'),
-  ('te', 'me');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('te', 'me'),
   ('te', 'pe'),
   ('te', 're'),
   ('te', 'se'),
@@ -7537,7 +7387,6 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('teca', 'tema'),
   ('teca', 'toca'),
   ('teia', 'ceia'),
-  ('teia', 'deia'),
   ('teia', 'feia'),
   ('teia', 'meia'),
   ('teia', 'reia'),
@@ -7558,14 +7407,14 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('tela', 'vela'),
   ('tem', 'cem'),
   ('tem', 'teu'),
-  ('tem', 'tom'),
+  ('tem', 'tom');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('tema', 'gema'),
   ('tema', 'lema'),
   ('tema', 'rema'),
   ('tema', 'teca'),
   ('tema', 'teia'),
-  ('tema', 'tela');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('tema', 'tela'),
   ('tema', 'teme'),
   ('teme', 'leme'),
   ('teme', 'tema'),
@@ -7599,14 +7448,14 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('tio', 'fio'),
   ('tio', 'rio'),
   ('tio', 'tao'),
-  ('tio', 'tia'),
+  ('tio', 'tia');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('tipo', 'tiro'),
   ('tipo', 'topo'),
   ('tira', 'gira'),
   ('tira', 'lira'),
   ('tira', 'mira'),
-  ('tira', 'pira');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('tira', 'pira'),
   ('tira', 'tara'),
   ('tira', 'tina'),
   ('tira', 'tiro'),
@@ -7640,14 +7489,14 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('toco', 'topo'),
   ('toco', 'toro'),
   ('toda', 'moda'),
-  ('toda', 'poda'),
+  ('toda', 'poda');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('toda', 'roda'),
   ('toda', 'soda'),
   ('toda', 'toca'),
   ('toda', 'todo'),
   ('toda', 'toga'),
-  ('toda', 'tona');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('toda', 'tona'),
   ('toda', 'topa'),
   ('toda', 'tora'),
   ('toda', 'tosa'),
@@ -7681,14 +7530,14 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('tona', 'zona'),
   ('tonel', 'tunel'),
   ('tono', 'dono'),
-  ('tono', 'mono'),
+  ('tono', 'mono');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('tono', 'sono'),
   ('tono', 'toco'),
   ('tono', 'todo'),
   ('tono', 'tona'),
   ('tono', 'topo'),
-  ('tono', 'toro');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('tono', 'toro'),
   ('topa', 'copa'),
   ('topa', 'popa'),
   ('topa', 'sopa'),
@@ -7722,14 +7571,14 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('tora', 'topa'),
   ('tora', 'toro'),
   ('tora', 'tosa'),
-  ('tordo', 'gordo'),
+  ('tordo', 'gordo');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('tordo', 'torto'),
   ('toro', 'tiro'),
   ('toro', 'toco'),
   ('toro', 'todo'),
   ('toro', 'tono'),
-  ('toro', 'topo');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('toro', 'topo'),
   ('toro', 'tora'),
   ('torre', 'corre'),
   ('torta', 'horta'),
@@ -7763,16 +7612,14 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('troca', 'broca'),
   ('troca', 'traca'),
   ('troca', 'troco'),
-  ('troca', 'tropa'),
+  ('troca', 'tropa');
+INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('troco', 'troca'),
   ('troco', 'trono'),
   ('trono', 'treno'),
   ('trono', 'troco'),
   ('tropa', 'tripa'),
-  ('tropa', 'troca');
-INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
-  ('tua', 'cua'),
-  ('tua', 'dua'),
+  ('tropa', 'troca'),
   ('tua', 'lua'),
   ('tua', 'nua'),
   ('tua', 'pua'),
@@ -7797,7 +7644,6 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('tunel', 'tonel'),
   ('ufa', 'uva'),
   ('uva', 'ufa'),
-  ('vaca', 'caca'),
   ('vaca', 'faca'),
   ('vaca', 'jaca'),
   ('vaca', 'maca'),
@@ -7807,11 +7653,10 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('vaca', 'vaga'),
   ('vaca', 'vala'),
   ('vaca', 'vara'),
-  ('vaga', 'caga'),
-  ('vaga', 'paga'),
-  ('vaga', 'vaca'),
-  ('vaga', 'vago');
+  ('vaga', 'paga');
 INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('vaga', 'vaca'),
+  ('vaga', 'vago'),
   ('vaga', 'vala'),
   ('vaga', 'vara'),
   ('vagao', 'vagar'),
@@ -7849,10 +7694,10 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('vara', 'vaga'),
   ('vara', 'vala'),
   ('vara', 'vera'),
-  ('vara', 'vira'),
-  ('vario', 'vazio'),
-  ('vaso', 'caso');
+  ('vara', 'vira');
 INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('vario', 'vazio'),
+  ('vaso', 'caso'),
   ('vaso', 'raso'),
   ('vaso', 'vago'),
   ('vazio', 'vario'),
@@ -7890,10 +7735,10 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('verme', 'verde'),
   ('vez', 'ver'),
   ('via', 'bia'),
-  ('via', 'dia'),
-  ('via', 'jia'),
-  ('via', 'pia');
+  ('via', 'dia');
 INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('via', 'jia'),
+  ('via', 'pia'),
   ('via', 'ria'),
   ('via', 'tia'),
   ('via', 'vim'),
@@ -7931,10 +7776,10 @@ INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
   ('virar', 'mirar'),
   ('virar', 'tirar'),
   ('viva', 'vida'),
-  ('viva', 'vila'),
-  ('viva', 'vira'),
-  ('viva', 'vivo');
+  ('viva', 'vila');
 INSERT INTO troca_letra_vizinhancas (palavra, vizinha) VALUES
+  ('viva', 'vira'),
+  ('viva', 'vivo'),
   ('vivo', 'viva'),
   ('vivo', 'vovo'),
   ('voa', 'boa'),

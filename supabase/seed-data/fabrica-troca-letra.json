@@ -1,10 +1,10 @@
 {
   "geradoEm": "scripts/gerar-banco-palavras.mjs",
   "totais": {
-    "palavras": 1443,
+    "palavras": 1434,
     "montes": 40,
     "palavrasIniciais": 24,
-    "arestas": 3754
+    "arestas": 3636
   },
   "words": [
     "aba",
@@ -132,7 +132,6 @@
     "bando",
     "banha",
     "banho",
-    "bano",
     "bar",
     "barba",
     "barca",
@@ -206,7 +205,6 @@
     "cabide",
     "cabo",
     "cabra",
-    "caca",
     "cacao",
     "cacho",
     "cacto",
@@ -214,7 +212,6 @@
     "cadeia",
     "cadela",
     "cafe",
-    "caga",
     "cair",
     "cais",
     "caixa",
@@ -281,7 +278,6 @@
     "cesta",
     "cesto",
     "ceu",
-    "ceua",
     "cevada",
     "cha",
     "chama",
@@ -353,8 +349,6 @@
     "crista",
     "cru",
     "crua",
-    "crue",
-    "cua",
     "cuba",
     "cubo",
     "cuia",
@@ -375,9 +369,7 @@
     "data",
     "de",
     "dedal",
-    "dede",
     "dedo",
-    "deia",
     "deita",
     "deixa",
     "deixar",
@@ -416,7 +408,6 @@
     "dose",
     "doze",
     "dragao",
-    "dua",
     "duas",
     "duna",
     "duque",
@@ -1492,7 +1483,6 @@
         "arco",
         "aro",
         "banco",
-        "bano",
         "bar",
         "barco",
         "boa",
@@ -1538,7 +1528,6 @@
         "cora",
         "cru",
         "crua",
-        "cua",
         "cuba",
         "cubo",
         "cura",
@@ -1679,13 +1668,10 @@
         "cena",
         "cenoura",
         "ceu",
-        "ceua",
         "cor",
         "cora",
         "cru",
         "crua",
-        "crue",
-        "cua",
         "cura",
         "eco",
         "nao",
@@ -1988,7 +1974,6 @@
         "areia",
         "dama",
         "dar",
-        "deia",
         "dia",
         "ema",
         "ira",
@@ -2020,7 +2005,6 @@
         "dar",
         "doa",
         "dor",
-        "dua",
         "duro",
         "maduro",
         "mao",
@@ -2400,7 +2384,6 @@
         "ave",
         "dado",
         "dedo",
-        "deia",
         "dia",
         "doa",
         "dona",
@@ -2604,18 +2587,14 @@
         "ceia",
         "cena",
         "ceu",
-        "ceua",
         "cha",
         "cheia",
         "cisne",
-        "cua",
         "cuia",
         "cunha",
-        "deia",
         "deus",
         "dia",
         "dica",
-        "dua",
         "duas",
         "duna",
         "isca",
@@ -2906,30 +2885,102 @@
     }
   ],
   "startingWords": [
-    "bala",
-    "caca",
-    "cala",
-    "cama",
-    "cana",
-    "capa",
-    "cara",
-    "cela",
-    "faca",
-    "fala",
-    "gala",
-    "maca",
-    "mala",
-    "mela",
-    "pala",
-    "para",
-    "raca",
-    "rala",
-    "rela",
-    "rola",
-    "sela",
-    "tala",
-    "tora",
-    "vala"
+    {
+      "palavra": "bala",
+      "tamanhoAlvo": 4
+    },
+    {
+      "palavra": "cala",
+      "tamanhoAlvo": 4
+    },
+    {
+      "palavra": "cara",
+      "tamanhoAlvo": 4
+    },
+    {
+      "palavra": "fala",
+      "tamanhoAlvo": 4
+    },
+    {
+      "palavra": "gala",
+      "tamanhoAlvo": 4
+    },
+    {
+      "palavra": "maca",
+      "tamanhoAlvo": 4
+    },
+    {
+      "palavra": "mala",
+      "tamanhoAlvo": 4
+    },
+    {
+      "palavra": "mela",
+      "tamanhoAlvo": 4
+    },
+    {
+      "palavra": "pala",
+      "tamanhoAlvo": 4
+    },
+    {
+      "palavra": "para",
+      "tamanhoAlvo": 4
+    },
+    {
+      "palavra": "pira",
+      "tamanhoAlvo": 4
+    },
+    {
+      "palavra": "pora",
+      "tamanhoAlvo": 4
+    },
+    {
+      "palavra": "raca",
+      "tamanhoAlvo": 4
+    },
+    {
+      "palavra": "rala",
+      "tamanhoAlvo": 4
+    },
+    {
+      "palavra": "rama",
+      "tamanhoAlvo": 4
+    },
+    {
+      "palavra": "rato",
+      "tamanhoAlvo": 4
+    },
+    {
+      "palavra": "rela",
+      "tamanhoAlvo": 4
+    },
+    {
+      "palavra": "rola",
+      "tamanhoAlvo": 4
+    },
+    {
+      "palavra": "sala",
+      "tamanhoAlvo": 4
+    },
+    {
+      "palavra": "sela",
+      "tamanhoAlvo": 4
+    },
+    {
+      "palavra": "tala",
+      "tamanhoAlvo": 4
+    },
+    {
+      "palavra": "tora",
+      "tamanhoAlvo": 4
+    },
+    {
+      "palavra": "vala",
+      "tamanhoAlvo": 4
+    },
+    {
+      "palavra": "vela",
+      "tamanhoAlvo": 4
+    }
   ],
   "graph": {
     "aba": [
@@ -3246,7 +3297,6 @@
     "bana": [
       "baba",
       "bala",
-      "bano",
       "cana",
       "gana",
       "mana"
@@ -3289,11 +3339,6 @@
       "bando",
       "banha",
       "manho"
-    ],
-    "bano": [
-      "bana",
-      "mano",
-      "pano"
     ],
     "bar": [
       "dar",
@@ -3555,24 +3600,6 @@
     "cabra": [
       "cobra"
     ],
-    "caca": [
-      "cada",
-      "caga",
-      "cala",
-      "cama",
-      "cana",
-      "capa",
-      "cara",
-      "casa",
-      "cava",
-      "faca",
-      "jaca",
-      "maca",
-      "raca",
-      "saca",
-      "taca",
-      "vaca"
-    ],
     "cacao": [
       "cacho",
       "cacto"
@@ -3588,8 +3615,6 @@
       "canto"
     ],
     "cada": [
-      "caca",
-      "caga",
       "cala",
       "cama",
       "cana",
@@ -3611,19 +3636,6 @@
     "cafe": [
       "cabe"
     ],
-    "caga": [
-      "caca",
-      "cada",
-      "cala",
-      "cama",
-      "cana",
-      "capa",
-      "cara",
-      "casa",
-      "cava",
-      "paga",
-      "vaga"
-    ],
     "cair": [
       "cais",
       "sair"
@@ -3642,9 +3654,7 @@
     ],
     "cala": [
       "bala",
-      "caca",
       "cada",
-      "caga",
       "calo",
       "cama",
       "cana",
@@ -3700,9 +3710,7 @@
       "calor"
     ],
     "cama": [
-      "caca",
       "cada",
-      "caga",
       "cala",
       "cana",
       "capa",
@@ -3717,9 +3725,7 @@
     ],
     "cana": [
       "bana",
-      "caca",
       "cada",
-      "caga",
       "cala",
       "cama",
       "capa",
@@ -3774,9 +3780,7 @@
       "tao"
     ],
     "capa": [
-      "caca",
       "cada",
-      "caga",
       "cala",
       "cama",
       "cana",
@@ -3790,9 +3794,7 @@
       "tapa"
     ],
     "cara": [
-      "caca",
       "cada",
-      "caga",
       "cala",
       "cama",
       "cana",
@@ -3827,9 +3829,7 @@
       "casta"
     ],
     "casa": [
-      "caca",
       "cada",
-      "caga",
       "cala",
       "cama",
       "cana",
@@ -3869,9 +3869,7 @@
       "cavar"
     ],
     "cava": [
-      "caca",
       "cada",
-      "caga",
       "cala",
       "cama",
       "cana",
@@ -3903,10 +3901,8 @@
     "ceia": [
       "cela",
       "cena",
-      "ceua",
       "cria",
       "cuia",
-      "deia",
       "feia",
       "meia",
       "reia",
@@ -3917,7 +3913,6 @@
       "cala",
       "ceia",
       "cena",
-      "ceua",
       "cola",
       "gela",
       "mela",
@@ -3935,7 +3930,6 @@
       "cana",
       "ceia",
       "cela",
-      "ceua",
       "pena",
       "sena",
       "vena"
@@ -3964,15 +3958,6 @@
       "cru",
       "meu",
       "teu"
-    ],
-    "ceua": [
-      "ceia",
-      "cela",
-      "cena",
-      "crua"
-    ],
-    "cha": [
-      "cua"
     ],
     "cheia": [
       "cheio"
@@ -4188,22 +4173,7 @@
       "ceu"
     ],
     "crua": [
-      "ceua",
-      "cria",
-      "crue"
-    ],
-    "crue": [
-      "crua"
-    ],
-    "cua": [
-      "cha",
-      "dua",
-      "lua",
-      "nua",
-      "pua",
-      "rua",
-      "sua",
-      "tua"
+      "cria"
     ],
     "cuba": [
       "cubo",
@@ -4283,24 +4253,10 @@
       "se",
       "te"
     ],
-    "dede": [
-      "dedo",
-      "pede",
-      "rede",
-      "sede"
-    ],
     "dedo": [
       "cedo",
       "dado",
-      "dede",
       "medo"
-    ],
-    "deia": [
-      "ceia",
-      "feia",
-      "meia",
-      "reia",
-      "teia"
     ],
     "deita": [
       "deixa"
@@ -4320,7 +4276,6 @@
     "dia": [
       "bia",
       "doa",
-      "dua",
       "jia",
       "pia",
       "ria",
@@ -4361,7 +4316,6 @@
       "boa",
       "dia",
       "dor",
-      "dua",
       "moa",
       "poa",
       "voa"
@@ -4410,17 +4364,6 @@
     "doze": [
       "doce",
       "dose"
-    ],
-    "dua": [
-      "cua",
-      "dia",
-      "doa",
-      "lua",
-      "nua",
-      "pua",
-      "rua",
-      "sua",
-      "tua"
     ],
     "duas": [
       "ruas"
@@ -4504,7 +4447,6 @@
       "entra"
     ],
     "faca": [
-      "caca",
       "fada",
       "fala",
       "fama",
@@ -4602,7 +4544,6 @@
     ],
     "feia": [
       "ceia",
-      "deia",
       "feio",
       "meia",
       "reia",
@@ -5064,7 +5005,6 @@
       "iria"
     ],
     "jaca": [
-      "caca",
       "faca",
       "jeca",
       "maca",
@@ -5465,8 +5405,6 @@
       "lo"
     ],
     "lua": [
-      "cua",
-      "dua",
       "luz",
       "nua",
       "pua",
@@ -5501,7 +5439,6 @@
       "pa"
     ],
     "maca": [
-      "caca",
       "faca",
       "jaca",
       "maco",
@@ -5644,7 +5581,6 @@
       "manso"
     ],
     "mano": [
-      "bano",
       "maco",
       "mago",
       "mana",
@@ -5751,7 +5687,6 @@
     ],
     "meia": [
       "ceia",
-      "deia",
       "feia",
       "maia",
       "meio",
@@ -6200,8 +6135,6 @@
       "vovo"
     ],
     "nua": [
-      "cua",
-      "dua",
       "lua",
       "nus",
       "pua",
@@ -6260,7 +6193,6 @@
       "pe"
     ],
     "paga": [
-      "caga",
       "pago",
       "pala",
       "papa",
@@ -6322,7 +6254,6 @@
       "janela"
     ],
     "pano": [
-      "bano",
       "mano",
       "pago",
       "pato",
@@ -6455,7 +6386,6 @@
       "teca"
     ],
     "pede": [
-      "dede",
       "pedi",
       "pele",
       "rede",
@@ -6917,8 +6847,6 @@
       "prima"
     ],
     "pua": [
-      "cua",
-      "dua",
       "lua",
       "nua",
       "pia",
@@ -6988,7 +6916,6 @@
       "rato"
     ],
     "raca": [
-      "caca",
       "faca",
       "jaca",
       "maca",
@@ -7153,7 +7080,6 @@
       "seco"
     ],
     "rede": [
-      "dede",
       "pede",
       "rade",
       "sede"
@@ -7187,7 +7113,6 @@
     ],
     "reia": [
       "ceia",
-      "deia",
       "feia",
       "meia",
       "raia",
@@ -7468,8 +7393,6 @@
       "roxa"
     ],
     "rua": [
-      "cua",
-      "dua",
       "lua",
       "nua",
       "pua",
@@ -7499,7 +7422,6 @@
       "saber"
     ],
     "saca": [
-      "caca",
       "faca",
       "jaca",
       "maca",
@@ -7609,7 +7531,6 @@
       "soda"
     ],
     "sede": [
-      "dede",
       "pede",
       "rede",
       "seda",
@@ -7776,8 +7697,6 @@
       "vou"
     ],
     "sua": [
-      "cua",
-      "dua",
       "lua",
       "nua",
       "pua",
@@ -7805,7 +7724,6 @@
       "tatu"
     ],
     "taca": [
-      "caca",
       "faca",
       "jaca",
       "maca",
@@ -7921,7 +7839,6 @@
     ],
     "teia": [
       "ceia",
-      "deia",
       "feia",
       "meia",
       "reia",
@@ -8253,8 +8170,6 @@
       "troca"
     ],
     "tua": [
-      "cua",
-      "dua",
       "lua",
       "nua",
       "pua",
@@ -8295,7 +8210,6 @@
       "ufa"
     ],
     "vaca": [
-      "caca",
       "faca",
       "jaca",
       "maca",
@@ -8307,7 +8221,6 @@
       "vara"
     ],
     "vaga": [
-      "caga",
       "paga",
       "vaca",
       "vago",
