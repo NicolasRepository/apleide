@@ -1,0 +1,102 @@
+// @vitest-environment node
+import { describe, it, expect } from 'vitest';
+// @ts-expect-error - módulo .mjs sem tipos (gerador Node puro)
+import {
+  sanitize,
+  canFormWord,
+  oneLetterSwap,
+  buildWordBank,
+  buildNeighborGraph,
+  buildMontes,
+  selectStartingWords,
+  generate,
+} from '../../scripts/gerar-banco-palavras.mjs';
+
+describe('gerar-banco-palavras: lógica pura', () => {
+  it('sanitize remove acento, baixa caixa e mantém apenas a-z', () => {
+    expect(sanitize('Avião')).toBe('aviao');
+    expect(sanitize('CORAÇÃO')).toBe('coracao');
+    expect(sanitize('Troca-Letra')).toBe('trocaletra');
+  });
+
+  it('canFormWord respeita a multiplicidade das letras', () => {
+    expect(canFormWord('abraco', 'cabra')).toBe(true);
+    expect(canFormWord('abraco', 'arara')).toBe(false); // precisa de 3 'a'... tem 2
+    expect(canFormWord('casa', 'asa')).toBe(true);
+    expect(canFormWord('casa', 'assa')).toBe(false); // precisa de 2 's', tem 1
+    expect(canFormWord('casa', 'zzz')).toBe(false);
+  });
+
+  it('oneLetterSwap é verdadeiro sse mesmo tamanho e exatamente uma diferença', () => {
+    expect(oneLetterSwap('casa', 'caso')).toBe(true);
+    expect(oneLetterSwap('casa', 'rosa')).toBe(false); // duas diferenças
+    expect(oneLetterSwap('casa', 'casa')).toBe(false); // idênticas
+    expect(oneLetterSwap('casa', 'casas')).toBe(false); // tamanhos diferentes
+    expect(oneLetterSwap('mala', 'bala')).toBe(true);
+  });
+
+  it('buildWordBank produz lista única, ordenada, só a-z e sem palavras de 1 letra', () => {
+    const bank = buildWordBank(['Casa', 'casa', 'Avião', 'a', 'Pó', 'sol']);
+    expect(bank).toEqual([...bank].sort());
+    expect(new Set(bank).size).toBe(bank.length);
+    expect(bank.every((w: string) => /^[a-z]+$/.test(w))).toBe(true);
+    expect(bank.every((w: string) => w.length >= 2)).toBe(true);
+    expect(bank).toContain('casa');
+    expect(bank).not.toContain('a');
+  });
+
+  it('buildNeighborGraph só cria arestas de troca de exatamente uma letra e é simétrico', () => {
+    const graph = buildNeighborGraph(['casa', 'caso', 'rosa', 'rasa', 'mala', 'bala']);
+    for (const a of Object.keys(graph)) {
+      for (const b of graph[a]) {
+        expect(oneLetterSwap(a, b)).toBe(true);
+        expect(graph[b]).toContain(a); // simetria
+      }
+    }
+    expect(graph['casa']).toContain('caso');
+    expect(graph['mala']).toContain('bala');
+  });
+});
+
+describe('gerar-banco-palavras: dados gerados (invariantes)', () => {
+  const data = generate();
+
+  it('o banco tem mais de 500 palavras', () => {
+    expect(data.words.length).toBeGreaterThan(500);
+  });
+
+  it('gera entre 30 e 50 montes, cada um de 6-9 letras e lista fechada não-vazia', () => {
+    expect(data.montes.length).toBeGreaterThanOrEqual(30);
+    expect(data.montes.length).toBeLessThanOrEqual(50);
+    for (const m of data.montes) {
+      expect(m.letras.length).toBeGreaterThanOrEqual(6);
+      expect(m.letras.length).toBeLessThanOrEqual(9);
+      expect(m.palavras.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('toda palavra da lista fechada de um monte é formável com as letras do monte', () => {
+    for (const m of data.montes) {
+      for (const w of m.palavras) {
+        expect(canFormWord(m.letras, w)).toBe(true);
+      }
+    }
+  });
+
+  it('TODO nó de cadeia (palavra inicial) tem ao menos um vizinho (saída garantida)', () => {
+    expect(data.startingWords.length).toBeGreaterThan(0);
+    for (const w of data.startingWords) {
+      expect(data.graph[w]).toBeDefined();
+      expect(data.graph[w].length).toBeGreaterThanOrEqual(1);
+    }
+  });
+
+  it('todo vizinho também aponta de volta e difere por exatamente uma letra', () => {
+    for (const a of Object.keys(data.graph)) {
+      for (const b of data.graph[a]) {
+        expect(oneLetterSwap(a, b)).toBe(true);
+        expect(data.graph[b]).toContain(a);
+      }
+    }
+  });
+});
