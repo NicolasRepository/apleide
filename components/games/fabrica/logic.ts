@@ -1,10 +1,11 @@
 import { stripAccents } from '@/lib/game-utils';
 
-// Normaliza para a forma de comparação do jogo: minúscula, sem acento, somente
-// letras a-z. O teclado virtual e os montes emitem letras sem acento, então
-// todas as comparações passam por aqui para ficarem acento-insensíveis.
+// Normaliza para a forma de comparação do jogo: minúscula, sem acento (a
+// cedilha também é removida, dobrando ç em c) e somente letras a-z. O teclado
+// virtual e os montes emitem letras sem acento, então todas as comparações
+// passam por aqui para ficarem acento-insensíveis.
 export function toGameLetters(s: string): string {
-  return stripAccents(String(s).toLowerCase()).replace(/[^a-zç]/g, '');
+  return stripAccents(String(s).toLowerCase()).replace(/[^a-z]/g, '');
 }
 
 // Conta a multiplicidade de cada letra -> { a: 2, c: 1, ... }

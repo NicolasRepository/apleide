@@ -1,12 +1,13 @@
 import { stripAccents } from '@/lib/game-utils';
 import type { TrocaLetraVizinhancas } from '@/lib/types';
 
-// Normaliza para a forma de comparação do jogo: minúscula, sem acento, somente
-// letras. O VirtualKeyboard emite MAIÚSCULAS sem acento; as palavras curadas
-// estão em minúsculas sem acento. Tudo passa por aqui para a comparação ficar
+// Normaliza para a forma de comparação do jogo: minúscula, sem acento (a
+// cedilha também é removida, dobrando ç em c) e somente letras a-z. O
+// VirtualKeyboard emite MAIÚSCULAS sem acento; as palavras curadas estão em
+// minúsculas sem acento. Tudo passa por aqui para a comparação ficar
 // acento-insensível.
 export function toGameLetters(s: string): string {
-  return stripAccents(String(s).toLowerCase()).replace(/[^a-zç]/g, '');
+  return stripAccents(String(s).toLowerCase()).replace(/[^a-z]/g, '');
 }
 
 // true sse `a` e `b` têm o mesmo tamanho e diferem em EXATAMENTE uma posição.

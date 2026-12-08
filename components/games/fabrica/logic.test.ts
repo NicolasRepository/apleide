@@ -2,9 +2,9 @@ import { describe, it, expect } from 'vitest';
 import { canFormFromMonte, isWordInClosedList, toGameLetters } from './logic';
 
 describe('Fábrica de Palavras: lógica pura', () => {
-  it('toGameLetters baixa caixa, remove acento e mantém a-z/ç', () => {
+  it('toGameLetters baixa caixa, remove acento (inclusive cedilha) e mantém a-z', () => {
     expect(toGameLetters('Avião')).toBe('aviao');
-    expect(toGameLetters('AÇÚCAR')).toBe('açucar');
+    expect(toGameLetters('AÇÚCAR')).toBe('acucar');
     expect(toGameLetters('Ca-sa 1')).toBe('casa');
   });
 
