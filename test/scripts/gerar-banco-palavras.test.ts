@@ -55,7 +55,7 @@ describe('gerar-banco-palavras: lógica pura', () => {
   });
 
   it('buildNeighborGraph só cria arestas de troca de exatamente uma letra e é simétrico', () => {
-    const graph: Grafo = buildNeighborGraph(['casa', 'caso', 'rosa', 'rasa', 'mala', 'bala']);
+    const graph = buildNeighborGraph(['casa', 'caso', 'rosa', 'rasa', 'mala', 'bala']) as Grafo;
     for (const a of Object.keys(graph)) {
       for (const b of graph[a]) {
         expect(oneLetterSwap(a, b)).toBe(true);
@@ -84,12 +84,12 @@ describe('gerar-banco-palavras: lógica pura', () => {
 });
 
 describe('gerar-banco-palavras: dados gerados (invariantes)', () => {
-  const data: {
+  const data = generate() as {
     words: string[];
     graph: Grafo;
     montes: { letras: string; rotulo: string; palavras: string[] }[];
     startingWords: PalavraInicial[];
-  } = generate();
+  };
 
   it('o banco tem mais de 500 palavras', () => {
     expect(data.words.length).toBeGreaterThan(500);
