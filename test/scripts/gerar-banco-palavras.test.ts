@@ -9,6 +9,9 @@ import {
   buildNeighborGraph,
   buildMontes,
   selectStartingWords,
+  longestSimplePath,
+  targetForStart,
+  verifyExitGuarantee,
   generate,
 } from '../../scripts/gerar-banco-palavras.mjs';
 
@@ -56,6 +59,22 @@ describe('gerar-banco-palavras: lógica pura', () => {
     expect(graph['casa']).toContain('caso');
     expect(graph['mala']).toContain('bala');
   });
+
+  it('longestSimplePath mede o maior caminho sem repetir nós (limitado ao teto)', () => {
+    // cadeia linear a-b-c-d: caminho simples de 4 nós a partir de "a"
+    const linear = { a: ['b'], b: ['a', 'c'], c: ['b', 'd'], d: ['c'] };
+    expect(longestSimplePath(linear, 'a', 6)).toBe(4);
+    expect(longestSimplePath(linear, 'a', 2)).toBe(2); // teto corta em 2
+    // nó isolado de grau 0 só alcança ele mesmo (comprimento 1)
+    expect(longestSimplePath({ x: [] }, 'x', 6)).toBe(1);
+  });
+
+  it('targetForStart nunca excede o tamanho da palavra nem o alcançável, com piso 2', () => {
+    const linear = { aaaa: ['bbbb'], bbbb: ['aaaa'] }; // só 2 nós alcançáveis
+    expect(targetForStart(linear, 'aaaa')).toBe(2);
+    const isolado = { sozi: [] };
+    expect(targetForStart(isolado, 'sozi')).toBe(2); // piso 2
+  });
 });
 
 describe('gerar-banco-palavras: dados gerados (invariantes)', () => {
@@ -85,10 +104,39 @@ describe('gerar-banco-palavras: dados gerados (invariantes)', () => {
 
   it('TODO nó de cadeia (palavra inicial) tem ao menos um vizinho (saída garantida)', () => {
     expect(data.startingWords.length).toBeGreaterThan(0);
-    for (const w of data.startingWords) {
-      expect(data.graph[w]).toBeDefined();
-      expect(data.graph[w].length).toBeGreaterThanOrEqual(1);
+    for (const s of data.startingWords) {
+      expect(data.graph[s.palavra]).toBeDefined();
+      expect(data.graph[s.palavra].length).toBeGreaterThanOrEqual(1);
     }
+  });
+
+  it('garantia de saída reforçada: todo nó tem grau >= 1 e todo início alcança seu tamanho_alvo por caminho simples', () => {
+    // (1) nenhum nó de grau 0 (equivalente a everyNodeHasExit do componente)
+    for (const [w, arr] of Object.entries(data.graph) as [string, string[]][]) {
+      expect(arr.length, `nó sem saída: ${w}`).toBeGreaterThanOrEqual(1);
+    }
+    // (2) cada palavra inicial alcança seu tamanho_alvo por um caminho SIMPLES
+    // (há uma rota com saída não usada a cada passo até o alvo)
+    for (const s of data.startingWords) {
+      expect(s.tamanhoAlvo).toBeGreaterThanOrEqual(3);
+      const reach = longestSimplePath(data.graph, s.palavra, s.tamanhoAlvo);
+      expect(reach, `${s.palavra} não alcança ${s.tamanhoAlvo}`).toBeGreaterThanOrEqual(
+        s.tamanhoAlvo
+      );
+    }
+  });
+
+  it('verifyExitGuarantee aceita os dados gerados e rejeita um nó de grau 0', () => {
+    expect(verifyExitGuarantee(data.graph, data.startingWords)).toBe(true);
+    // grafo com um nó sem saída deve falhar
+    const quebrado = { pato: ['gato'], gato: ['pato'], ceco: [] };
+    expect(() => verifyExitGuarantee(quebrado, [])).toThrow();
+    // início que não alcança o alvo pedido deve falhar
+    expect(() =>
+      verifyExitGuarantee({ pato: ['gato'], gato: ['pato'] }, [
+        { palavra: 'pato', tamanhoAlvo: 5 },
+      ])
+    ).toThrow();
   });
 
   it('todo vizinho também aponta de volta e difere por exatamente uma letra', () => {

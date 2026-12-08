@@ -131,18 +131,55 @@ export function buildNeighborGraph(words) {
   return out;
 }
 
+// Comprimento do maior caminho SIMPLES (sem repetir palavras) que comeca em
+// `start`, limitado a `cap` nos. Cada passo de um caminho simples usa um vizinho
+// ainda nao visitado, logo representa uma "saida" real naquele ponto da cadeia.
+// Retornar k >= alvo prova que existe uma rota em que ha saida a cada passo ate
+// atingir o alvo. Busca em profundidade com corte assim que `cap` e atingido.
+export function longestSimplePath(graph, start, cap = 6) {
+  let best = 1;
+  const visited = new Set([start]);
+  const dfs = (node, depth) => {
+    if (depth > best) best = depth;
+    if (depth >= cap) return; // nao precisamos ir alem do teto
+    for (const next of graph[node] ?? []) {
+      if (visited.has(next)) continue;
+      visited.add(next);
+      dfs(next, depth + 1);
+      visited.delete(next);
+    }
+  };
+  dfs(start, 1);
+  return best;
+}
+
+// Alvo de cadeia para uma palavra inicial: o maior comprimento de caminho
+// simples ALCANCAVEL (limitado ao tamanho da palavra e ao teto), com piso 2.
+// Assim "atingir tamanho_alvo" e sempre possivel por ALGUMA rota e o alvo nunca
+// pede mais elos do que o grafo comprovadamente oferece.
+export function targetForStart(graph, start, cap = 6) {
+  const reach = longestSimplePath(graph, start, cap);
+  return Math.max(2, Math.min(start.length, reach));
+}
+
 // Seleciona palavras iniciais de Troca-Letra: palavras com vizinhos, preferindo
 // tamanhos 4 e 5 (mais faciis para alfabetizacao) e componentes com folego.
+// Cada inicial vem com um `tamanhoAlvo` COMPROVADAMENTE alcancavel por um
+// caminho simples (ha saida a cada passo ate o alvo). Descarta inicios cujo
+// alvo alcancavel seja < 3 (cadeia curta demais para a brincadeira).
 export function selectStartingWords(graph, limit = 24) {
-  const candidates = Object.keys(graph).filter(
-    (w) => (w.length === 4 || w.length === 5) && graph[w].length >= 2
-  );
+  const candidates = Object.keys(graph)
+    .filter((w) => (w.length === 4 || w.length === 5) && graph[w].length >= 2)
+    .map((w) => ({ palavra: w, tamanhoAlvo: targetForStart(graph, w) }))
+    .filter((c) => c.tamanhoAlvo >= 3);
   candidates.sort((a, b) => {
     // mais vizinhos primeiro; desempate alfabetico
-    const d = graph[b].length - graph[a].length;
-    return d !== 0 ? d : a < b ? -1 : 1;
+    const d = graph[b.palavra].length - graph[a.palavra].length;
+    return d !== 0 ? d : a.palavra < b.palavra ? -1 : 1;
   });
-  return candidates.slice(0, limit).sort();
+  return candidates
+    .slice(0, limit)
+    .sort((a, b) => (a.palavra < b.palavra ? -1 : 1));
 }
 
 // ----------------------------------------------------------------------------
@@ -295,7 +332,7 @@ function buildSql({ words, montes, startingWords, graph }) {
   L.push('  ));');
   L.push('');
   L.push('INSERT INTO games (title, slug, description, subject_id, game_type) VALUES');
-  L.push("  ('Fabrica de Palavras', 'fabrica-de-palavras', 'Arraste as letras do monte e descubra todas as palavras escondidas!',");
+  L.push("  ('Fabrica de Palavras', 'fabrica-de-palavras', 'Toque nas letras do monte para montar palavras na bandeja e descubra todas as palavras escondidas!',");
   L.push("    (SELECT id FROM subjects WHERE slug = 'portugues'), 'fabrica_palavras'),");
   L.push("  ('Troca-Letra', 'troca-letra', 'Troque uma letra de cada vez e forme uma nova palavra na corrente!',");
   L.push("    (SELECT id FROM subjects WHERE slug = 'portugues'), 'troca_letra')");
@@ -336,10 +373,12 @@ function buildSql({ words, montes, startingWords, graph }) {
   L.push('');
 
   // ---- Seed: troca-letra cadeias ----
+  // tamanho_alvo e o comprimento de cadeia COMPROVADAMENTE alcancavel por um
+  // caminho simples (ha saida a cada passo ate o alvo) - ver selectStartingWords.
   L.push(`-- Troca-Letra: palavras iniciais (${startingWords.length})`);
   L.push('TRUNCATE troca_letra_cadeias;');
   L.push('INSERT INTO troca_letra_cadeias (palavra_inicial, tamanho_alvo) VALUES');
-  L.push(startingWords.map((w) => `  (${sqlStr(w)}, ${w.length})`).join(',\n') + ';');
+  L.push(startingWords.map((s) => `  (${sqlStr(s.palavra)}, ${s.tamanhoAlvo})`).join(',\n') + ';');
   L.push('');
 
   // ---- Seed: troca-letra vizinhancas ----
@@ -370,15 +409,49 @@ export function generate(raw = BANCO_PALAVRAS) {
   return { words, graph, montes, startingWords };
 }
 
+// Verifica, no momento da geracao, que o grafo satisfaz a garantia de saida.
+// Lanca se algo falhar (a migration so e (re)escrita se as invariantes valem).
+//
+// Garantia documentada (o que de fato garantimos):
+//   (1) SAIDA EM TODO NO: todo no do grafo tem >= 1 vizinho (equivalente a
+//       everyNodeHasExit do componente). Nenhuma palavra fica num beco de grau 0.
+//   (2) ALVO ALCANCAVEL: para toda palavra inicial existe um caminho SIMPLES
+//       (sem repetir palavras) que atinge `tamanho_alvo` - ou seja, existe ao
+//       menos uma rota em que ha uma saida nao usada a cada passo ate o alvo.
+//
+// O que NAO garantimos (e e intencional, nao um erro): sob jogo "guloso", a
+// turma pode escolher uma rota que chega a um no de grau 1 cujo unico vizinho ja
+// esta na corrente; ai a rodada termina como "corrente esgotada" na tela de
+// conclusao (sem travar). A Dica sempre aponta uma posicao com saida NAO usada
+// quando existe, conduzindo a turma por uma rota valida ate o alvo.
+export function verifyExitGuarantee(graph, startingWords) {
+  // (1) saida em todo no
+  for (const [w, arr] of Object.entries(graph)) {
+    if (!arr || arr.length === 0) {
+      throw new Error(`No sem saida (grau 0) no grafo: ${w}`);
+    }
+  }
+  // (2) alvo alcancavel por caminho simples a partir de cada inicial
+  for (const { palavra, tamanhoAlvo } of startingWords) {
+    if (!graph[palavra] || graph[palavra].length === 0) {
+      throw new Error(`Palavra inicial sem vizinho (sem saida): ${palavra}`);
+    }
+    const reach = longestSimplePath(graph, palavra, tamanhoAlvo);
+    if (reach < tamanhoAlvo) {
+      throw new Error(
+        `Palavra inicial "${palavra}" nao alcanca tamanho_alvo ${tamanhoAlvo} ` +
+          `(maior caminho simples = ${reach})`
+      );
+    }
+  }
+  return true;
+}
+
 function main() {
   const { words, graph, montes, startingWords } = generate();
 
-  // Invariante: toda palavra inicial (no de cadeia) tem ao menos um vizinho.
-  for (const w of startingWords) {
-    if (!graph[w] || graph[w].length === 0) {
-      throw new Error(`Palavra inicial sem vizinho (sem saida): ${w}`);
-    }
-  }
+  // Invariante de saida verificada na geracao (ver verifyExitGuarantee).
+  verifyExitGuarantee(graph, startingWords);
 
   const edgeCount = Object.values(graph).reduce((n, arr) => n + arr.length, 0);
 
