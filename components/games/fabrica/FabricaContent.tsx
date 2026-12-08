@@ -122,9 +122,111 @@ export function FabricaContent({
 
   const pileTiles = tiles.filter((t) => !tray.includes(t.id));
 
+  // Bandeja interativa: letras já colocadas, cada uma é um botão tocável que
+  // devolve a letra ao monte. Carrega o aria-label de grupo 'Bandeja de
+  // montagem' e deve existir exatamente uma vez na tela. No modo rodapé fixo
+  // vai para dentro do GameFooterBar (ao alcance na parte baixa da lousa); fora
+  // dele permanece no corpo.
+  const trayBlock = (
+    <div className="w-full max-w-3xl">
+      <p className="text-sm font-semibold text-gray-600 mb-2 text-center">Bandeja</p>
+      <div
+        className={cn(
+          'flex flex-wrap items-center justify-center gap-2 rounded-2xl border-4 border-dashed p-3 min-h-[6rem]',
+          feedback === 'correct'
+            ? 'border-green-400 bg-green-50'
+            : feedback === 'wrong'
+              ? 'border-red-400 bg-red-50 animate-bounce'
+              : isHighContrast
+                ? 'border-black'
+                : 'border-brand-300 bg-brand-50/40'
+        )}
+        aria-label="Bandeja de montagem"
+      >
+        {tray.length === 0 ? (
+          <span className="text-sm text-gray-400">Toque nas letras abaixo para montar uma palavra</span>
+        ) : (
+          tray.map((id) => (
+            <GameTextBox
+              key={id}
+              highContrast={isHighContrast}
+              size={isLousa ? 'lg' : 'md'}
+              variant={feedback === 'correct' ? 'success' : feedback === 'wrong' ? 'error' : 'highlight'}
+              className={tileClass}
+              role="button"
+              aria-label={`Devolver letra ${tiles[id].char.toUpperCase()}`}
+              onClick={() => returnToMonte(id)}
+            >
+              {tiles[id].char.toUpperCase()}
+            </GameTextBox>
+          ))
+        )}
+      </div>
+    </div>
+  );
+
+  // Monte interativo: letras disponíveis, cada uma é um botão tocável que envia
+  // a letra para a bandeja. Carrega o aria-label de grupo 'Monte de letras' e
+  // deve existir exatamente uma vez na tela. No modo rodapé fixo vai para dentro
+  // do GameFooterBar; fora dele permanece no corpo.
+  const pileBlock = (
+    <div className="w-full max-w-3xl">
+      <p className="text-sm font-semibold text-gray-600 mb-2 text-center">Monte</p>
+      <div className="flex flex-wrap items-center justify-center gap-3" aria-label="Monte de letras">
+        {pileTiles.map((t) => (
+          <GameTextBox
+            key={t.id}
+            highContrast={isHighContrast}
+            size={isLousa ? 'lg' : 'md'}
+            className={tileClass}
+            role="button"
+            aria-label={`Letra ${t.char.toUpperCase()}`}
+            onClick={() => sendToTray(t.id)}
+          >
+            {t.char.toUpperCase()}
+          </GameTextBox>
+        ))}
+      </div>
+    </div>
+  );
+
+  // Botões de ação da rodada. Ficam sempre dentro do GameFooterBar.
+  const actionButtons = (
+    <div className="flex flex-wrap items-center justify-center gap-3">
+      <GameButton
+        variant="success"
+        size={isLousa ? 'lg' : 'md'}
+        highContrast={isHighContrast}
+        onClick={checkWord}
+        disabled={done || tray.length < 2}
+        silentClick
+      >
+        Confirmar palavra
+      </GameButton>
+      <GameButton
+        variant="secondary"
+        size={isLousa ? 'lg' : 'md'}
+        highContrast={isHighContrast}
+        onClick={clearTray}
+        disabled={done || tray.length === 0}
+      >
+        Outra palavra com estas letras
+      </GameButton>
+      <GameButton
+        variant="primary"
+        size={isLousa ? 'lg' : 'md'}
+        highContrast={isHighContrast}
+        onClick={finishRound}
+        disabled={done}
+      >
+        Encerrar rodada
+      </GameButton>
+    </div>
+  );
+
   return (
-    <div className={cn('flex flex-col items-center gap-6 p-4 md:p-8', isFixedFooter && 'pb-40 md:pb-48')}>
-      {/* Mural de palavras descobertas */}
+    <div className={cn('flex flex-col items-center gap-6 p-4 md:p-8', isFixedFooter && 'pb-[60vh] md:pb-[60vh]')}>
+      {/* Mural de palavras descobertas (leitura, sempre no corpo) */}
       <div className="w-full max-w-3xl">
         <div className="flex items-center justify-between mb-2">
           <p className={cn('text-sm md:text-base font-semibold', isHighContrast ? 'text-black' : 'text-brand-700')}>
@@ -150,93 +252,20 @@ export function FabricaContent({
         </div>
       </div>
 
-      {/* Bandeja (build tray) */}
-      <div className="w-full max-w-3xl">
-        <p className="text-sm font-semibold text-gray-600 mb-2 text-center">Bandeja</p>
-        <div
-          className={cn(
-            'flex flex-wrap items-center justify-center gap-2 rounded-2xl border-4 border-dashed p-3 min-h-[6rem]',
-            feedback === 'correct'
-              ? 'border-green-400 bg-green-50'
-              : feedback === 'wrong'
-                ? 'border-red-400 bg-red-50 animate-bounce'
-                : isHighContrast
-                  ? 'border-black'
-                  : 'border-brand-300 bg-brand-50/40'
-          )}
-          aria-label="Bandeja de montagem"
-        >
-          {tray.length === 0 ? (
-            <span className="text-sm text-gray-400">Toque nas letras abaixo para montar uma palavra</span>
-          ) : (
-            tray.map((id) => (
-              <GameTextBox
-                key={id}
-                highContrast={isHighContrast}
-                size={isLousa ? 'lg' : 'md'}
-                variant={feedback === 'correct' ? 'success' : feedback === 'wrong' ? 'error' : 'highlight'}
-                className={tileClass}
-                role="button"
-                aria-label={`Devolver letra ${tiles[id].char.toUpperCase()}`}
-                onClick={() => returnToMonte(id)}
-              >
-                {tiles[id].char.toUpperCase()}
-              </GameTextBox>
-            ))
-          )}
-        </div>
-      </div>
+      {/* No modo rodapé fixo, Bandeja e Monte (interativos) vão para o footer,
+          ao alcance na parte baixa da lousa. No modo normal ficam no corpo. */}
+      {!isFixedFooter && trayBlock}
+      {!isFixedFooter && pileBlock}
 
-      {/* Monte de letras */}
-      <div className="w-full max-w-3xl">
-        <p className="text-sm font-semibold text-gray-600 mb-2 text-center">Monte</p>
-        <div className="flex flex-wrap items-center justify-center gap-3" aria-label="Monte de letras">
-          {pileTiles.map((t) => (
-            <GameTextBox
-              key={t.id}
-              highContrast={isHighContrast}
-              size={isLousa ? 'lg' : 'md'}
-              className={tileClass}
-              role="button"
-              aria-label={`Letra ${t.char.toUpperCase()}`}
-              onClick={() => sendToTray(t.id)}
-            >
-              {t.char.toUpperCase()}
-            </GameTextBox>
-          ))}
-        </div>
-      </div>
-
-      <GameFooterBar isFixedFooter={isFixedFooter} isHighContrast={isHighContrast}>
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          <GameButton
-            variant="success"
-            size={isLousa ? 'lg' : 'md'}
-            highContrast={isHighContrast}
-            onClick={checkWord}
-            disabled={done || tray.length < 2}
-            silentClick
-          >
-            Confirmar palavra
-          </GameButton>
-          <GameButton
-            variant="secondary"
-            size={isLousa ? 'lg' : 'md'}
-            highContrast={isHighContrast}
-            onClick={clearTray}
-            disabled={done || tray.length === 0}
-          >
-            Outra palavra com estas letras
-          </GameButton>
-          <GameButton
-            variant="primary"
-            size={isLousa ? 'lg' : 'md'}
-            highContrast={isHighContrast}
-            onClick={finishRound}
-            disabled={done}
-          >
-            Encerrar rodada
-          </GameButton>
+      <GameFooterBar isFixedFooter={isFixedFooter} isHighContrast={isHighContrast} tall={isFixedFooter}>
+        <div className="flex flex-col items-center gap-3">
+          {isFixedFooter && (
+            <>
+              {trayBlock}
+              {pileBlock}
+            </>
+          )}
+          {actionButtons}
         </div>
       </GameFooterBar>
     </div>
