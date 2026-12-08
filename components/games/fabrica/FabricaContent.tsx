@@ -225,7 +225,7 @@ export function FabricaContent({
   );
 
   return (
-    <div className={cn('flex flex-col items-center gap-6 p-4 md:p-8', isFixedFooter && 'pb-[60vh] md:pb-[60vh]')}>
+    <div className={cn('flex flex-col items-center gap-6 p-4 md:p-8', isFixedFooter && 'pb-[62vh]')}>
       {/* Mural de palavras descobertas (leitura, sempre no corpo) */}
       <div className="w-full max-w-3xl">
         <div className="flex items-center justify-between mb-2">

@@ -179,7 +179,7 @@ export function TrocaLetraContent({
   );
 
   return (
-    <div className={cn('flex flex-col items-center gap-6 p-4 md:p-8', isFixedFooter && 'pb-40 md:pb-48')}>
+    <div className={cn('flex flex-col items-center gap-6 p-4 md:p-8', isFixedFooter && 'pb-[62vh]')}>
       {/* Corrente visível de palavras */}
       <div className="w-full max-w-3xl">
         <p className={cn('text-sm md:text-base font-semibold mb-2', isHighContrast ? 'text-black' : 'text-brand-700')}>
@@ -217,7 +217,7 @@ export function TrocaLetraContent({
         {isFixedFooter ? readOnlyWord : positionSelector}
       </div>
 
-      <GameFooterBar isFixedFooter={isFixedFooter} isHighContrast={isHighContrast}>
+      <GameFooterBar isFixedFooter={isFixedFooter} isHighContrast={isHighContrast} tall={isFixedFooter}>
         <div className="flex flex-col items-center gap-3">
           {isFixedFooter && (
             <div className="flex flex-col items-center gap-2">
