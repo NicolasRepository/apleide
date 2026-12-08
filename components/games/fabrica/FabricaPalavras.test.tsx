@@ -1,5 +1,5 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, within } from '@testing-library/react';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { render, screen, fireEvent, within, act } from '@testing-library/react';
 import type { FabricaMonte, GameRecord } from '@/lib/types';
 
 // Monte de teste: letras "casa" com lista fechada curada { casa, asa, saca }.
@@ -114,5 +114,53 @@ describe('FabricaPalavras (render/interação)', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /Outra palavra com estas letras/i }));
     expect(within(tray).queryAllByRole('button')).toHaveLength(0);
+  });
+
+  describe('conclusão da rodada', () => {
+    beforeEach(() => {
+      vi.useFakeTimers();
+    });
+    afterEach(() => {
+      vi.runOnlyPendingTimers();
+      vi.useRealTimers();
+    });
+
+    function confirm() {
+      fireEvent.click(screen.getByRole('button', { name: /Confirmar palavra/i }));
+    }
+
+    it('conclui a rodada (complete) ao descobrir todas as N palavras do alvo', () => {
+      const { onComplete } = renderGame();
+      enterRound();
+
+      // alvo = min(5, 3) = 3 palavras: casa, asa, saca
+      typeWord('casa');
+      confirm();
+      typeWord('asa');
+      confirm();
+      typeWord('saca');
+      confirm();
+
+      // a conclusão é disparada após um setTimeout(700)
+      act(() => {
+        vi.advanceTimersByTime(800);
+      });
+
+      expect(onComplete).toHaveBeenCalledTimes(1);
+      // 3 palavras * 5 pontos = 15
+      expect(onComplete).toHaveBeenCalledWith(15);
+    });
+
+    it('conclui imediatamente ao "Encerrar rodada" com o placar acumulado', () => {
+      const { onComplete } = renderGame();
+      enterRound();
+
+      typeWord('asa');
+      confirm();
+      fireEvent.click(screen.getByRole('button', { name: /Encerrar rodada/i }));
+
+      expect(onComplete).toHaveBeenCalledTimes(1);
+      expect(onComplete).toHaveBeenCalledWith(5);
+    });
   });
 });

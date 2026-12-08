@@ -1,5 +1,5 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, within } from '@testing-library/react';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { render, screen, fireEvent, within, act } from '@testing-library/react';
 import type { GameRecord, TrocaLetraCadeia, TrocaLetraVizinhancas } from '@/lib/types';
 
 const cadeia: TrocaLetraCadeia = {
@@ -126,5 +126,49 @@ describe('TrocaLetra (render/interação)', () => {
     // Com a posição já selecionada pela dica, trocar para 'G' (pato->gato) funciona
     // quando a dica aponta a posição 0; validamos que ao menos existe vizinho.
     expect(pressed).toBeDefined();
+  });
+
+  describe('conclusão da corrente', () => {
+    beforeEach(() => {
+      vi.useFakeTimers();
+    });
+    afterEach(() => {
+      vi.runOnlyPendingTimers();
+      vi.useRealTimers();
+    });
+
+    it('conclui (complete) ao atingir o tamanho_alvo da corrente', () => {
+      const { onComplete } = renderGame();
+      enterRound();
+
+      // tamanho_alvo = 4. Corrente: pato -> gato -> rato -> ramo (4 elos).
+      selectPosition(0);
+      pressKey('G'); // pato -> gato
+      selectPosition(0);
+      pressKey('R'); // gato -> rato
+      selectPosition(2);
+      pressKey('M'); // rato -> ramo
+
+      // a conclusão é disparada após um setTimeout(700)
+      act(() => {
+        vi.advanceTimersByTime(800);
+      });
+
+      expect(onComplete).toHaveBeenCalledTimes(1);
+      // 3 elos novos * 5 pontos = 15
+      expect(onComplete).toHaveBeenCalledWith(15);
+    });
+
+    it('conclui imediatamente ao "Encerrar corrente" com o placar acumulado', () => {
+      const { onComplete } = renderGame();
+      enterRound();
+
+      selectPosition(0);
+      pressKey('G'); // pato -> gato (1 elo)
+      fireEvent.click(screen.getByRole('button', { name: /Encerrar corrente/i }));
+
+      expect(onComplete).toHaveBeenCalledTimes(1);
+      expect(onComplete).toHaveBeenCalledWith(5);
+    });
   });
 });
