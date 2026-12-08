@@ -6,7 +6,11 @@
 // Curadoria para alfabetizacao:
 // - palavras curtas e comuns do dia a dia (foco em ate ~7 letras; palavras
 //   mais longas sao permitidas quando necessario, mas o foco segue curto);
-// - sem palavroes;
+// - sem palavroes e sem registro chulo (ex.: 'caca'/'caga' removidos para
+//   honrar o mandato "sem palavroes");
+// - somente palavras reais do portugues: nao-palavras removidas (ex.: 'cua',
+//   'dua', 'ceua', 'deia', 'bano', 'crue', 'dede') para que toda palavra
+//   "valida" montada na Fabrica seja uma palavra de verdade;
 // - evitar encontros consonantais dificeis;
 // - armazenadas em minusculas e SEM acento (o VirtualKeyboard emite maiusculas
 //   e nao tem vogais acentuadas; a comparacao e feita sem acento, como em
@@ -19,8 +23,8 @@ export const BANCO_PALAVRAS = [
   'ar', 'as', 'ci', 'de', 'do', 'eu', 'fe', 'fi', 'la', 'le', 'li', 'lo', 'lu',
   'ma', 'me', 'me', 'no', 'os', 'pa', 'pe', 're', 'se', 'so', 'te', 'uva', 'ovo',
   'ano', 'aro', 'aba', 'ala', 'ama', 'asa', 'ave', 'ata', 'bia', 'boa', 'boi',
-  'bom', 'bar', 'bea', 'bue', 'cal', 'cao', 'cem', 'cha', 'cor', 'cru', 'cua',
-  'dar', 'dia', 'doa', 'dor', 'dua', 'eco', 'ela', 'ele', 'elo', 'ema', 'faz',
+  'bom', 'bar', 'bea', 'bue', 'cal', 'cao', 'cem', 'cha', 'cor', 'cru',
+  'dar', 'dia', 'doa', 'dor', 'eco', 'ela', 'ele', 'elo', 'ema', 'faz',
   'fim', 'fio', 'fui', 'gol', 'ira', 'jia', 'lei', 'lua', 'luz', 'mal', 'mao',
   'mar', 'mel', 'mes', 'meu', 'mil', 'mim', 'moa', 'moo', 'mar', 'nao', 'nua',
   'nus', 'oca', 'ora', 'osso', 'pai', 'pao', 'par', 'paz', 'pia', 'poa', 'pos',
@@ -30,13 +34,13 @@ export const BANCO_PALAVRAS = [
   // 4 letras
   'abre', 'acao', 'acha', 'acho', 'agua', 'alfa', 'alga', 'alma', 'alto', 'amar',
   'amor', 'anel', 'anil', 'anja', 'anjo', 'anta', 'aqui', 'arar', 'arco', 'area',
-  'aula', 'auto', 'aveia', 'avoa', 'baba', 'bala', 'bana', 'bano', 'bate', 'bela',
+  'aula', 'auto', 'aveia', 'avoa', 'baba', 'bala', 'bana', 'bate', 'bela',
   'belo', 'beta', 'bica', 'bico', 'bita', 'boca', 'bola', 'bolo', 'bota', 'bote',
-  'bule', 'bota', 'cabe', 'cabo', 'caca', 'cada', 'cafe', 'caga', 'cais', 'cala',
+  'bule', 'bota', 'cabe', 'cabo', 'cada', 'cafe', 'cais', 'cala',
   'calo', 'cama', 'cana', 'capa', 'cara', 'caro', 'casa', 'caso', 'cava', 'cedo',
-  'ceia', 'cela', 'cena', 'cerca', 'ceu', 'ceua', 'chao', 'chip', 'cima', 'cola',
-  'colo', 'come', 'como', 'copa', 'copo', 'cora', 'cor', 'cova', 'crua', 'crue',
-  'cuba', 'cubo', 'cuia', 'cura', 'dado', 'dama', 'data', 'dede', 'dedo', 'deia',
+  'ceia', 'cela', 'cena', 'cerca', 'ceu', 'chao', 'chip', 'cima', 'cola',
+  'colo', 'come', 'como', 'copa', 'copo', 'cora', 'cor', 'cova', 'crua',
+  'cuba', 'cubo', 'cuia', 'cura', 'dado', 'dama', 'data', 'dedo',
   'deus', 'dica', 'dita', 'dito', 'doce', 'doer', 'dois', 'dona', 'dose', 'duas',
   'duna', 'duro', 'eixo', 'elas', 'eles', 'erva', 'esta', 'este', 'faca', 'fada',
   'fala', 'fama', 'fase', 'fato', 'fava', 'faz', 'fazer', 'feio', 'feia', 'feira',
