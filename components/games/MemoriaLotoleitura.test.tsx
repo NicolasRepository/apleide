@@ -91,7 +91,9 @@ describe('MemoriaContent (comportamento)', () => {
   });
 
   describe('conclusão', () => {
-    beforeEach(() => vi.useFakeTimers());
+    beforeEach(() => {
+      vi.useFakeTimers();
+    });
     afterEach(() => {
       vi.runOnlyPendingTimers();
       vi.useRealTimers();
