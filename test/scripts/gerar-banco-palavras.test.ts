@@ -1,6 +1,5 @@
 // @vitest-environment node
 import { describe, it, expect } from 'vitest';
-// @ts-expect-error - módulo .mjs sem tipos (gerador Node puro)
 import {
   sanitize,
   canFormWord,
@@ -14,6 +13,13 @@ import {
   verifyExitGuarantee,
   generate,
 } from '../../scripts/gerar-banco-palavras.mjs';
+
+// O gerador é um módulo .mjs Node puro (sem tipos): o `allowJs` do projeto
+// infere as funções, mas os retornos chegam como `{}`, o que quebra os acessos
+// indexados sob `noImplicitAny`. Tipamos localmente com as formas concretas que
+// o próprio gerador produz (ver scripts/gerar-banco-palavras.mjs).
+type Grafo = Record<string, string[]>;
+type PalavraInicial = { palavra: string; tamanhoAlvo: number };
 
 describe('gerar-banco-palavras: lógica pura', () => {
   it('sanitize remove acento, baixa caixa e mantém apenas a-z', () => {
@@ -49,7 +55,7 @@ describe('gerar-banco-palavras: lógica pura', () => {
   });
 
   it('buildNeighborGraph só cria arestas de troca de exatamente uma letra e é simétrico', () => {
-    const graph = buildNeighborGraph(['casa', 'caso', 'rosa', 'rasa', 'mala', 'bala']);
+    const graph: Grafo = buildNeighborGraph(['casa', 'caso', 'rosa', 'rasa', 'mala', 'bala']);
     for (const a of Object.keys(graph)) {
       for (const b of graph[a]) {
         expect(oneLetterSwap(a, b)).toBe(true);
@@ -78,7 +84,12 @@ describe('gerar-banco-palavras: lógica pura', () => {
 });
 
 describe('gerar-banco-palavras: dados gerados (invariantes)', () => {
-  const data = generate();
+  const data: {
+    words: string[];
+    graph: Grafo;
+    montes: { letras: string; rotulo: string; palavras: string[] }[];
+    startingWords: PalavraInicial[];
+  } = generate();
 
   it('o banco tem mais de 500 palavras', () => {
     expect(data.words.length).toBeGreaterThan(500);
