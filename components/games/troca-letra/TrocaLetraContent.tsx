@@ -117,6 +117,67 @@ export function TrocaLetraContent({
     isLousa ? 'h-20 w-20 md:h-24 md:w-24 text-4xl md:text-5xl' : 'h-14 w-14 md:h-16 md:w-16 text-2xl md:text-3xl'
   );
 
+  // Alvo interativo: cada posição da palavra atual é um botão tocável para
+  // escolher qual letra trocar. Este grupo carrega o aria-label 'Palavra atual'
+  // e deve existir exatamente uma vez na tela. No modo rodapé fixo ele vai para
+  // dentro do GameFooterBar (ao alcance na parte baixa da lousa); fora dele
+  // permanece no corpo.
+  const positionSelector = (
+    <div className="flex flex-wrap items-center justify-center gap-2" aria-label="Palavra atual">
+      {current.split('').map((ch, i) => {
+        const isSelected = selected === i;
+        const isHint = hintPos === i;
+        return (
+          <GameTextBox
+            key={i}
+            highContrast={isHighContrast}
+            size={isLousa ? 'lg' : 'md'}
+            variant={isSelected ? 'highlight' : feedback === 'correct' ? 'success' : 'default'}
+            className={cn(
+              boxClass,
+              isSelected && 'ring-4 ring-brand-400',
+              isHint && 'animate-bounce',
+              feedback === 'wrong' && isSelected && 'animate-bounce'
+            )}
+            role="button"
+            aria-pressed={isSelected}
+            aria-label={`Posição ${i + 1}, letra ${ch.toUpperCase()}`}
+            onClick={() => {
+              if (done) return;
+              setFeedback(null);
+              setSelected(i);
+            }}
+          >
+            {ch.toUpperCase()}
+          </GameTextBox>
+        );
+      })}
+    </div>
+  );
+
+  // Exibição somente-leitura da palavra atual, usada no corpo quando o seletor
+  // interativo está no rodapé fixo. Sem role='button', sem onClick e sem o
+  // aria-label de grupo 'Palavra atual' (para não duplicar o alvo interativo).
+  const readOnlyWord = (
+    <div className="flex flex-wrap items-center justify-center gap-2" aria-hidden="true">
+      {current.split('').map((ch, i) => (
+        <GameTextBox
+          key={i}
+          highContrast={isHighContrast}
+          size={isLousa ? 'lg' : 'md'}
+          variant={selected === i ? 'highlight' : feedback === 'correct' ? 'success' : 'default'}
+          className={cn(
+            'inline-flex items-center justify-center !p-0 leading-none font-bold uppercase',
+            isLousa ? 'h-20 w-20 md:h-24 md:w-24 text-4xl md:text-5xl' : 'h-14 w-14 md:h-16 md:w-16 text-2xl md:text-3xl',
+            selected === i && 'ring-4 ring-brand-400'
+          )}
+        >
+          {ch.toUpperCase()}
+        </GameTextBox>
+      ))}
+    </div>
+  );
+
   return (
     <div className={cn('flex flex-col items-center gap-6 p-4 md:p-8', isFixedFooter && 'pb-40 md:pb-48')}>
       {/* Corrente visível de palavras */}
@@ -147,45 +208,25 @@ export function TrocaLetraContent({
         </div>
       </div>
 
-      {/* Palavra atual: cada posição é um alvo de toque grande */}
+      {/* Palavra atual. No modo rodapé fixo o alvo interativo vai para o footer
+          (ao alcance na parte baixa da lousa) e o corpo mostra apenas a leitura. */}
       <div className="w-full max-w-3xl">
         <p className="text-sm font-semibold text-gray-600 mb-2 text-center">
-          Toque em uma letra e escolha outra no teclado
+          {isFixedFooter ? 'Palavra atual' : 'Toque em uma letra e escolha outra no teclado'}
         </p>
-        <div className="flex flex-wrap items-center justify-center gap-2" aria-label="Palavra atual">
-          {current.split('').map((ch, i) => {
-            const isSelected = selected === i;
-            const isHint = hintPos === i;
-            return (
-              <GameTextBox
-                key={i}
-                highContrast={isHighContrast}
-                size={isLousa ? 'lg' : 'md'}
-                variant={isSelected ? 'highlight' : feedback === 'correct' ? 'success' : 'default'}
-                className={cn(
-                  boxClass,
-                  isSelected && 'ring-4 ring-brand-400',
-                  isHint && 'animate-bounce',
-                  feedback === 'wrong' && isSelected && 'animate-bounce'
-                )}
-                role="button"
-                aria-pressed={isSelected}
-                aria-label={`Posição ${i + 1}, letra ${ch.toUpperCase()}`}
-                onClick={() => {
-                  if (done) return;
-                  setFeedback(null);
-                  setSelected(i);
-                }}
-              >
-                {ch.toUpperCase()}
-              </GameTextBox>
-            );
-          })}
-        </div>
+        {isFixedFooter ? readOnlyWord : positionSelector}
       </div>
 
       <GameFooterBar isFixedFooter={isFixedFooter} isHighContrast={isHighContrast}>
         <div className="flex flex-col items-center gap-3">
+          {isFixedFooter && (
+            <div className="flex flex-col items-center gap-2">
+              <p className="text-sm font-semibold text-gray-600 text-center">
+                Toque em uma letra e escolha outra no teclado
+              </p>
+              {positionSelector}
+            </div>
+          )}
           <div className="flex flex-wrap items-center justify-center gap-3">
             <GameButton
               variant="secondary"
