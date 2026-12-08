@@ -1,0 +1,1 @@
+export { FabricaPalavras } from './fabrica';

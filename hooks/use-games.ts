@@ -1,8 +1,25 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { fetchGames, fetchGameBySlug, fetchSongs, fetchSongLinesWithGaps, fetchLotoleituraWords } from '@/lib/supabase/queries';
-import type { GameRecord, Song, PlayLine, LotoleituraWord } from '@/lib/types';
+import {
+  fetchGames,
+  fetchGameBySlug,
+  fetchSongs,
+  fetchSongLinesWithGaps,
+  fetchLotoleituraWords,
+  fetchFabricaMontes,
+  fetchTrocaLetraCadeias,
+  fetchTrocaLetraVizinhancas,
+} from '@/lib/supabase/queries';
+import type {
+  GameRecord,
+  Song,
+  PlayLine,
+  LotoleituraWord,
+  FabricaMonte,
+  TrocaLetraCadeia,
+  TrocaLetraVizinhancas,
+} from '@/lib/types';
 import { buildGapOptions, shuffle } from '@/lib/game-utils';
 
 export function useGames() {
@@ -84,4 +101,32 @@ export function useLotoleituraWords() {
       .finally(() => setLoading(false));
   }, []);
   return { words, loading };
+}
+
+// Fabrica de Palavras: montes (embaralhados) com sua lista fechada.
+export function useFabricaMontes() {
+  const [montes, setMontes] = useState<FabricaMonte[]>([]);
+  const [loading, setLoading] = useState(true);
+  useEffect(() => {
+    fetchFabricaMontes()
+      .then((m) => setMontes(shuffle(m)))
+      .finally(() => setLoading(false));
+  }, []);
+  return { montes, loading };
+}
+
+// Troca-Letra: palavras iniciais + grafo de vizinhança (sempre há saída).
+export function useTrocaLetra() {
+  const [cadeias, setCadeias] = useState<TrocaLetraCadeia[]>([]);
+  const [vizinhancas, setVizinhancas] = useState<TrocaLetraVizinhancas>({});
+  const [loading, setLoading] = useState(true);
+  useEffect(() => {
+    Promise.all([fetchTrocaLetraCadeias(), fetchTrocaLetraVizinhancas()])
+      .then(([c, v]) => {
+        setCadeias(c);
+        setVizinhancas(v);
+      })
+      .finally(() => setLoading(false));
+  }, []);
+  return { cadeias, vizinhancas, loading };
 }
