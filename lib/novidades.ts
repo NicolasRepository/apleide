@@ -10,6 +10,20 @@ export type Novidade = {
 // novas entregas (Fase 1: estático, sem banco de dados e sem editor administrativo).
 export const novidades: Novidade[] = [
   {
+    data: '08/12/2026',
+    tag: 'Novo',
+    titulo: 'Jogo Fábrica de Palavras',
+    descricao:
+      'Chegou a Fábrica de Palavras! A turma monta palavras arrastando letras de um monte para a bandeja e vai descobrindo quantas palavras diferentes cabem nas mesmas letras. Pensado para a lousa interativa, com letras grandes para as crianças alcançarem e montarem juntas.',
+  },
+  {
+    data: '08/12/2026',
+    tag: 'Novo',
+    titulo: 'Jogo Troca-Letra',
+    descricao:
+      'Um novo jogo que mostra como trocar uma única letra muda a palavra: de PATO para GATO, de GATO para RATO, formando uma corrente. A criança toca na letra e escolhe outra no teclado, com dica quando precisar, treinando os sons e a escrita de um jeito divertido na lousa.',
+  },
+  {
     data: '07/12/2026',
     tag: 'Melhoria',
     titulo: 'Mais segurança para contas, imagens e acesso',

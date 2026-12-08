@@ -74,7 +74,9 @@ export type GameType =
   | 'lotoleitura_consoantes'
   | 'lotoleitura_completa'
   | 'forca'
-  | 'memoria_lotoleitura';
+  | 'memoria_lotoleitura'
+  | 'fabrica_palavras'
+  | 'troca_letra';
 
 export interface LotoleituraWord {
   id: string;
@@ -83,6 +85,35 @@ export interface LotoleituraWord {
   literacy_level_id: string | null;
   created_at: string;
 }
+
+// --- Fabrica de Palavras / Troca-Letra ---
+
+export interface Palavra {
+  id: string;
+  word: string;
+  length: number | null;
+  created_at: string;
+}
+
+// Monte de letras da Fabrica, já com a lista fechada de palavras formáveis.
+export interface FabricaMonte {
+  id: string;
+  letras: string;
+  rotulo: string | null;
+  created_at: string;
+  palavras: string[];
+}
+
+export interface TrocaLetraCadeia {
+  id: string;
+  palavra_inicial: string;
+  tamanho_alvo: number;
+  created_at: string;
+}
+
+// Grafo de vizinhança do Troca-Letra: cada palavra mapeia para as palavras que
+// diferem dela em exatamente uma letra (há sempre ao menos uma saída por nó).
+export type TrocaLetraVizinhancas = Record<string, string[]>;
 
 export interface GameRecord {
   id: string;

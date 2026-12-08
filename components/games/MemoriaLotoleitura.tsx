@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState } from 'react';
 import type { GameProps, LotoleituraWord } from '@/lib/types';
-import { GameShell } from '@/components/GameUI';
+import { GameShell, GameFooterBar } from '@/components/GameUI';
 import { MemoriaLotoleituraSelectScreen, type MemoriaCount } from './MemoriaLotoleituraSelectScreen';
 import { useImagePreload } from '@/hooks/use-image-preload';
 import { GameImagesLoading } from '@/components/ui/page-skeletons';
@@ -84,7 +84,10 @@ function buildDeck(words: LotoleituraWord[], count: number): MemoryCard[] {
   return shuffle(cards);
 }
 
-function MemoriaContent({
+// Exportado para teste: o tabuleiro é a parte interativa do jogo e precisa ser
+// exercitada diretamente (virar cartas, casar pares) sem passar pela tela de
+// seleção/hooks de dados.
+export function MemoriaContent({
   count,
   words,
   isHighContrast,
@@ -156,16 +159,31 @@ function MemoriaContent({
     }
   };
 
+  // No modo rodapé fixo o tabuleiro vai para dentro de um GameFooterBar rolável
+  // (altura limitada). Para caber bem, adensamos a grade: mais colunas e cartas
+  // menores, deixando o overflow-y-auto do footer cuidar do excesso de altura.
   const gridColsClass = cn(
     'grid gap-3 justify-center',
-    count === 5
+    isFixedFooter
+      ? count === 5
+        ? 'grid-cols-5 sm:grid-cols-6 md:grid-cols-8'
+        : count === 10
+        ? 'grid-cols-5 sm:grid-cols-8 md:grid-cols-10'
+        : 'grid-cols-6 sm:grid-cols-8 md:grid-cols-10 lg:grid-cols-12'
+      : count === 5
       ? 'grid-cols-3 sm:grid-cols-4 md:grid-cols-5'
       : count === 10
       ? 'grid-cols-4 sm:grid-cols-5 md:grid-cols-5 lg:grid-cols-8'
       : 'grid-cols-4 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10'
   );
 
-  const cardSizeClass = isLousa ? 'h-28 w-28 md:h-32 md:w-32' : 'h-20 w-20 md:h-24 md:w-24';
+  const cardSizeClass = isFixedFooter
+    ? isLousa
+      ? 'h-20 w-20 md:h-24 md:w-24'
+      : 'h-16 w-16 md:h-20 md:w-20'
+    : isLousa
+    ? 'h-28 w-28 md:h-32 md:w-32'
+    : 'h-20 w-20 md:h-24 md:w-24';
 
   // Enquanto as imagens do tabuleiro não estiverem decodificadas, mantém a tela
   // de carregamento.
@@ -173,58 +191,85 @@ function MemoriaContent({
     return <GameImagesLoading />;
   }
 
-  return (
-    <div className={cn('flex flex-col items-center gap-6 p-4 md:p-8', isFixedFooter && 'pb-40 md:pb-48')}>
-      {actualPairs < count && (
-        <p className="text-center text-sm text-gray-500">
-          Há apenas {words.length} {words.length === 1 ? 'imagem cadastrada' : 'imagens cadastradas'}. Jogando com {actualPairs} {actualPairs === 1 ? 'par' : 'pares'}.
-        </p>
-      )}
+  // Tabuleiro de cartas: é a parte interativa (clicável/tocável) do jogo.
+  // Preserva onClick=handleFlip, disabled=isMatched, aria-label por carta e as
+  // classes de face/cor/estado.
+  const board = (
+    <div className={gridColsClass}>
+      {deck.map((card) => {
+        const isMatched = matched.has(card.wordId);
+        const isFaceUp = isMatched || flipped.includes(card.id);
 
-      <div className={gridColsClass}>
-        {deck.map((card) => {
-          const isMatched = matched.has(card.wordId);
-          const isFaceUp = isMatched || flipped.includes(card.id);
-
-          return (
-            <button
-              key={card.id}
-              onClick={() => handleFlip(card)}
-              disabled={isMatched}
-              aria-label={isFaceUp ? (card.kind === 'name' ? card.word.word : `Imagem de ${card.word.word}`) : 'Carta virada'}
-              className={cn(
-                'flex items-center justify-center rounded-2xl border-2 p-1 transition-all duration-200 shadow-sm',
-                cardSizeClass,
-                isFaceUp
-                  ? isHighContrast
-                    ? 'border-black bg-white'
-                    : isMatched
-                    ? 'border-green-400 bg-green-50'
-                    : 'border-brand-400 bg-white'
-                  : isHighContrast
-                  ? 'border-black bg-black text-white hover:bg-gray-800'
-                  : 'border-brand-300 bg-brand-500 text-white hover:bg-brand-600'
-              )}
-            >
-              {isFaceUp ? (
-                card.kind === 'image' ? (
-                  <img
-                    src={card.word.image_url}
-                    alt={card.word.word}
-                    className="h-full w-full object-contain rounded-lg"
-                  />
-                ) : (
-                  <span className="text-center text-sm md:text-base font-bold text-gray-800 capitalize break-words px-1">
-                    {card.word.word}
-                  </span>
-                )
+        return (
+          <button
+            key={card.id}
+            onClick={() => handleFlip(card)}
+            disabled={isMatched}
+            aria-label={isFaceUp ? (card.kind === 'name' ? card.word.word : `Imagem de ${card.word.word}`) : 'Carta virada'}
+            className={cn(
+              'flex items-center justify-center rounded-2xl border-2 p-1 transition-all duration-200 shadow-sm',
+              cardSizeClass,
+              isFaceUp
+                ? isHighContrast
+                  ? 'border-black bg-white'
+                  : isMatched
+                  ? 'border-green-400 bg-green-50'
+                  : 'border-brand-400 bg-white'
+                : isHighContrast
+                ? 'border-black bg-black text-white hover:bg-gray-800'
+                : 'border-brand-300 bg-brand-500 text-white hover:bg-brand-600'
+            )}
+          >
+            {isFaceUp ? (
+              card.kind === 'image' ? (
+                <img
+                  src={card.word.image_url}
+                  alt={card.word.word}
+                  className="h-full w-full object-contain rounded-lg"
+                />
               ) : (
-                <span className="text-3xl md:text-4xl font-bold select-none">?</span>
-              )}
-            </button>
-          );
-        })}
+                <span className="text-center text-sm md:text-base font-bold text-gray-800 capitalize break-words px-1">
+                  {card.word.word}
+                </span>
+              )
+            ) : (
+              <span className="text-3xl md:text-4xl font-bold select-none">?</span>
+            )}
+          </button>
+        );
+      })}
+    </div>
+  );
+
+  // Aviso de leitura (não interativo): fica sempre no corpo, acima do footer.
+  const notice = actualPairs < count && (
+    <p className="text-center text-sm text-gray-500">
+      Há apenas {words.length} {words.length === 1 ? 'imagem cadastrada' : 'imagens cadastradas'}. Jogando com {actualPairs} {actualPairs === 1 ? 'par' : 'pares'}.
+    </p>
+  );
+
+  // Decisão de design (rodapé fixo): as cartas são o único elemento que a
+  // criança toca, então no modo lousa elas precisam ficar ao alcance na parte
+  // baixa da tela. Como o jogo pode ter até 20 pares (40 cartas), o tabuleiro
+  // vai para dentro de um GameFooterBar na variante alta (tall), fixado na base
+  // e rolável (overflow-y-auto), com cartas menores e mais colunas para
+  // aproveitar a largura. Fora do modo rodapé fixo, o tabuleiro continua no
+  // corpo exatamente como antes (sem regressão).
+  if (isFixedFooter) {
+    return (
+      <div className="flex flex-col items-center gap-6 p-4 md:p-8 pb-[62vh]">
+        {notice}
+        <GameFooterBar isFixedFooter isHighContrast={isHighContrast} tall>
+          <div className="flex flex-col items-center gap-3">{board}</div>
+        </GameFooterBar>
       </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-col items-center gap-6 p-4 md:p-8">
+      {notice}
+      {board}
     </div>
   );
 }
