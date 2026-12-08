@@ -1,0 +1,8554 @@
+{
+  "geradoEm": "scripts/gerar-banco-palavras.mjs",
+  "totais": {
+    "palavras": 1443,
+    "montes": 40,
+    "palavrasIniciais": 24,
+    "arestas": 3754
+  },
+  "words": [
+    "aba",
+    "abaca",
+    "abade",
+    "abafa",
+    "abala",
+    "abana",
+    "abelha",
+    "abraco",
+    "abre",
+    "acaba",
+    "acao",
+    "aceso",
+    "acha",
+    "acho",
+    "acido",
+    "adaga",
+    "adega",
+    "adere",
+    "adoca",
+    "afaga",
+    "afina",
+    "afita",
+    "agita",
+    "agora",
+    "agua",
+    "aguda",
+    "agulha",
+    "ajuda",
+    "ala",
+    "alada",
+    "alado",
+    "alama",
+    "aldeia",
+    "aldia",
+    "aleta",
+    "alfa",
+    "alface",
+    "alga",
+    "algod",
+    "alias",
+    "aline",
+    "alma",
+    "alto",
+    "aluga",
+    "aluno",
+    "ama",
+    "amada",
+    "amado",
+    "amar",
+    "amara",
+    "ameba",
+    "amiga",
+    "amigo",
+    "amor",
+    "amora",
+    "ampla",
+    "amplo",
+    "andar",
+    "anel",
+    "anela",
+    "anil",
+    "anima",
+    "anja",
+    "anjo",
+    "ano",
+    "anta",
+    "anzol",
+    "apaga",
+    "apara",
+    "apega",
+    "apita",
+    "aposta",
+    "aquela",
+    "aquele",
+    "aqui",
+    "ar",
+    "arame",
+    "arar",
+    "arara",
+    "arco",
+    "area",
+    "areia",
+    "arena",
+    "aro",
+    "aroma",
+    "arroz",
+    "as",
+    "asa",
+    "assa",
+    "ata",
+    "ataca",
+    "atira",
+    "atoa",
+    "atriz",
+    "atual",
+    "aula",
+    "auto",
+    "ave",
+    "aveia",
+    "aviao",
+    "avisa",
+    "aviso",
+    "avoa",
+    "azeda",
+    "azedo",
+    "azeite",
+    "baba",
+    "babar",
+    "bacia",
+    "bagre",
+    "baila",
+    "baile",
+    "baixa",
+    "baixo",
+    "bala",
+    "balde",
+    "bamba",
+    "bana",
+    "banana",
+    "banca",
+    "banco",
+    "banda",
+    "bando",
+    "banha",
+    "banho",
+    "bano",
+    "bar",
+    "barba",
+    "barca",
+    "barco",
+    "barra",
+    "basta",
+    "batata",
+    "bate",
+    "bater",
+    "bea",
+    "bebe",
+    "beber",
+    "beijo",
+    "beira",
+    "bela",
+    "belga",
+    "belo",
+    "benca",
+    "besta",
+    "beta",
+    "bia",
+    "bica",
+    "bicho",
+    "bico",
+    "bife",
+    "bingo",
+    "bispo",
+    "bita",
+    "bloco",
+    "bluza",
+    "boa",
+    "bobo",
+    "boca",
+    "bocado",
+    "bode",
+    "boi",
+    "bola",
+    "bolha",
+    "bolo",
+    "bom",
+    "bomba",
+    "bonde",
+    "boneca",
+    "boneco",
+    "bonito",
+    "borda",
+    "boroa",
+    "bota",
+    "botao",
+    "bote",
+    "braco",
+    "branco",
+    "brasa",
+    "bravo",
+    "breve",
+    "brinca",
+    "brisa",
+    "brita",
+    "broca",
+    "bruxa",
+    "bruxo",
+    "bucha",
+    "bue",
+    "bufar",
+    "bule",
+    "buraco",
+    "burro",
+    "busca",
+    "cabe",
+    "caber",
+    "cabide",
+    "cabo",
+    "cabra",
+    "caca",
+    "cacao",
+    "cacho",
+    "cacto",
+    "cada",
+    "cadeia",
+    "cadela",
+    "cafe",
+    "caga",
+    "cair",
+    "cais",
+    "caixa",
+    "cal",
+    "cala",
+    "calar",
+    "caldo",
+    "calma",
+    "calmo",
+    "calo",
+    "calor",
+    "calos",
+    "cama",
+    "camelo",
+    "caminho",
+    "campo",
+    "cana",
+    "canal",
+    "canela",
+    "caneta",
+    "canga",
+    "cansa",
+    "canta",
+    "canto",
+    "cao",
+    "capa",
+    "capim",
+    "capital",
+    "capuz",
+    "cara",
+    "careca",
+    "carga",
+    "carne",
+    "caro",
+    "carro",
+    "carta",
+    "carteira",
+    "casa",
+    "casaco",
+    "casca",
+    "casco",
+    "caso",
+    "casta",
+    "castelo",
+    "catar",
+    "cava",
+    "cavalo",
+    "cavar",
+    "cebola",
+    "cedo",
+    "cedro",
+    "cegar",
+    "cego",
+    "ceia",
+    "cela",
+    "celia",
+    "cem",
+    "cena",
+    "cenoura",
+    "centro",
+    "cerca",
+    "cereja",
+    "certo",
+    "cesta",
+    "cesto",
+    "ceu",
+    "ceua",
+    "cevada",
+    "cha",
+    "chama",
+    "chao",
+    "chave",
+    "cheia",
+    "cheio",
+    "cheque",
+    "chiar",
+    "chico",
+    "chip",
+    "chita",
+    "chuva",
+    "ci",
+    "cidade",
+    "cima",
+    "cinco",
+    "cinema",
+    "cinta",
+    "cinto",
+    "cinza",
+    "circo",
+    "cisne",
+    "clara",
+    "claro",
+    "clima",
+    "clube",
+    "cobra",
+    "cobre",
+    "coco",
+    "coelho",
+    "cofre",
+    "cola",
+    "colar",
+    "colcha",
+    "colega",
+    "colher",
+    "colmeia",
+    "colo",
+    "coluna",
+    "come",
+    "comida",
+    "como",
+    "conta",
+    "conto",
+    "copa",
+    "copia",
+    "copo",
+    "cor",
+    "cora",
+    "coracao",
+    "corda",
+    "coroa",
+    "corpo",
+    "corre",
+    "cortar",
+    "corte",
+    "coruja",
+    "costa",
+    "couve",
+    "cova",
+    "coxa",
+    "cozer",
+    "crava",
+    "creme",
+    "crente",
+    "cria",
+    "crina",
+    "crista",
+    "cru",
+    "crua",
+    "crue",
+    "cua",
+    "cuba",
+    "cubo",
+    "cuia",
+    "cuidar",
+    "culpa",
+    "cume",
+    "cunha",
+    "cura",
+    "curto",
+    "curva",
+    "custa",
+    "dado",
+    "dama",
+    "danca",
+    "dancar",
+    "dar",
+    "dardo",
+    "data",
+    "de",
+    "dedal",
+    "dede",
+    "dedo",
+    "deia",
+    "deita",
+    "deixa",
+    "deixar",
+    "dente",
+    "dentro",
+    "depois",
+    "desce",
+    "deserto",
+    "deus",
+    "dever",
+    "dia",
+    "diario",
+    "dica",
+    "dieta",
+    "dinheiro",
+    "disco",
+    "dita",
+    "ditado",
+    "dito",
+    "dividir",
+    "do",
+    "doa",
+    "doado",
+    "dobra",
+    "doce",
+    "doente",
+    "doer",
+    "doido",
+    "dois",
+    "domingo",
+    "dona",
+    "dono",
+    "dor",
+    "dorme",
+    "dormir",
+    "dose",
+    "doze",
+    "dragao",
+    "dua",
+    "duas",
+    "duna",
+    "duque",
+    "duro",
+    "echo",
+    "eco",
+    "eixo",
+    "ela",
+    "elas",
+    "ele",
+    "elenco",
+    "eles",
+    "elo",
+    "elogio",
+    "ema",
+    "emitir",
+    "enfim",
+    "enorme",
+    "entao",
+    "entra",
+    "enviar",
+    "erva",
+    "escada",
+    "escola",
+    "escova",
+    "escrita",
+    "espada",
+    "espelho",
+    "esponja",
+    "esposa",
+    "esposo",
+    "esta",
+    "estaca",
+    "estanho",
+    "este",
+    "estrela",
+    "estudo",
+    "eu",
+    "exame",
+    "extra",
+    "fabrica",
+    "faca",
+    "facada",
+    "facil",
+    "fada",
+    "faixa",
+    "fala",
+    "falar",
+    "falha",
+    "falso",
+    "fama",
+    "farda",
+    "farelo",
+    "farinha",
+    "farol",
+    "fase",
+    "fatia",
+    "fato",
+    "fava",
+    "favela",
+    "favor",
+    "faz",
+    "fazenda",
+    "fazer",
+    "fe",
+    "febre",
+    "fechar",
+    "feia",
+    "feijao",
+    "feio",
+    "feira",
+    "feixe",
+    "feliz",
+    "feltro",
+    "ferida",
+    "ferro",
+    "festa",
+    "fi",
+    "fiapo",
+    "fibra",
+    "fica",
+    "ficar",
+    "figo",
+    "figura",
+    "fila",
+    "filha",
+    "filho",
+    "filme",
+    "filtro",
+    "fim",
+    "final",
+    "fino",
+    "fio",
+    "fita",
+    "fixar",
+    "flauta",
+    "flecha",
+    "floco",
+    "flor",
+    "foca",
+    "fofo",
+    "fogo",
+    "folga",
+    "folha",
+    "fome",
+    "fone",
+    "fonte",
+    "fora",
+    "forca",
+    "forma",
+    "forno",
+    "forte",
+    "fosco",
+    "fosforo",
+    "fossa",
+    "foto",
+    "fraco",
+    "frango",
+    "franja",
+    "frase",
+    "frente",
+    "fresco",
+    "frio",
+    "frito",
+    "fronha",
+    "fruta",
+    "fuba",
+    "fubeca",
+    "fuga",
+    "fui",
+    "fumaca",
+    "funil",
+    "furar",
+    "furia",
+    "furo",
+    "gabar",
+    "gado",
+    "gaia",
+    "gaiola",
+    "gaita",
+    "gala",
+    "galho",
+    "galinha",
+    "galo",
+    "gana",
+    "ganhar",
+    "ganso",
+    "garca",
+    "garfo",
+    "garota",
+    "garoto",
+    "gasto",
+    "gato",
+    "gaveta",
+    "gaze",
+    "geada",
+    "gela",
+    "gelado",
+    "gelo",
+    "gema",
+    "gente",
+    "gesso",
+    "gibi",
+    "gira",
+    "girafa",
+    "girar",
+    "giro",
+    "globo",
+    "goela",
+    "gol",
+    "gola",
+    "gole",
+    "golfo",
+    "gordo",
+    "gorro",
+    "gosta",
+    "gosto",
+    "gota",
+    "graca",
+    "grade",
+    "grama",
+    "grana",
+    "grande",
+    "grao",
+    "grau",
+    "grave",
+    "graxa",
+    "greve",
+    "grilo",
+    "gripe",
+    "grito",
+    "groselha",
+    "grude",
+    "grupo",
+    "gruta",
+    "guache",
+    "guarda",
+    "guerra",
+    "guia",
+    "guri",
+    "homem",
+    "honra",
+    "hora",
+    "horta",
+    "humano",
+    "humilde",
+    "iate",
+    "ideia",
+    "idoso",
+    "igreja",
+    "igual",
+    "ilha",
+    "imagem",
+    "imita",
+    "imovel",
+    "imprime",
+    "inchar",
+    "incrivel",
+    "index",
+    "infantil",
+    "inicio",
+    "inseto",
+    "inteiro",
+    "inverno",
+    "ioga",
+    "ira",
+    "iria",
+    "irma",
+    "irmao",
+    "isca",
+    "jaca",
+    "jacare",
+    "jamais",
+    "janela",
+    "jantar",
+    "jardim",
+    "jarra",
+    "jarro",
+    "jato",
+    "jaula",
+    "jeca",
+    "jeito",
+    "jia",
+    "joelho",
+    "joga",
+    "jogar",
+    "jogo",
+    "joia",
+    "jornal",
+    "jovem",
+    "juba",
+    "juiz",
+    "junta",
+    "junto",
+    "jurar",
+    "juro",
+    "justo",
+    "kiwi",
+    "la",
+    "lacrar",
+    "lada",
+    "ladrao",
+    "lagarto",
+    "lago",
+    "lagoa",
+    "laje",
+    "lama",
+    "lanca",
+    "lanche",
+    "lapis",
+    "laranja",
+    "lareira",
+    "largo",
+    "larva",
+    "lasca",
+    "lata",
+    "latir",
+    "lavar",
+    "lave",
+    "lavo",
+    "le",
+    "leao",
+    "lega",
+    "legal",
+    "lei",
+    "leite",
+    "leitura",
+    "lema",
+    "lembra",
+    "leme",
+    "lenco",
+    "lenha",
+    "lente",
+    "lento",
+    "leoa",
+    "letra",
+    "leva",
+    "levar",
+    "leve",
+    "levo",
+    "li",
+    "lida",
+    "liga",
+    "ligar",
+    "lima",
+    "limao",
+    "limo",
+    "limpa",
+    "limpo",
+    "lindo",
+    "linha",
+    "lira",
+    "liso",
+    "lista",
+    "livre",
+    "livro",
+    "lixa",
+    "lixo",
+    "lo",
+    "lobo",
+    "logo",
+    "loja",
+    "lona",
+    "longe",
+    "louco",
+    "louro",
+    "lousa",
+    "lu",
+    "lua",
+    "luar",
+    "lugar",
+    "luta",
+    "lutar",
+    "luva",
+    "luxo",
+    "luz",
+    "ma",
+    "maca",
+    "maceta",
+    "macia",
+    "macio",
+    "maco",
+    "madeira",
+    "maduro",
+    "magia",
+    "mago",
+    "magro",
+    "maia",
+    "maior",
+    "mal",
+    "mala",
+    "malha",
+    "maluco",
+    "mamae",
+    "mana",
+    "manada",
+    "manca",
+    "mancha",
+    "manda",
+    "manga",
+    "mangue",
+    "manha",
+    "manho",
+    "mano",
+    "manso",
+    "manta",
+    "mao",
+    "mapa",
+    "maquina",
+    "mar",
+    "marca",
+    "maria",
+    "marido",
+    "marisco",
+    "martelo",
+    "massa",
+    "mata",
+    "mato",
+    "me",
+    "medir",
+    "medo",
+    "meia",
+    "meiga",
+    "meigo",
+    "meio",
+    "mel",
+    "mela",
+    "melancia",
+    "melao",
+    "membro",
+    "menina",
+    "menino",
+    "menor",
+    "mentira",
+    "mercado",
+    "mergulho",
+    "mes",
+    "mesa",
+    "meta",
+    "metro",
+    "meu",
+    "mica",
+    "mico",
+    "migalha",
+    "mika",
+    "mil",
+    "mila",
+    "milho",
+    "mim",
+    "mimo",
+    "mina",
+    "mingau",
+    "minhoca",
+    "miolo",
+    "mira",
+    "mirar",
+    "misto",
+    "moa",
+    "mocho",
+    "moda",
+    "moeda",
+    "moer",
+    "mofo",
+    "moinho",
+    "mola",
+    "molde",
+    "mole",
+    "molho",
+    "monge",
+    "mono",
+    "montanha",
+    "monte",
+    "moo",
+    "mora",
+    "morango",
+    "morar",
+    "morcego",
+    "morde",
+    "morno",
+    "morro",
+    "mostra",
+    "moto",
+    "motor",
+    "muda",
+    "mudar",
+    "mudo",
+    "muito",
+    "mula",
+    "mundo",
+    "muro",
+    "musica",
+    "nabo",
+    "nada",
+    "nadar",
+    "namoro",
+    "nao",
+    "narina",
+    "nariz",
+    "nasce",
+    "nata",
+    "natal",
+    "nave",
+    "navio",
+    "neblina",
+    "nega",
+    "nela",
+    "nele",
+    "neta",
+    "neto",
+    "neve",
+    "nina",
+    "ninho",
+    "nino",
+    "nivel",
+    "no",
+    "nobre",
+    "noite",
+    "noiva",
+    "noivo",
+    "nome",
+    "nora",
+    "norte",
+    "nota",
+    "nove",
+    "noventa",
+    "novidade",
+    "novo",
+    "nua",
+    "nuca",
+    "nus",
+    "nuvem",
+    "obra",
+    "oca",
+    "oculos",
+    "oito",
+    "onca",
+    "onda",
+    "onde",
+    "ontem",
+    "onze",
+    "opor",
+    "ora",
+    "ordem",
+    "orelha",
+    "os",
+    "osso",
+    "ostra",
+    "otimo",
+    "ouro",
+    "outono",
+    "ovelha",
+    "ovo",
+    "pa",
+    "padaria",
+    "padre",
+    "paga",
+    "pagar",
+    "pago",
+    "pai",
+    "paisagem",
+    "pala",
+    "palco",
+    "palha",
+    "palito",
+    "palma",
+    "panela",
+    "pano",
+    "pao",
+    "papa",
+    "papagaio",
+    "papai",
+    "papel",
+    "par",
+    "para",
+    "parada",
+    "pare",
+    "parede",
+    "parque",
+    "parte",
+    "passa",
+    "passaro",
+    "pasta",
+    "pastel",
+    "pata",
+    "pato",
+    "pava",
+    "paz",
+    "pe",
+    "peba",
+    "peca",
+    "pedaco",
+    "pede",
+    "pedi",
+    "pedir",
+    "pedra",
+    "pega",
+    "pegar",
+    "peito",
+    "peixe",
+    "pele",
+    "pena",
+    "penca",
+    "pensa",
+    "pente",
+    "pepino",
+    "pequeno",
+    "pera",
+    "perder",
+    "perna",
+    "peru",
+    "pesa",
+    "pesar",
+    "pesca",
+    "peso",
+    "pessego",
+    "petala",
+    "pia",
+    "piano",
+    "pica",
+    "picar",
+    "pico",
+    "picole",
+    "pilao",
+    "pilha",
+    "piloto",
+    "pina",
+    "pinga",
+    "pingo",
+    "pinha",
+    "pinho",
+    "pino",
+    "pinta",
+    "pinto",
+    "pipa",
+    "pipoca",
+    "pira",
+    "pirata",
+    "pisa",
+    "piscina",
+    "piso",
+    "pista",
+    "pito",
+    "plano",
+    "planta",
+    "pluma",
+    "pneu",
+    "poa",
+    "pobre",
+    "poco",
+    "poda",
+    "poder",
+    "poeira",
+    "poema",
+    "poeta",
+    "pole",
+    "polvo",
+    "poma",
+    "pomo",
+    "ponte",
+    "ponto",
+    "popa",
+    "pora",
+    "porca",
+    "porco",
+    "porta",
+    "porteira",
+    "pos",
+    "pose",
+    "posse",
+    "poste",
+    "pote",
+    "pouco",
+    "poupa",
+    "praca",
+    "praia",
+    "prancha",
+    "prata",
+    "prato",
+    "prazo",
+    "preco",
+    "prega",
+    "prego",
+    "premio",
+    "prenda",
+    "presa",
+    "preso",
+    "preto",
+    "prima",
+    "primo",
+    "prisao",
+    "proa",
+    "prova",
+    "pua",
+    "pula",
+    "pular",
+    "pulga",
+    "pulo",
+    "pulso",
+    "puma",
+    "punho",
+    "pupila",
+    "pura",
+    "puro",
+    "puxar",
+    "quadra",
+    "quadro",
+    "queda",
+    "queijo",
+    "queimar",
+    "quente",
+    "querer",
+    "quieto",
+    "quilo",
+    "quinta",
+    "quintal",
+    "quinze",
+    "rabo",
+    "raca",
+    "rade",
+    "radio",
+    "raia",
+    "rainha",
+    "raio",
+    "raiz",
+    "rala",
+    "ralar",
+    "rama",
+    "ramo",
+    "rancho",
+    "rapa",
+    "rapaz",
+    "rapido",
+    "raposa",
+    "rara",
+    "raro",
+    "raso",
+    "rato",
+    "re",
+    "reco",
+    "rede",
+    "rega",
+    "regar",
+    "rego",
+    "regua",
+    "rei",
+    "reia",
+    "reino",
+    "rela",
+    "relva",
+    "rema",
+    "remar",
+    "remedio",
+    "remo",
+    "render",
+    "rente",
+    "repolho",
+    "reta",
+    "reto",
+    "retrato",
+    "reunir",
+    "revista",
+    "ria",
+    "riba",
+    "rica",
+    "rico",
+    "rim",
+    "rima",
+    "rinha",
+    "rio",
+    "rir",
+    "risada",
+    "risco",
+    "riso",
+    "rito",
+    "roca",
+    "rocha",
+    "roda",
+    "rola",
+    "rolha",
+    "rolo",
+    "roma",
+    "rosa",
+    "rosto",
+    "rota",
+    "roubo",
+    "roupa",
+    "roxa",
+    "roxo",
+    "rua",
+    "ruas",
+    "ruela",
+    "ruga",
+    "ruim",
+    "rumo",
+    "sabao",
+    "saber",
+    "sabia",
+    "sabor",
+    "saca",
+    "sacar",
+    "saco",
+    "sacola",
+    "sagrado",
+    "saia",
+    "sair",
+    "sal",
+    "sala",
+    "salada",
+    "salao",
+    "salgado",
+    "salsa",
+    "salto",
+    "sanduiche",
+    "sangue",
+    "santo",
+    "sapato",
+    "sapo",
+    "sarda",
+    "saude",
+    "se",
+    "seca",
+    "seco",
+    "seda",
+    "sede",
+    "sei",
+    "sela",
+    "selo",
+    "selva",
+    "semana",
+    "sena",
+    "senha",
+    "senhor",
+    "serra",
+    "servir",
+    "sessenta",
+    "seta",
+    "sete",
+    "setenta",
+    "sexta",
+    "silva",
+    "sim",
+    "sino",
+    "sirene",
+    "sitio",
+    "so",
+    "soar",
+    "sobra",
+    "socorro",
+    "soda",
+    "sofa",
+    "sogra",
+    "sogro",
+    "sol",
+    "sola",
+    "soldado",
+    "soltar",
+    "sombra",
+    "sonho",
+    "sono",
+    "sopa",
+    "soprar",
+    "sopro",
+    "sorrir",
+    "sorte",
+    "sorvete",
+    "sou",
+    "sua",
+    "subir",
+    "suco",
+    "sujar",
+    "sujo",
+    "sumir",
+    "suor",
+    "surdo",
+    "surfe",
+    "surpresa",
+    "susto",
+    "tabu",
+    "tabua",
+    "taca",
+    "tacho",
+    "taco",
+    "tala",
+    "talco",
+    "talo",
+    "tamanho",
+    "tambor",
+    "tampa",
+    "tanque",
+    "tao",
+    "tapa",
+    "tapete",
+    "tara",
+    "tarde",
+    "tato",
+    "tatu",
+    "te",
+    "teatro",
+    "teca",
+    "tecido",
+    "teclado",
+    "teia",
+    "teima",
+    "tela",
+    "telha",
+    "tem",
+    "tema",
+    "teme",
+    "tempo",
+    "tenda",
+    "tenis",
+    "tenro",
+    "terno",
+    "terra",
+    "teto",
+    "teu",
+    "texto",
+    "tia",
+    "tias",
+    "tigela",
+    "tigre",
+    "tijolo",
+    "time",
+    "tina",
+    "tinta",
+    "tio",
+    "tipo",
+    "tira",
+    "tirar",
+    "tiro",
+    "toalha",
+    "toca",
+    "tocar",
+    "toco",
+    "toda",
+    "todo",
+    "toga",
+    "tom",
+    "tomada",
+    "tomate",
+    "tona",
+    "tonel",
+    "tono",
+    "topa",
+    "topo",
+    "tora",
+    "tordo",
+    "toro",
+    "torre",
+    "torta",
+    "torto",
+    "tosa",
+    "tosse",
+    "touca",
+    "touro",
+    "trabalho",
+    "traca",
+    "trago",
+    "trator",
+    "trave",
+    "trem",
+    "treno",
+    "tres",
+    "trevo",
+    "triangulo",
+    "tribo",
+    "trigo",
+    "trilho",
+    "trinta",
+    "tripa",
+    "triste",
+    "troca",
+    "troco",
+    "tromba",
+    "trono",
+    "tropa",
+    "trovao",
+    "tua",
+    "tuba",
+    "tubo",
+    "tucano",
+    "tudo",
+    "tulipa",
+    "tuna",
+    "tunel",
+    "turma",
+    "ufa",
+    "ultimo",
+    "unha",
+    "uniao",
+    "unir",
+    "urna",
+    "urso",
+    "urtiga",
+    "usar",
+    "uva",
+    "vaca",
+    "vacina",
+    "vaga",
+    "vagao",
+    "vagar",
+    "vago",
+    "vala",
+    "vale",
+    "valor",
+    "vapor",
+    "vara",
+    "varal",
+    "varanda",
+    "vareta",
+    "vario",
+    "vaso",
+    "vassoura",
+    "vazio",
+    "veado",
+    "vela",
+    "velho",
+    "velo",
+    "veloz",
+    "vena",
+    "vencer",
+    "venda",
+    "vento",
+    "ventre",
+    "ver",
+    "vera",
+    "verao",
+    "verde",
+    "verme",
+    "vespa",
+    "vestido",
+    "vestir",
+    "vez",
+    "via",
+    "viagem",
+    "vida",
+    "vidro",
+    "viela",
+    "vila",
+    "vim",
+    "vime",
+    "vinagre",
+    "vinho",
+    "vinte",
+    "violao",
+    "violino",
+    "vira",
+    "virar",
+    "visita",
+    "vitamina",
+    "vitoria",
+    "viva",
+    "vivo",
+    "vizinho",
+    "voa",
+    "voar",
+    "voce",
+    "volante",
+    "volta",
+    "voltar",
+    "voo",
+    "vota",
+    "votar",
+    "voto",
+    "vou",
+    "vovo",
+    "vovoa",
+    "zebra",
+    "zero",
+    "zinco",
+    "zona",
+    "zumbi",
+    "zumbido"
+  ],
+  "montes": [
+    {
+      "letras": "abraco",
+      "rotulo": "abraco",
+      "palavras": [
+        "aba",
+        "abraco",
+        "acao",
+        "arco",
+        "aro",
+        "bar",
+        "barca",
+        "barco",
+        "boa",
+        "boca",
+        "braco",
+        "broca",
+        "cabo",
+        "cabra",
+        "cao",
+        "cara",
+        "caro",
+        "cobra",
+        "cor",
+        "cora",
+        "obra",
+        "oca",
+        "ora",
+        "rabo",
+        "raca",
+        "roca"
+      ]
+    },
+    {
+      "letras": "branco",
+      "rotulo": "branco",
+      "palavras": [
+        "ano",
+        "arco",
+        "aro",
+        "banco",
+        "bano",
+        "bar",
+        "barco",
+        "boa",
+        "boca",
+        "braco",
+        "branco",
+        "broca",
+        "cabo",
+        "cao",
+        "caro",
+        "cobra",
+        "cor",
+        "cora",
+        "nabo",
+        "nao",
+        "nora",
+        "obra",
+        "oca",
+        "onca",
+        "ora",
+        "rabo",
+        "roca"
+      ]
+    },
+    {
+      "letras": "buraco",
+      "rotulo": "buraco",
+      "palavras": [
+        "arco",
+        "aro",
+        "bar",
+        "barco",
+        "boa",
+        "boca",
+        "braco",
+        "broca",
+        "buraco",
+        "cabo",
+        "cao",
+        "caro",
+        "cobra",
+        "cor",
+        "cora",
+        "cru",
+        "crua",
+        "cua",
+        "cuba",
+        "cubo",
+        "cura",
+        "obra",
+        "oca",
+        "ora",
+        "rabo",
+        "roca",
+        "rua"
+      ]
+    },
+    {
+      "letras": "camelo",
+      "rotulo": "camelo",
+      "palavras": [
+        "cal",
+        "calmo",
+        "calo",
+        "camelo",
+        "cao",
+        "cela",
+        "cem",
+        "cola",
+        "come",
+        "eco",
+        "ela",
+        "elo",
+        "ema",
+        "leao",
+        "lema",
+        "leoa",
+        "maco",
+        "mal",
+        "mao",
+        "mel",
+        "mela",
+        "melao",
+        "moa",
+        "mola",
+        "mole",
+        "oca"
+      ]
+    },
+    {
+      "letras": "carteira",
+      "rotulo": "carteira",
+      "palavras": [
+        "arar",
+        "area",
+        "areia",
+        "ata",
+        "atira",
+        "cair",
+        "cara",
+        "carta",
+        "carteira",
+        "catar",
+        "ceia",
+        "cria",
+        "iate",
+        "ira",
+        "raca",
+        "raia",
+        "rara",
+        "rei",
+        "reia",
+        "reta",
+        "ria",
+        "rica",
+        "rir",
+        "taca",
+        "tara",
+        "teca",
+        "teia",
+        "terra",
+        "tia",
+        "tira",
+        "tirar",
+        "traca"
+      ]
+    },
+    {
+      "letras": "castelo",
+      "rotulo": "castelo",
+      "palavras": [
+        "aceso",
+        "alto",
+        "cal",
+        "calo",
+        "calos",
+        "cao",
+        "caso",
+        "castelo",
+        "cela",
+        "cesta",
+        "cesto",
+        "cola",
+        "costa",
+        "eco",
+        "ela",
+        "elas",
+        "elo",
+        "escola",
+        "esta",
+        "leao",
+        "leoa",
+        "oca",
+        "saco",
+        "sal",
+        "salto",
+        "seca",
+        "seco",
+        "sela",
+        "selo",
+        "seta",
+        "sol",
+        "sola",
+        "taco",
+        "talco",
+        "talo",
+        "tao",
+        "teca",
+        "tela",
+        "toca",
+        "tosa"
+      ]
+    },
+    {
+      "letras": "cenoura",
+      "rotulo": "cenoura",
+      "palavras": [
+        "ano",
+        "arco",
+        "aro",
+        "cao",
+        "carne",
+        "caro",
+        "cena",
+        "cenoura",
+        "ceu",
+        "ceua",
+        "cor",
+        "cora",
+        "cru",
+        "crua",
+        "crue",
+        "cua",
+        "cura",
+        "eco",
+        "nao",
+        "nora",
+        "nua",
+        "nuca",
+        "oca",
+        "onca",
+        "ora",
+        "reco",
+        "roca",
+        "rua",
+        "urna"
+      ]
+    },
+    {
+      "letras": "colega",
+      "rotulo": "colega",
+      "palavras": [
+        "cal",
+        "calo",
+        "cao",
+        "cego",
+        "cela",
+        "cola",
+        "colega",
+        "eco",
+        "ela",
+        "elo",
+        "galo",
+        "gela",
+        "gelo",
+        "goela",
+        "gol",
+        "gola",
+        "gole",
+        "lago",
+        "leao",
+        "lega",
+        "leoa",
+        "oca"
+      ]
+    },
+    {
+      "letras": "colmeia",
+      "rotulo": "colmeia",
+      "palavras": [
+        "cal",
+        "calmo",
+        "calo",
+        "camelo",
+        "cao",
+        "ceia",
+        "cela",
+        "celia",
+        "cem",
+        "cima",
+        "clima",
+        "cola",
+        "colmeia",
+        "come",
+        "eco",
+        "ela",
+        "elo",
+        "ema",
+        "leao",
+        "lei",
+        "lema",
+        "leoa",
+        "lima",
+        "limao",
+        "limo",
+        "macio",
+        "maco",
+        "mal",
+        "mao",
+        "meia",
+        "meio",
+        "mel",
+        "mela",
+        "melao",
+        "mica",
+        "mico",
+        "mil",
+        "mila",
+        "moa",
+        "mola",
+        "mole",
+        "oca"
+      ]
+    },
+    {
+      "letras": "escola",
+      "rotulo": "escola",
+      "palavras": [
+        "aceso",
+        "cal",
+        "calo",
+        "calos",
+        "cao",
+        "caso",
+        "cela",
+        "cola",
+        "eco",
+        "ela",
+        "elas",
+        "elo",
+        "escola",
+        "leao",
+        "leoa",
+        "oca",
+        "saco",
+        "sal",
+        "seca",
+        "seco",
+        "sela",
+        "selo",
+        "sol",
+        "sola"
+      ]
+    },
+    {
+      "letras": "escrita",
+      "rotulo": "escrita",
+      "palavras": [
+        "cair",
+        "cais",
+        "ceia",
+        "cesta",
+        "cria",
+        "crista",
+        "escrita",
+        "esta",
+        "iate",
+        "ira",
+        "isca",
+        "rei",
+        "reia",
+        "reta",
+        "ria",
+        "rica",
+        "sair",
+        "seca",
+        "sei",
+        "seta",
+        "teca",
+        "teia",
+        "tia",
+        "tias",
+        "tira",
+        "tres"
+      ]
+    },
+    {
+      "letras": "fabrica",
+      "rotulo": "fabrica",
+      "palavras": [
+        "aba",
+        "bacia",
+        "bar",
+        "barca",
+        "bia",
+        "bica",
+        "cabra",
+        "cair",
+        "cara",
+        "cria",
+        "fabrica",
+        "faca",
+        "fibra",
+        "fica",
+        "ficar",
+        "ira",
+        "raca",
+        "raia",
+        "ria",
+        "riba",
+        "rica"
+      ]
+    },
+    {
+      "letras": "groselha",
+      "rotulo": "groselha",
+      "palavras": [
+        "aro",
+        "ela",
+        "elas",
+        "elo",
+        "galho",
+        "galo",
+        "gela",
+        "gelo",
+        "goela",
+        "gol",
+        "gola",
+        "gole",
+        "grao",
+        "groselha",
+        "hora",
+        "lago",
+        "largo",
+        "leao",
+        "lega",
+        "leoa",
+        "ora",
+        "orelha",
+        "raso",
+        "rega",
+        "rego",
+        "rela",
+        "rola",
+        "rolha",
+        "rosa",
+        "sal",
+        "sela",
+        "selo",
+        "soar",
+        "sogra",
+        "sol",
+        "sola"
+      ]
+    },
+    {
+      "letras": "lagarto",
+      "rotulo": "lagarto",
+      "palavras": [
+        "agora",
+        "ala",
+        "alga",
+        "alto",
+        "aro",
+        "ata",
+        "atoa",
+        "gala",
+        "galo",
+        "garota",
+        "gato",
+        "gol",
+        "gola",
+        "gota",
+        "grao",
+        "lagarto",
+        "lago",
+        "lagoa",
+        "largo",
+        "lata",
+        "ora",
+        "rala",
+        "rato",
+        "rola",
+        "rota",
+        "tala",
+        "talo",
+        "tao",
+        "tara",
+        "toga",
+        "tora",
+        "trago"
+      ]
+    },
+    {
+      "letras": "leitura",
+      "rotulo": "leitura",
+      "palavras": [
+        "ela",
+        "iate",
+        "ira",
+        "latir",
+        "lei",
+        "leitura",
+        "letra",
+        "lira",
+        "lua",
+        "luar",
+        "luta",
+        "lutar",
+        "rei",
+        "reia",
+        "rela",
+        "reta",
+        "ria",
+        "rua",
+        "ruela",
+        "teia",
+        "tela",
+        "teu",
+        "tia",
+        "tira",
+        "tua"
+      ]
+    },
+    {
+      "letras": "madeira",
+      "rotulo": "madeira",
+      "palavras": [
+        "ama",
+        "amar",
+        "arame",
+        "area",
+        "areia",
+        "dama",
+        "dar",
+        "deia",
+        "dia",
+        "ema",
+        "ira",
+        "irma",
+        "madeira",
+        "maia",
+        "mar",
+        "maria",
+        "medir",
+        "meia",
+        "mira",
+        "rade",
+        "raia",
+        "rama",
+        "rei",
+        "reia",
+        "rema",
+        "ria",
+        "rim",
+        "rima"
+      ]
+    },
+    {
+      "letras": "maduro",
+      "rotulo": "maduro",
+      "palavras": [
+        "amor",
+        "aro",
+        "dar",
+        "doa",
+        "dor",
+        "dua",
+        "duro",
+        "maduro",
+        "mao",
+        "mar",
+        "moa",
+        "moda",
+        "mora",
+        "muda",
+        "mudar",
+        "mudo",
+        "muro",
+        "ora",
+        "ramo",
+        "roda",
+        "roma",
+        "rua",
+        "rumo"
+      ]
+    },
+    {
+      "letras": "marido",
+      "rotulo": "marido",
+      "palavras": [
+        "amor",
+        "aro",
+        "dar",
+        "dia",
+        "doa",
+        "dor",
+        "ira",
+        "irma",
+        "irmao",
+        "maior",
+        "mao",
+        "mar",
+        "marido",
+        "mira",
+        "moa",
+        "moda",
+        "mora",
+        "ora",
+        "radio",
+        "raio",
+        "ramo",
+        "ria",
+        "rim",
+        "rima",
+        "rio",
+        "roda",
+        "roma"
+      ]
+    },
+    {
+      "letras": "marisco",
+      "rotulo": "marisco",
+      "palavras": [
+        "amor",
+        "arco",
+        "aro",
+        "cair",
+        "cais",
+        "cao",
+        "caro",
+        "caso",
+        "cima",
+        "cor",
+        "cora",
+        "cria",
+        "ira",
+        "irma",
+        "irmao",
+        "isca",
+        "macio",
+        "maco",
+        "maior",
+        "mao",
+        "mar",
+        "marisco",
+        "mica",
+        "mico",
+        "mira",
+        "moa",
+        "mora",
+        "oca",
+        "ora",
+        "raio",
+        "ramo",
+        "raso",
+        "ria",
+        "rica",
+        "rico",
+        "rim",
+        "rima",
+        "rio",
+        "risco",
+        "riso",
+        "roca",
+        "roma",
+        "rosa",
+        "saco",
+        "sair",
+        "sim",
+        "soar"
+      ]
+    },
+    {
+      "letras": "martelo",
+      "rotulo": "martelo",
+      "palavras": [
+        "alto",
+        "amor",
+        "aro",
+        "ela",
+        "elo",
+        "ema",
+        "leao",
+        "lema",
+        "leoa",
+        "letra",
+        "mal",
+        "mao",
+        "mar",
+        "martelo",
+        "mato",
+        "mel",
+        "mela",
+        "melao",
+        "meta",
+        "metro",
+        "moa",
+        "moer",
+        "mola",
+        "mole",
+        "mora",
+        "ora",
+        "ramo",
+        "rato",
+        "rela",
+        "rema",
+        "remo",
+        "reta",
+        "reto",
+        "rola",
+        "roma",
+        "rota",
+        "talo",
+        "tao",
+        "tela",
+        "tem",
+        "tema",
+        "tom",
+        "tora",
+        "trem"
+      ]
+    },
+    {
+      "letras": "melancia",
+      "rotulo": "melancia",
+      "palavras": [
+        "ala",
+        "aline",
+        "alma",
+        "ama",
+        "anel",
+        "anela",
+        "anil",
+        "anima",
+        "cal",
+        "cala",
+        "calma",
+        "cama",
+        "cana",
+        "canal",
+        "canela",
+        "ceia",
+        "cela",
+        "celia",
+        "cem",
+        "cena",
+        "cima",
+        "cinema",
+        "clima",
+        "ela",
+        "ema",
+        "lama",
+        "lanca",
+        "lei",
+        "lema",
+        "lima",
+        "maca",
+        "macia",
+        "maia",
+        "mal",
+        "mala",
+        "mana",
+        "manca",
+        "meia",
+        "mel",
+        "mela",
+        "melancia",
+        "mica",
+        "mil",
+        "mila",
+        "mina",
+        "nela"
+      ]
+    },
+    {
+      "letras": "mentira",
+      "rotulo": "mentira",
+      "palavras": [
+        "ema",
+        "entra",
+        "iate",
+        "ira",
+        "irma",
+        "mar",
+        "meia",
+        "mentira",
+        "meta",
+        "mina",
+        "mira",
+        "neta",
+        "rei",
+        "reia",
+        "rema",
+        "reta",
+        "ria",
+        "rim",
+        "rima",
+        "teia",
+        "teima",
+        "tem",
+        "tema",
+        "tia",
+        "time",
+        "tina",
+        "tira",
+        "trem"
+      ]
+    },
+    {
+      "letras": "mercado",
+      "rotulo": "mercado",
+      "palavras": [
+        "amor",
+        "arco",
+        "aro",
+        "cao",
+        "caro",
+        "cedo",
+        "cedro",
+        "cem",
+        "come",
+        "cor",
+        "cora",
+        "corda",
+        "dar",
+        "doa",
+        "doce",
+        "doer",
+        "dor",
+        "dorme",
+        "eco",
+        "ema",
+        "maco",
+        "mao",
+        "mar",
+        "medo",
+        "mercado",
+        "moa",
+        "moda",
+        "moeda",
+        "moer",
+        "mora",
+        "morde",
+        "oca",
+        "ora",
+        "ordem",
+        "rade",
+        "ramo",
+        "reco",
+        "rema",
+        "remo",
+        "roca",
+        "roda",
+        "roma"
+      ]
+    },
+    {
+      "letras": "montanha",
+      "rotulo": "montanha",
+      "palavras": [
+        "ama",
+        "ano",
+        "anta",
+        "ata",
+        "atoa",
+        "mana",
+        "manha",
+        "manho",
+        "mano",
+        "manta",
+        "mao",
+        "mata",
+        "mato",
+        "moa",
+        "montanha",
+        "nao",
+        "nata",
+        "nota",
+        "tamanho",
+        "tao",
+        "tom",
+        "tona"
+      ]
+    },
+    {
+      "letras": "morango",
+      "rotulo": "morango",
+      "palavras": [
+        "amor",
+        "ano",
+        "aro",
+        "grao",
+        "mago",
+        "magro",
+        "mano",
+        "mao",
+        "mar",
+        "moa",
+        "mono",
+        "moo",
+        "mora",
+        "morango",
+        "morno",
+        "namoro",
+        "nao",
+        "nora",
+        "ora",
+        "ramo",
+        "roma"
+      ]
+    },
+    {
+      "letras": "mostra",
+      "rotulo": "mostra",
+      "palavras": [
+        "amor",
+        "aro",
+        "mao",
+        "mar",
+        "mato",
+        "moa",
+        "mora",
+        "mostra",
+        "ora",
+        "ostra",
+        "ramo",
+        "raso",
+        "rato",
+        "roma",
+        "rosa",
+        "rota",
+        "soar",
+        "tao",
+        "tom",
+        "tora",
+        "tosa"
+      ]
+    },
+    {
+      "letras": "novidade",
+      "rotulo": "novidade",
+      "palavras": [
+        "ano",
+        "ave",
+        "dado",
+        "dedo",
+        "deia",
+        "dia",
+        "doa",
+        "dona",
+        "nao",
+        "nave",
+        "navio",
+        "noiva",
+        "nove",
+        "novidade",
+        "onda",
+        "onde",
+        "veado",
+        "vena",
+        "venda",
+        "via",
+        "vida",
+        "voa"
+      ]
+    },
+    {
+      "letras": "paisagem",
+      "rotulo": "paisagem",
+      "palavras": [
+        "ama",
+        "amiga",
+        "apega",
+        "asa",
+        "ema",
+        "gaia",
+        "gema",
+        "magia",
+        "maia",
+        "mapa",
+        "meia",
+        "meiga",
+        "mes",
+        "mesa",
+        "paga",
+        "pai",
+        "paisagem",
+        "pega",
+        "pesa",
+        "pia",
+        "pisa",
+        "saia",
+        "sei",
+        "sim"
+      ]
+    },
+    {
+      "letras": "porteira",
+      "rotulo": "porteira",
+      "palavras": [
+        "aro",
+        "iate",
+        "ira",
+        "ora",
+        "pai",
+        "pao",
+        "par",
+        "pare",
+        "parte",
+        "pato",
+        "peito",
+        "pera",
+        "pia",
+        "pira",
+        "pito",
+        "poa",
+        "poeira",
+        "poeta",
+        "pora",
+        "porta",
+        "porteira",
+        "pote",
+        "prato",
+        "preto",
+        "proa",
+        "raio",
+        "raro",
+        "rato",
+        "rei",
+        "reia",
+        "reta",
+        "reto",
+        "ria",
+        "rio",
+        "rir",
+        "rito",
+        "rota",
+        "tao",
+        "teia",
+        "terra",
+        "tia",
+        "tio",
+        "tipo",
+        "tira",
+        "tirar",
+        "tiro",
+        "topa",
+        "tora",
+        "torre",
+        "tripa",
+        "tropa"
+      ]
+    },
+    {
+      "letras": "prisao",
+      "rotulo": "prisao",
+      "palavras": [
+        "aro",
+        "ira",
+        "ora",
+        "pai",
+        "pao",
+        "par",
+        "pia",
+        "pira",
+        "pisa",
+        "piso",
+        "poa",
+        "pora",
+        "pos",
+        "prisao",
+        "proa",
+        "raio",
+        "raso",
+        "ria",
+        "rio",
+        "riso",
+        "rosa",
+        "sair",
+        "sapo",
+        "soar",
+        "sopa"
+      ]
+    },
+    {
+      "letras": "rapido",
+      "rotulo": "rapido",
+      "palavras": [
+        "aro",
+        "dar",
+        "dia",
+        "doa",
+        "dor",
+        "ira",
+        "ora",
+        "pai",
+        "pao",
+        "par",
+        "pia",
+        "pira",
+        "poa",
+        "poda",
+        "pora",
+        "proa",
+        "radio",
+        "raio",
+        "rapido",
+        "ria",
+        "rio",
+        "roda"
+      ]
+    },
+    {
+      "letras": "revista",
+      "rotulo": "revista",
+      "palavras": [
+        "ave",
+        "erva",
+        "esta",
+        "iate",
+        "ira",
+        "rei",
+        "reia",
+        "reta",
+        "revista",
+        "ria",
+        "sair",
+        "sei",
+        "seta",
+        "teia",
+        "tia",
+        "tias",
+        "tira",
+        "trave",
+        "tres",
+        "ver",
+        "vera",
+        "vestir",
+        "via",
+        "vira"
+      ]
+    },
+    {
+      "letras": "sanduiche",
+      "rotulo": "sanduiche",
+      "palavras": [
+        "cais",
+        "ceia",
+        "cena",
+        "ceu",
+        "ceua",
+        "cha",
+        "cheia",
+        "cisne",
+        "cua",
+        "cuia",
+        "cunha",
+        "deia",
+        "deus",
+        "dia",
+        "dica",
+        "dua",
+        "duas",
+        "duna",
+        "isca",
+        "nasce",
+        "nua",
+        "nuca",
+        "nus",
+        "sanduiche",
+        "saude",
+        "seca",
+        "seda",
+        "sei",
+        "sena",
+        "senha",
+        "sua",
+        "unha"
+      ]
+    },
+    {
+      "letras": "tambor",
+      "rotulo": "tambor",
+      "palavras": [
+        "amor",
+        "aro",
+        "bar",
+        "boa",
+        "bom",
+        "bota",
+        "mao",
+        "mar",
+        "mato",
+        "moa",
+        "mora",
+        "obra",
+        "ora",
+        "rabo",
+        "ramo",
+        "rato",
+        "roma",
+        "rota",
+        "tambor",
+        "tao",
+        "tom",
+        "tora",
+        "tromba"
+      ]
+    },
+    {
+      "letras": "teclado",
+      "rotulo": "teclado",
+      "palavras": [
+        "alto",
+        "cal",
+        "caldo",
+        "calo",
+        "cao",
+        "cedo",
+        "cela",
+        "cola",
+        "doa",
+        "doce",
+        "eco",
+        "ela",
+        "elo",
+        "leao",
+        "leoa",
+        "oca",
+        "taco",
+        "talco",
+        "talo",
+        "tao",
+        "teca",
+        "teclado",
+        "tela",
+        "toca",
+        "toda"
+      ]
+    },
+    {
+      "letras": "trabalho",
+      "rotulo": "trabalho",
+      "palavras": [
+        "aba",
+        "ala",
+        "alto",
+        "aro",
+        "ata",
+        "atoa",
+        "bala",
+        "bar",
+        "boa",
+        "bola",
+        "bolha",
+        "bota",
+        "hora",
+        "horta",
+        "lata",
+        "obra",
+        "ora",
+        "rabo",
+        "rala",
+        "rato",
+        "rola",
+        "rolha",
+        "rota",
+        "tala",
+        "talo",
+        "tao",
+        "tara",
+        "toalha",
+        "tora",
+        "trabalho"
+      ]
+    },
+    {
+      "letras": "triangulo",
+      "rotulo": "triangulo",
+      "palavras": [
+        "alto",
+        "aluno",
+        "anil",
+        "ano",
+        "aro",
+        "auto",
+        "galo",
+        "gato",
+        "gira",
+        "giro",
+        "gol",
+        "gola",
+        "gota",
+        "grao",
+        "grau",
+        "grilo",
+        "grito",
+        "gruta",
+        "guia",
+        "guri",
+        "igual",
+        "ioga",
+        "ira",
+        "lago",
+        "largo",
+        "latir",
+        "liga",
+        "ligar",
+        "lira",
+        "lona",
+        "lua",
+        "luar",
+        "lugar",
+        "luta",
+        "lutar",
+        "nao",
+        "nora",
+        "nota",
+        "nua",
+        "ora",
+        "raio",
+        "rato",
+        "ria",
+        "rio",
+        "rito",
+        "rola",
+        "rota",
+        "rua",
+        "ruga",
+        "talo",
+        "tao",
+        "tia",
+        "tina",
+        "tio",
+        "tira",
+        "tiro",
+        "toga",
+        "tona",
+        "tora",
+        "trago",
+        "triangulo",
+        "trigo",
+        "tua",
+        "tuna",
+        "uniao",
+        "unir",
+        "urna",
+        "urtiga"
+      ]
+    },
+    {
+      "letras": "vassoura",
+      "rotulo": "vassoura",
+      "palavras": [
+        "aro",
+        "asa",
+        "assa",
+        "avoa",
+        "ora",
+        "raso",
+        "rosa",
+        "rua",
+        "ruas",
+        "soar",
+        "sou",
+        "sua",
+        "suor",
+        "urso",
+        "usar",
+        "uva",
+        "vara",
+        "vaso",
+        "vassoura",
+        "voa",
+        "voar",
+        "vou"
+      ]
+    },
+    {
+      "letras": "vitoria",
+      "rotulo": "vitoria",
+      "palavras": [
+        "aro",
+        "ira",
+        "iria",
+        "ora",
+        "raio",
+        "rato",
+        "ria",
+        "rio",
+        "rito",
+        "rota",
+        "tao",
+        "tia",
+        "tio",
+        "tira",
+        "tiro",
+        "tora",
+        "vario",
+        "via",
+        "vira",
+        "vitoria",
+        "voa",
+        "voar",
+        "vota",
+        "votar"
+      ]
+    },
+    {
+      "letras": "volante",
+      "rotulo": "volante",
+      "palavras": [
+        "alto",
+        "anel",
+        "ano",
+        "ave",
+        "ela",
+        "elo",
+        "entao",
+        "lave",
+        "lavo",
+        "leao",
+        "lento",
+        "leoa",
+        "leva",
+        "levo",
+        "lona",
+        "nao",
+        "nave",
+        "nela",
+        "neta",
+        "neto",
+        "nota",
+        "nove",
+        "talo",
+        "tao",
+        "tela",
+        "tona",
+        "tonel",
+        "vale",
+        "vela",
+        "velo",
+        "vena",
+        "vento",
+        "voa",
+        "volante",
+        "volta",
+        "vota"
+      ]
+    }
+  ],
+  "startingWords": [
+    "bala",
+    "caca",
+    "cala",
+    "cama",
+    "cana",
+    "capa",
+    "cara",
+    "cela",
+    "faca",
+    "fala",
+    "gala",
+    "maca",
+    "mala",
+    "mela",
+    "pala",
+    "para",
+    "raca",
+    "rala",
+    "rela",
+    "rola",
+    "sela",
+    "tala",
+    "tora",
+    "vala"
+  ],
+  "graph": {
+    "aba": [
+      "ala",
+      "ama",
+      "asa",
+      "ata"
+    ],
+    "abaca": [
+      "abafa",
+      "abala",
+      "abana",
+      "ataca"
+    ],
+    "abafa": [
+      "abaca",
+      "abala",
+      "abana"
+    ],
+    "abala": [
+      "abaca",
+      "abafa",
+      "abana"
+    ],
+    "abana": [
+      "abaca",
+      "abafa",
+      "abala"
+    ],
+    "acao": [
+      "acho"
+    ],
+    "acha": [
+      "acho"
+    ],
+    "acho": [
+      "acao",
+      "acha",
+      "echo"
+    ],
+    "adaga": [
+      "adega",
+      "afaga",
+      "apaga"
+    ],
+    "adega": [
+      "adaga",
+      "apega"
+    ],
+    "afaga": [
+      "adaga",
+      "apaga"
+    ],
+    "afina": [
+      "afita"
+    ],
+    "afita": [
+      "afina",
+      "agita",
+      "apita"
+    ],
+    "agita": [
+      "afita",
+      "apita"
+    ],
+    "agora": [
+      "amora"
+    ],
+    "aguda": [
+      "ajuda"
+    ],
+    "ajuda": [
+      "aguda"
+    ],
+    "ala": [
+      "aba",
+      "ama",
+      "asa",
+      "ata",
+      "ela"
+    ],
+    "alada": [
+      "alado",
+      "alama",
+      "amada"
+    ],
+    "alado": [
+      "alada",
+      "amado"
+    ],
+    "alama": [
+      "alada"
+    ],
+    "alfa": [
+      "alga",
+      "alma"
+    ],
+    "alga": [
+      "alfa",
+      "alma"
+    ],
+    "alma": [
+      "alfa",
+      "alga"
+    ],
+    "alto": [
+      "auto"
+    ],
+    "ama": [
+      "aba",
+      "ala",
+      "asa",
+      "ata",
+      "ema"
+    ],
+    "amada": [
+      "alada",
+      "amado",
+      "amara"
+    ],
+    "amado": [
+      "alado",
+      "amada"
+    ],
+    "amar": [
+      "amor",
+      "arar"
+    ],
+    "amara": [
+      "amada",
+      "amora",
+      "apara",
+      "arara"
+    ],
+    "amiga": [
+      "amigo"
+    ],
+    "amigo": [
+      "amiga"
+    ],
+    "amor": [
+      "amar"
+    ],
+    "amora": [
+      "agora",
+      "amara"
+    ],
+    "ampla": [
+      "amplo"
+    ],
+    "amplo": [
+      "ampla"
+    ],
+    "anel": [
+      "anil"
+    ],
+    "anil": [
+      "anel"
+    ],
+    "anja": [
+      "anjo",
+      "anta"
+    ],
+    "anjo": [
+      "anja"
+    ],
+    "ano": [
+      "aro"
+    ],
+    "anta": [
+      "anja"
+    ],
+    "apaga": [
+      "adaga",
+      "afaga",
+      "apara",
+      "apega"
+    ],
+    "apara": [
+      "amara",
+      "apaga",
+      "arara"
+    ],
+    "apega": [
+      "adega",
+      "apaga"
+    ],
+    "apita": [
+      "afita",
+      "agita"
+    ],
+    "aquela": [
+      "aquele"
+    ],
+    "aquele": [
+      "aquela"
+    ],
+    "ar": [
+      "as"
+    ],
+    "arar": [
+      "amar"
+    ],
+    "arara": [
+      "amara",
+      "apara"
+    ],
+    "areia": [
+      "arena",
+      "aveia"
+    ],
+    "arena": [
+      "areia"
+    ],
+    "aro": [
+      "ano"
+    ],
+    "as": [
+      "ar",
+      "os"
+    ],
+    "asa": [
+      "aba",
+      "ala",
+      "ama",
+      "ata"
+    ],
+    "ata": [
+      "aba",
+      "ala",
+      "ama",
+      "asa"
+    ],
+    "ataca": [
+      "abaca"
+    ],
+    "atoa": [
+      "avoa"
+    ],
+    "aula": [
+      "mula",
+      "pula"
+    ],
+    "auto": [
+      "alto"
+    ],
+    "aveia": [
+      "areia"
+    ],
+    "aviao": [
+      "aviso"
+    ],
+    "avisa": [
+      "aviso"
+    ],
+    "aviso": [
+      "aviao",
+      "avisa"
+    ],
+    "avoa": [
+      "atoa"
+    ],
+    "azeda": [
+      "azedo"
+    ],
+    "azedo": [
+      "azeda"
+    ],
+    "baba": [
+      "bala",
+      "bana"
+    ],
+    "babar": [
+      "gabar"
+    ],
+    "bacia": [
+      "macia"
+    ],
+    "baila": [
+      "baile",
+      "baixa"
+    ],
+    "baile": [
+      "baila"
+    ],
+    "baixa": [
+      "baila",
+      "baixo",
+      "caixa",
+      "faixa"
+    ],
+    "baixo": [
+      "baixa"
+    ],
+    "bala": [
+      "baba",
+      "bana",
+      "bela",
+      "bola",
+      "cala",
+      "fala",
+      "gala",
+      "mala",
+      "pala",
+      "rala",
+      "sala",
+      "tala",
+      "vala"
+    ],
+    "bamba": [
+      "barba",
+      "bomba"
+    ],
+    "bana": [
+      "baba",
+      "bala",
+      "bano",
+      "cana",
+      "gana",
+      "mana"
+    ],
+    "banca": [
+      "banco",
+      "banda",
+      "banha",
+      "barca",
+      "benca",
+      "danca",
+      "lanca",
+      "manca"
+    ],
+    "banco": [
+      "banca",
+      "bando",
+      "banho",
+      "barco"
+    ],
+    "banda": [
+      "banca",
+      "bando",
+      "banha",
+      "manda"
+    ],
+    "bando": [
+      "banco",
+      "banda",
+      "banho"
+    ],
+    "banha": [
+      "banca",
+      "banda",
+      "banho",
+      "manha"
+    ],
+    "banho": [
+      "banco",
+      "bando",
+      "banha",
+      "manho"
+    ],
+    "bano": [
+      "bana",
+      "mano",
+      "pano"
+    ],
+    "bar": [
+      "dar",
+      "mar",
+      "par"
+    ],
+    "barba": [
+      "bamba",
+      "barca",
+      "barra"
+    ],
+    "barca": [
+      "banca",
+      "barba",
+      "barco",
+      "barra",
+      "garca",
+      "marca"
+    ],
+    "barco": [
+      "banco",
+      "barca"
+    ],
+    "barra": [
+      "barba",
+      "barca",
+      "jarra"
+    ],
+    "basta": [
+      "besta",
+      "casta",
+      "pasta"
+    ],
+    "bate": [
+      "bote",
+      "iate"
+    ],
+    "bea": [
+      "bia",
+      "boa"
+    ],
+    "beira": [
+      "feira"
+    ],
+    "bela": [
+      "bala",
+      "belo",
+      "beta",
+      "bola",
+      "cela",
+      "gela",
+      "mela",
+      "nela",
+      "rela",
+      "sela",
+      "tela",
+      "vela"
+    ],
+    "belo": [
+      "bela",
+      "bolo",
+      "gelo",
+      "selo",
+      "velo"
+    ],
+    "benca": [
+      "banca",
+      "penca"
+    ],
+    "besta": [
+      "basta",
+      "cesta",
+      "festa"
+    ],
+    "beta": [
+      "bela",
+      "bita",
+      "bota",
+      "meta",
+      "neta",
+      "reta",
+      "seta"
+    ],
+    "bia": [
+      "bea",
+      "boa",
+      "dia",
+      "jia",
+      "pia",
+      "ria",
+      "tia",
+      "via"
+    ],
+    "bica": [
+      "bico",
+      "bita",
+      "boca",
+      "dica",
+      "fica",
+      "mica",
+      "pica",
+      "rica"
+    ],
+    "bico": [
+      "bica",
+      "mico",
+      "pico",
+      "rico"
+    ],
+    "bingo": [
+      "pingo"
+    ],
+    "bita": [
+      "beta",
+      "bica",
+      "bota",
+      "dita",
+      "fita"
+    ],
+    "bloco": [
+      "floco"
+    ],
+    "boa": [
+      "bea",
+      "bia",
+      "boi",
+      "bom",
+      "doa",
+      "moa",
+      "poa",
+      "voa"
+    ],
+    "bobo": [
+      "bolo",
+      "lobo"
+    ],
+    "boca": [
+      "bica",
+      "bola",
+      "bota",
+      "foca",
+      "roca",
+      "toca"
+    ],
+    "bode": [
+      "bote"
+    ],
+    "boi": [
+      "boa",
+      "bom"
+    ],
+    "bola": [
+      "bala",
+      "bela",
+      "boca",
+      "bolo",
+      "bota",
+      "cola",
+      "gola",
+      "mola",
+      "rola",
+      "sola"
+    ],
+    "bolha": [
+      "folha",
+      "rolha"
+    ],
+    "bolo": [
+      "belo",
+      "bobo",
+      "bola",
+      "colo",
+      "rolo"
+    ],
+    "bom": [
+      "boa",
+      "boi",
+      "tom"
+    ],
+    "bomba": [
+      "bamba"
+    ],
+    "boneca": [
+      "boneco"
+    ],
+    "boneco": [
+      "boneca"
+    ],
+    "borda": [
+      "boroa",
+      "corda"
+    ],
+    "boroa": [
+      "borda",
+      "coroa"
+    ],
+    "bota": [
+      "beta",
+      "bita",
+      "boca",
+      "bola",
+      "bote",
+      "gota",
+      "nota",
+      "rota",
+      "vota"
+    ],
+    "bote": [
+      "bate",
+      "bode",
+      "bota",
+      "pote"
+    ],
+    "braco": [
+      "bravo",
+      "fraco"
+    ],
+    "brasa": [
+      "brisa"
+    ],
+    "bravo": [
+      "braco"
+    ],
+    "breve": [
+      "greve"
+    ],
+    "brisa": [
+      "brasa",
+      "brita"
+    ],
+    "brita": [
+      "brisa"
+    ],
+    "broca": [
+      "troca"
+    ],
+    "bruxa": [
+      "bruxo"
+    ],
+    "bruxo": [
+      "bruxa"
+    ],
+    "cabe": [
+      "cabo",
+      "cafe"
+    ],
+    "caber": [
+      "saber"
+    ],
+    "cabo": [
+      "cabe",
+      "calo",
+      "caro",
+      "caso",
+      "cubo",
+      "nabo",
+      "rabo"
+    ],
+    "cabra": [
+      "cobra"
+    ],
+    "caca": [
+      "cada",
+      "caga",
+      "cala",
+      "cama",
+      "cana",
+      "capa",
+      "cara",
+      "casa",
+      "cava",
+      "faca",
+      "jaca",
+      "maca",
+      "raca",
+      "saca",
+      "taca",
+      "vaca"
+    ],
+    "cacao": [
+      "cacho",
+      "cacto"
+    ],
+    "cacho": [
+      "cacao",
+      "cacto",
+      "tacho"
+    ],
+    "cacto": [
+      "cacao",
+      "cacho",
+      "canto"
+    ],
+    "cada": [
+      "caca",
+      "caga",
+      "cala",
+      "cama",
+      "cana",
+      "capa",
+      "cara",
+      "casa",
+      "cava",
+      "fada",
+      "lada",
+      "nada"
+    ],
+    "cadeia": [
+      "cadela"
+    ],
+    "cadela": [
+      "cadeia",
+      "canela"
+    ],
+    "cafe": [
+      "cabe"
+    ],
+    "caga": [
+      "caca",
+      "cada",
+      "cala",
+      "cama",
+      "cana",
+      "capa",
+      "cara",
+      "casa",
+      "cava",
+      "paga",
+      "vaga"
+    ],
+    "cair": [
+      "cais",
+      "sair"
+    ],
+    "cais": [
+      "cair"
+    ],
+    "caixa": [
+      "baixa",
+      "faixa"
+    ],
+    "cal": [
+      "cao",
+      "mal",
+      "sal"
+    ],
+    "cala": [
+      "bala",
+      "caca",
+      "cada",
+      "caga",
+      "calo",
+      "cama",
+      "cana",
+      "capa",
+      "cara",
+      "casa",
+      "cava",
+      "cela",
+      "cola",
+      "fala",
+      "gala",
+      "mala",
+      "pala",
+      "rala",
+      "sala",
+      "tala",
+      "vala"
+    ],
+    "calar": [
+      "calor",
+      "catar",
+      "cavar",
+      "colar",
+      "falar",
+      "ralar"
+    ],
+    "caldo": [
+      "calmo"
+    ],
+    "calma": [
+      "calmo",
+      "palma"
+    ],
+    "calmo": [
+      "caldo",
+      "calma"
+    ],
+    "calo": [
+      "cabo",
+      "cala",
+      "caro",
+      "caso",
+      "colo",
+      "galo",
+      "talo"
+    ],
+    "calor": [
+      "calar",
+      "calos",
+      "valor"
+    ],
+    "calos": [
+      "calor"
+    ],
+    "cama": [
+      "caca",
+      "cada",
+      "caga",
+      "cala",
+      "cana",
+      "capa",
+      "cara",
+      "casa",
+      "cava",
+      "cima",
+      "dama",
+      "fama",
+      "lama",
+      "rama"
+    ],
+    "cana": [
+      "bana",
+      "caca",
+      "cada",
+      "caga",
+      "cala",
+      "cama",
+      "capa",
+      "cara",
+      "casa",
+      "cava",
+      "cena",
+      "gana",
+      "mana"
+    ],
+    "canela": [
+      "cadela",
+      "caneta",
+      "janela",
+      "panela"
+    ],
+    "caneta": [
+      "canela"
+    ],
+    "canga": [
+      "cansa",
+      "canta",
+      "carga",
+      "manga"
+    ],
+    "cansa": [
+      "canga",
+      "canta"
+    ],
+    "canta": [
+      "canga",
+      "cansa",
+      "canto",
+      "carta",
+      "casta",
+      "cinta",
+      "conta",
+      "manta"
+    ],
+    "canto": [
+      "cacto",
+      "canta",
+      "cinto",
+      "conto",
+      "santo"
+    ],
+    "cao": [
+      "cal",
+      "mao",
+      "nao",
+      "pao",
+      "tao"
+    ],
+    "capa": [
+      "caca",
+      "cada",
+      "caga",
+      "cala",
+      "cama",
+      "cana",
+      "cara",
+      "casa",
+      "cava",
+      "copa",
+      "mapa",
+      "papa",
+      "rapa",
+      "tapa"
+    ],
+    "cara": [
+      "caca",
+      "cada",
+      "caga",
+      "cala",
+      "cama",
+      "cana",
+      "capa",
+      "caro",
+      "casa",
+      "cava",
+      "cora",
+      "cura",
+      "para",
+      "rara",
+      "tara",
+      "vara"
+    ],
+    "carga": [
+      "canga",
+      "carta"
+    ],
+    "caro": [
+      "cabo",
+      "calo",
+      "cara",
+      "caso",
+      "raro"
+    ],
+    "carro": [
+      "jarro"
+    ],
+    "carta": [
+      "canta",
+      "carga",
+      "casta"
+    ],
+    "casa": [
+      "caca",
+      "cada",
+      "caga",
+      "cala",
+      "cama",
+      "cana",
+      "capa",
+      "cara",
+      "caso",
+      "cava"
+    ],
+    "casca": [
+      "casco",
+      "casta",
+      "lasca"
+    ],
+    "casco": [
+      "casca"
+    ],
+    "caso": [
+      "cabo",
+      "calo",
+      "caro",
+      "casa",
+      "raso",
+      "vaso"
+    ],
+    "casta": [
+      "basta",
+      "canta",
+      "carta",
+      "casca",
+      "cesta",
+      "costa",
+      "custa",
+      "pasta"
+    ],
+    "catar": [
+      "calar",
+      "cavar"
+    ],
+    "cava": [
+      "caca",
+      "cada",
+      "caga",
+      "cala",
+      "cama",
+      "cana",
+      "capa",
+      "cara",
+      "casa",
+      "cova",
+      "fava",
+      "pava"
+    ],
+    "cavar": [
+      "calar",
+      "catar",
+      "lavar"
+    ],
+    "cedo": [
+      "cego",
+      "dedo",
+      "medo"
+    ],
+    "cegar": [
+      "pegar",
+      "regar"
+    ],
+    "cego": [
+      "cedo",
+      "rego"
+    ],
+    "ceia": [
+      "cela",
+      "cena",
+      "ceua",
+      "cria",
+      "cuia",
+      "deia",
+      "feia",
+      "meia",
+      "reia",
+      "teia"
+    ],
+    "cela": [
+      "bela",
+      "cala",
+      "ceia",
+      "cena",
+      "ceua",
+      "cola",
+      "gela",
+      "mela",
+      "nela",
+      "rela",
+      "sela",
+      "tela",
+      "vela"
+    ],
+    "cem": [
+      "ceu",
+      "tem"
+    ],
+    "cena": [
+      "cana",
+      "ceia",
+      "cela",
+      "ceua",
+      "pena",
+      "sena",
+      "vena"
+    ],
+    "centro": [
+      "dentro"
+    ],
+    "certo": [
+      "cesto",
+      "curto"
+    ],
+    "cesta": [
+      "besta",
+      "casta",
+      "cesto",
+      "costa",
+      "custa",
+      "festa"
+    ],
+    "cesto": [
+      "certo",
+      "cesta"
+    ],
+    "ceu": [
+      "cem",
+      "cru",
+      "meu",
+      "teu"
+    ],
+    "ceua": [
+      "ceia",
+      "cela",
+      "cena",
+      "crua"
+    ],
+    "cha": [
+      "cua"
+    ],
+    "cheia": [
+      "cheio"
+    ],
+    "cheio": [
+      "cheia"
+    ],
+    "ci": [
+      "fi",
+      "li"
+    ],
+    "cima": [
+      "cama",
+      "lima",
+      "rima"
+    ],
+    "cinco": [
+      "cinto",
+      "circo",
+      "zinco"
+    ],
+    "cinta": [
+      "canta",
+      "cinto",
+      "cinza",
+      "conta",
+      "pinta",
+      "tinta"
+    ],
+    "cinto": [
+      "canto",
+      "cinco",
+      "cinta",
+      "conto",
+      "pinto"
+    ],
+    "cinza": [
+      "cinta"
+    ],
+    "circo": [
+      "cinco"
+    ],
+    "clara": [
+      "claro"
+    ],
+    "claro": [
+      "clara"
+    ],
+    "cobra": [
+      "cabra",
+      "cobre",
+      "dobra",
+      "sobra"
+    ],
+    "cobre": [
+      "cobra",
+      "cofre",
+      "corre",
+      "nobre",
+      "pobre"
+    ],
+    "coco": [
+      "colo",
+      "como",
+      "copo",
+      "poco",
+      "toco"
+    ],
+    "coelho": [
+      "joelho"
+    ],
+    "cofre": [
+      "cobre",
+      "corre"
+    ],
+    "cola": [
+      "bola",
+      "cala",
+      "cela",
+      "colo",
+      "copa",
+      "cora",
+      "cova",
+      "coxa",
+      "gola",
+      "mola",
+      "rola",
+      "sola"
+    ],
+    "colar": [
+      "calar"
+    ],
+    "colo": [
+      "bolo",
+      "calo",
+      "coco",
+      "cola",
+      "como",
+      "copo",
+      "rolo"
+    ],
+    "come": [
+      "como",
+      "cume",
+      "fome",
+      "nome"
+    ],
+    "como": [
+      "coco",
+      "colo",
+      "come",
+      "copo",
+      "pomo"
+    ],
+    "conta": [
+      "canta",
+      "cinta",
+      "conto",
+      "costa"
+    ],
+    "conto": [
+      "canto",
+      "cinto",
+      "conta",
+      "ponto"
+    ],
+    "copa": [
+      "capa",
+      "cola",
+      "copo",
+      "cora",
+      "cova",
+      "coxa",
+      "popa",
+      "sopa",
+      "topa"
+    ],
+    "copo": [
+      "coco",
+      "colo",
+      "como",
+      "copa",
+      "topo"
+    ],
+    "cor": [
+      "dor"
+    ],
+    "cora": [
+      "cara",
+      "cola",
+      "copa",
+      "cova",
+      "coxa",
+      "cura",
+      "fora",
+      "hora",
+      "mora",
+      "nora",
+      "pora",
+      "tora"
+    ],
+    "corda": [
+      "borda",
+      "coroa"
+    ],
+    "coroa": [
+      "boroa",
+      "corda"
+    ],
+    "corre": [
+      "cobre",
+      "cofre",
+      "corte",
+      "torre"
+    ],
+    "corte": [
+      "corre",
+      "forte",
+      "norte",
+      "sorte"
+    ],
+    "costa": [
+      "casta",
+      "cesta",
+      "conta",
+      "custa",
+      "gosta"
+    ],
+    "cova": [
+      "cava",
+      "cola",
+      "copa",
+      "cora",
+      "coxa"
+    ],
+    "coxa": [
+      "cola",
+      "copa",
+      "cora",
+      "cova",
+      "roxa"
+    ],
+    "crente": [
+      "frente"
+    ],
+    "cria": [
+      "ceia",
+      "crua",
+      "cuia",
+      "iria"
+    ],
+    "cru": [
+      "ceu"
+    ],
+    "crua": [
+      "ceua",
+      "cria",
+      "crue"
+    ],
+    "crue": [
+      "crua"
+    ],
+    "cua": [
+      "cha",
+      "dua",
+      "lua",
+      "nua",
+      "pua",
+      "rua",
+      "sua",
+      "tua"
+    ],
+    "cuba": [
+      "cubo",
+      "cuia",
+      "cura",
+      "fuba",
+      "juba",
+      "tuba"
+    ],
+    "cubo": [
+      "cabo",
+      "cuba",
+      "tubo"
+    ],
+    "cuia": [
+      "ceia",
+      "cria",
+      "cuba",
+      "cura",
+      "guia"
+    ],
+    "cume": [
+      "come"
+    ],
+    "cura": [
+      "cara",
+      "cora",
+      "cuba",
+      "cuia",
+      "pura"
+    ],
+    "curto": [
+      "certo"
+    ],
+    "custa": [
+      "casta",
+      "cesta",
+      "costa"
+    ],
+    "dado": [
+      "dedo",
+      "gado"
+    ],
+    "dama": [
+      "cama",
+      "data",
+      "fama",
+      "lama",
+      "rama"
+    ],
+    "danca": [
+      "banca",
+      "lanca",
+      "manca"
+    ],
+    "dar": [
+      "bar",
+      "dor",
+      "mar",
+      "par"
+    ],
+    "data": [
+      "dama",
+      "dita",
+      "lata",
+      "mata",
+      "nata",
+      "pata"
+    ],
+    "de": [
+      "do",
+      "fe",
+      "le",
+      "me",
+      "pe",
+      "re",
+      "se",
+      "te"
+    ],
+    "dede": [
+      "dedo",
+      "pede",
+      "rede",
+      "sede"
+    ],
+    "dedo": [
+      "cedo",
+      "dado",
+      "dede",
+      "medo"
+    ],
+    "deia": [
+      "ceia",
+      "feia",
+      "meia",
+      "reia",
+      "teia"
+    ],
+    "deita": [
+      "deixa"
+    ],
+    "deixa": [
+      "deita"
+    ],
+    "dente": [
+      "gente",
+      "lente",
+      "pente",
+      "rente"
+    ],
+    "dentro": [
+      "centro"
+    ],
+    "dia": [
+      "bia",
+      "doa",
+      "dua",
+      "jia",
+      "pia",
+      "ria",
+      "tia",
+      "via"
+    ],
+    "dica": [
+      "bica",
+      "dita",
+      "fica",
+      "mica",
+      "pica",
+      "rica"
+    ],
+    "disco": [
+      "risco"
+    ],
+    "dita": [
+      "bita",
+      "data",
+      "dica",
+      "dito",
+      "fita"
+    ],
+    "dito": [
+      "dita",
+      "oito",
+      "pito",
+      "rito"
+    ],
+    "do": [
+      "de",
+      "lo",
+      "no",
+      "so"
+    ],
+    "doa": [
+      "boa",
+      "dia",
+      "dor",
+      "dua",
+      "moa",
+      "poa",
+      "voa"
+    ],
+    "doado": [
+      "doido"
+    ],
+    "dobra": [
+      "cobra",
+      "sobra"
+    ],
+    "doce": [
+      "dose",
+      "doze",
+      "voce"
+    ],
+    "doer": [
+      "moer"
+    ],
+    "doido": [
+      "doado"
+    ],
+    "dona": [
+      "dono",
+      "duna",
+      "lona",
+      "tona",
+      "zona"
+    ],
+    "dono": [
+      "dona",
+      "mono",
+      "sono",
+      "tono"
+    ],
+    "dor": [
+      "cor",
+      "dar",
+      "doa"
+    ],
+    "dose": [
+      "doce",
+      "doze",
+      "pose"
+    ],
+    "doze": [
+      "doce",
+      "dose"
+    ],
+    "dua": [
+      "cua",
+      "dia",
+      "doa",
+      "lua",
+      "nua",
+      "pua",
+      "rua",
+      "sua",
+      "tua"
+    ],
+    "duas": [
+      "ruas"
+    ],
+    "duna": [
+      "dona",
+      "tuna"
+    ],
+    "duro": [
+      "furo",
+      "juro",
+      "muro",
+      "ouro",
+      "puro"
+    ],
+    "echo": [
+      "acho"
+    ],
+    "eco": [
+      "elo"
+    ],
+    "eixo": [
+      "lixo"
+    ],
+    "ela": [
+      "ala",
+      "ele",
+      "elo",
+      "ema"
+    ],
+    "elas": [
+      "eles"
+    ],
+    "ele": [
+      "ela",
+      "elo"
+    ],
+    "eles": [
+      "elas"
+    ],
+    "elo": [
+      "eco",
+      "ela",
+      "ele"
+    ],
+    "ema": [
+      "ama",
+      "ela"
+    ],
+    "entra": [
+      "extra"
+    ],
+    "escada": [
+      "espada"
+    ],
+    "escola": [
+      "escova"
+    ],
+    "escova": [
+      "escola"
+    ],
+    "espada": [
+      "escada"
+    ],
+    "esposa": [
+      "esposo"
+    ],
+    "esposo": [
+      "esposa"
+    ],
+    "esta": [
+      "este"
+    ],
+    "este": [
+      "esta"
+    ],
+    "eu": [
+      "lu"
+    ],
+    "extra": [
+      "entra"
+    ],
+    "faca": [
+      "caca",
+      "fada",
+      "fala",
+      "fama",
+      "fava",
+      "fica",
+      "foca",
+      "jaca",
+      "maca",
+      "raca",
+      "saca",
+      "taca",
+      "vaca"
+    ],
+    "fada": [
+      "cada",
+      "faca",
+      "fala",
+      "fama",
+      "fava",
+      "lada",
+      "nada"
+    ],
+    "faixa": [
+      "baixa",
+      "caixa"
+    ],
+    "fala": [
+      "bala",
+      "cala",
+      "faca",
+      "fada",
+      "fama",
+      "fava",
+      "fila",
+      "gala",
+      "mala",
+      "pala",
+      "rala",
+      "sala",
+      "tala",
+      "vala"
+    ],
+    "falar": [
+      "calar",
+      "ralar"
+    ],
+    "falha": [
+      "filha",
+      "folha",
+      "malha",
+      "palha"
+    ],
+    "fama": [
+      "cama",
+      "dama",
+      "faca",
+      "fada",
+      "fala",
+      "fava",
+      "lama",
+      "rama"
+    ],
+    "farda": [
+      "sarda"
+    ],
+    "fato": [
+      "foto",
+      "gato",
+      "jato",
+      "mato",
+      "pato",
+      "rato",
+      "tato"
+    ],
+    "fava": [
+      "cava",
+      "faca",
+      "fada",
+      "fala",
+      "fama",
+      "pava"
+    ],
+    "faz": [
+      "paz"
+    ],
+    "fe": [
+      "de",
+      "fi",
+      "le",
+      "me",
+      "pe",
+      "re",
+      "se",
+      "te"
+    ],
+    "feia": [
+      "ceia",
+      "deia",
+      "feio",
+      "meia",
+      "reia",
+      "teia"
+    ],
+    "feio": [
+      "feia",
+      "frio",
+      "meio"
+    ],
+    "feira": [
+      "beira"
+    ],
+    "feixe": [
+      "peixe"
+    ],
+    "feltro": [
+      "filtro"
+    ],
+    "festa": [
+      "besta",
+      "cesta"
+    ],
+    "fi": [
+      "ci",
+      "fe",
+      "li"
+    ],
+    "fica": [
+      "bica",
+      "dica",
+      "faca",
+      "fila",
+      "fita",
+      "foca",
+      "mica",
+      "pica",
+      "rica"
+    ],
+    "ficar": [
+      "fixar",
+      "picar"
+    ],
+    "figo": [
+      "fino",
+      "fogo"
+    ],
+    "fila": [
+      "fala",
+      "fica",
+      "fita",
+      "mila",
+      "vila"
+    ],
+    "filha": [
+      "falha",
+      "filho",
+      "folha",
+      "pilha"
+    ],
+    "filho": [
+      "filha",
+      "milho"
+    ],
+    "filtro": [
+      "feltro"
+    ],
+    "fim": [
+      "fio",
+      "mim",
+      "rim",
+      "sim",
+      "vim"
+    ],
+    "fino": [
+      "figo",
+      "nino",
+      "pino",
+      "sino"
+    ],
+    "fio": [
+      "fim",
+      "rio",
+      "tio"
+    ],
+    "fita": [
+      "bita",
+      "dita",
+      "fica",
+      "fila"
+    ],
+    "fixar": [
+      "ficar"
+    ],
+    "floco": [
+      "bloco"
+    ],
+    "foca": [
+      "boca",
+      "faca",
+      "fica",
+      "fora",
+      "roca",
+      "toca"
+    ],
+    "fofo": [
+      "fogo",
+      "foto",
+      "mofo"
+    ],
+    "fogo": [
+      "figo",
+      "fofo",
+      "foto",
+      "jogo",
+      "logo"
+    ],
+    "folga": [
+      "folha"
+    ],
+    "folha": [
+      "bolha",
+      "falha",
+      "filha",
+      "folga",
+      "rolha"
+    ],
+    "fome": [
+      "come",
+      "fone",
+      "nome"
+    ],
+    "fone": [
+      "fome"
+    ],
+    "fonte": [
+      "forte",
+      "monte",
+      "ponte"
+    ],
+    "fora": [
+      "cora",
+      "foca",
+      "hora",
+      "mora",
+      "nora",
+      "pora",
+      "tora"
+    ],
+    "forca": [
+      "forma",
+      "porca"
+    ],
+    "forma": [
+      "forca"
+    ],
+    "forno": [
+      "morno"
+    ],
+    "forte": [
+      "corte",
+      "fonte",
+      "norte",
+      "sorte"
+    ],
+    "foto": [
+      "fato",
+      "fofo",
+      "fogo",
+      "moto",
+      "voto"
+    ],
+    "fraco": [
+      "braco"
+    ],
+    "frente": [
+      "crente"
+    ],
+    "frio": [
+      "feio"
+    ],
+    "frito": [
+      "grito"
+    ],
+    "fruta": [
+      "gruta"
+    ],
+    "fuba": [
+      "cuba",
+      "fuga",
+      "juba",
+      "tuba"
+    ],
+    "fuga": [
+      "fuba",
+      "ruga"
+    ],
+    "furar": [
+      "jurar"
+    ],
+    "furo": [
+      "duro",
+      "juro",
+      "muro",
+      "ouro",
+      "puro"
+    ],
+    "gabar": [
+      "babar"
+    ],
+    "gado": [
+      "dado",
+      "galo",
+      "gato"
+    ],
+    "gaia": [
+      "gala",
+      "gana",
+      "guia",
+      "maia",
+      "raia",
+      "saia"
+    ],
+    "gala": [
+      "bala",
+      "cala",
+      "fala",
+      "gaia",
+      "galo",
+      "gana",
+      "gela",
+      "gola",
+      "mala",
+      "pala",
+      "rala",
+      "sala",
+      "tala",
+      "vala"
+    ],
+    "galo": [
+      "calo",
+      "gado",
+      "gala",
+      "gato",
+      "gelo",
+      "talo"
+    ],
+    "gana": [
+      "bana",
+      "cana",
+      "gaia",
+      "gala",
+      "mana"
+    ],
+    "ganso": [
+      "manso"
+    ],
+    "garca": [
+      "barca",
+      "marca"
+    ],
+    "garota": [
+      "garoto"
+    ],
+    "garoto": [
+      "garota"
+    ],
+    "gasto": [
+      "gosto"
+    ],
+    "gato": [
+      "fato",
+      "gado",
+      "galo",
+      "jato",
+      "mato",
+      "pato",
+      "rato",
+      "tato"
+    ],
+    "gela": [
+      "bela",
+      "cela",
+      "gala",
+      "gelo",
+      "gema",
+      "gola",
+      "mela",
+      "nela",
+      "rela",
+      "sela",
+      "tela",
+      "vela"
+    ],
+    "gelo": [
+      "belo",
+      "galo",
+      "gela",
+      "selo",
+      "velo"
+    ],
+    "gema": [
+      "gela",
+      "lema",
+      "rema",
+      "tema"
+    ],
+    "gente": [
+      "dente",
+      "lente",
+      "pente",
+      "rente"
+    ],
+    "gira": [
+      "giro",
+      "lira",
+      "mira",
+      "pira",
+      "tira",
+      "vira"
+    ],
+    "girar": [
+      "mirar",
+      "tirar",
+      "virar"
+    ],
+    "giro": [
+      "gira",
+      "tiro"
+    ],
+    "gol": [
+      "sol"
+    ],
+    "gola": [
+      "bola",
+      "cola",
+      "gala",
+      "gela",
+      "gole",
+      "gota",
+      "mola",
+      "rola",
+      "sola"
+    ],
+    "gole": [
+      "gola",
+      "mole",
+      "pole"
+    ],
+    "gordo": [
+      "gorro",
+      "tordo"
+    ],
+    "gorro": [
+      "gordo",
+      "morro"
+    ],
+    "gosta": [
+      "costa",
+      "gosto"
+    ],
+    "gosto": [
+      "gasto",
+      "gosta",
+      "rosto"
+    ],
+    "gota": [
+      "bota",
+      "gola",
+      "nota",
+      "rota",
+      "vota"
+    ],
+    "graca": [
+      "grama",
+      "grana",
+      "graxa",
+      "praca",
+      "traca"
+    ],
+    "grade": [
+      "grave",
+      "grude"
+    ],
+    "grama": [
+      "graca",
+      "grana",
+      "graxa"
+    ],
+    "grana": [
+      "graca",
+      "grama",
+      "graxa"
+    ],
+    "grao": [
+      "grau"
+    ],
+    "grau": [
+      "grao"
+    ],
+    "grave": [
+      "grade",
+      "greve",
+      "trave"
+    ],
+    "graxa": [
+      "graca",
+      "grama",
+      "grana"
+    ],
+    "greve": [
+      "breve",
+      "grave"
+    ],
+    "grilo": [
+      "grito"
+    ],
+    "grito": [
+      "frito",
+      "grilo"
+    ],
+    "grude": [
+      "grade"
+    ],
+    "gruta": [
+      "fruta"
+    ],
+    "guia": [
+      "cuia",
+      "gaia"
+    ],
+    "hora": [
+      "cora",
+      "fora",
+      "mora",
+      "nora",
+      "pora",
+      "tora"
+    ],
+    "horta": [
+      "porta",
+      "torta"
+    ],
+    "iate": [
+      "bate"
+    ],
+    "ioga": [
+      "joga",
+      "toga"
+    ],
+    "ira": [
+      "ora"
+    ],
+    "iria": [
+      "cria",
+      "irma"
+    ],
+    "irma": [
+      "iria"
+    ],
+    "jaca": [
+      "caca",
+      "faca",
+      "jeca",
+      "maca",
+      "raca",
+      "saca",
+      "taca",
+      "vaca"
+    ],
+    "janela": [
+      "canela",
+      "panela"
+    ],
+    "jarra": [
+      "barra",
+      "jarro"
+    ],
+    "jarro": [
+      "carro",
+      "jarra"
+    ],
+    "jato": [
+      "fato",
+      "gato",
+      "mato",
+      "pato",
+      "rato",
+      "tato"
+    ],
+    "jeca": [
+      "jaca",
+      "peca",
+      "seca",
+      "teca"
+    ],
+    "jeito": [
+      "peito"
+    ],
+    "jia": [
+      "bia",
+      "dia",
+      "pia",
+      "ria",
+      "tia",
+      "via"
+    ],
+    "joelho": [
+      "coelho"
+    ],
+    "joga": [
+      "ioga",
+      "jogo",
+      "joia",
+      "toga"
+    ],
+    "jogo": [
+      "fogo",
+      "joga",
+      "logo"
+    ],
+    "joia": [
+      "joga"
+    ],
+    "juba": [
+      "cuba",
+      "fuba",
+      "tuba"
+    ],
+    "junta": [
+      "junto"
+    ],
+    "junto": [
+      "junta",
+      "justo"
+    ],
+    "jurar": [
+      "furar"
+    ],
+    "juro": [
+      "duro",
+      "furo",
+      "muro",
+      "ouro",
+      "puro"
+    ],
+    "justo": [
+      "junto",
+      "susto"
+    ],
+    "la": [
+      "le",
+      "li",
+      "lo",
+      "lu",
+      "ma",
+      "pa"
+    ],
+    "lada": [
+      "cada",
+      "fada",
+      "lama",
+      "lata",
+      "lida",
+      "nada"
+    ],
+    "lago": [
+      "lavo",
+      "logo",
+      "mago",
+      "pago",
+      "vago"
+    ],
+    "laje": [
+      "lave"
+    ],
+    "lama": [
+      "cama",
+      "dama",
+      "fama",
+      "lada",
+      "lata",
+      "lema",
+      "lima",
+      "rama"
+    ],
+    "lanca": [
+      "banca",
+      "danca",
+      "lasca",
+      "manca"
+    ],
+    "lasca": [
+      "casca",
+      "lanca"
+    ],
+    "lata": [
+      "data",
+      "lada",
+      "lama",
+      "luta",
+      "mata",
+      "nata",
+      "pata"
+    ],
+    "lavar": [
+      "cavar",
+      "levar"
+    ],
+    "lave": [
+      "laje",
+      "lavo",
+      "leve",
+      "nave"
+    ],
+    "lavo": [
+      "lago",
+      "lave",
+      "levo"
+    ],
+    "le": [
+      "de",
+      "fe",
+      "la",
+      "li",
+      "lo",
+      "lu",
+      "me",
+      "pe",
+      "re",
+      "se",
+      "te"
+    ],
+    "leao": [
+      "levo"
+    ],
+    "lega": [
+      "lema",
+      "leoa",
+      "leva",
+      "liga",
+      "nega",
+      "pega",
+      "rega"
+    ],
+    "lei": [
+      "rei",
+      "sei"
+    ],
+    "leite": [
+      "lente"
+    ],
+    "lema": [
+      "gema",
+      "lama",
+      "lega",
+      "leme",
+      "leoa",
+      "leva",
+      "lima",
+      "rema",
+      "tema"
+    ],
+    "leme": [
+      "lema",
+      "leve",
+      "teme"
+    ],
+    "lenco": [
+      "lento"
+    ],
+    "lenha": [
+      "linha",
+      "senha"
+    ],
+    "lente": [
+      "dente",
+      "gente",
+      "leite",
+      "lento",
+      "pente",
+      "rente"
+    ],
+    "lento": [
+      "lenco",
+      "lente",
+      "vento"
+    ],
+    "leoa": [
+      "lega",
+      "lema",
+      "leva"
+    ],
+    "leva": [
+      "lega",
+      "lema",
+      "leoa",
+      "leve",
+      "levo",
+      "luva"
+    ],
+    "levar": [
+      "lavar"
+    ],
+    "leve": [
+      "lave",
+      "leme",
+      "leva",
+      "levo",
+      "neve"
+    ],
+    "levo": [
+      "lavo",
+      "leao",
+      "leva",
+      "leve"
+    ],
+    "li": [
+      "ci",
+      "fi",
+      "la",
+      "le",
+      "lo",
+      "lu"
+    ],
+    "lida": [
+      "lada",
+      "liga",
+      "lima",
+      "lira",
+      "lixa",
+      "vida"
+    ],
+    "liga": [
+      "lega",
+      "lida",
+      "lima",
+      "lira",
+      "lixa"
+    ],
+    "ligar": [
+      "lugar"
+    ],
+    "lima": [
+      "cima",
+      "lama",
+      "lema",
+      "lida",
+      "liga",
+      "limo",
+      "lira",
+      "lixa",
+      "rima"
+    ],
+    "limao": [
+      "limpo"
+    ],
+    "limo": [
+      "lima",
+      "liso",
+      "lixo",
+      "mimo"
+    ],
+    "limpa": [
+      "limpo"
+    ],
+    "limpo": [
+      "limao",
+      "limpa"
+    ],
+    "linha": [
+      "lenha",
+      "pinha",
+      "rinha"
+    ],
+    "lira": [
+      "gira",
+      "lida",
+      "liga",
+      "lima",
+      "lixa",
+      "mira",
+      "pira",
+      "tira",
+      "vira"
+    ],
+    "liso": [
+      "limo",
+      "lixo",
+      "piso",
+      "riso"
+    ],
+    "lista": [
+      "pista"
+    ],
+    "livre": [
+      "livro"
+    ],
+    "livro": [
+      "livre"
+    ],
+    "lixa": [
+      "lida",
+      "liga",
+      "lima",
+      "lira",
+      "lixo"
+    ],
+    "lixo": [
+      "eixo",
+      "limo",
+      "liso",
+      "lixa",
+      "luxo"
+    ],
+    "lo": [
+      "do",
+      "la",
+      "le",
+      "li",
+      "lu",
+      "no",
+      "so"
+    ],
+    "lobo": [
+      "bobo",
+      "logo"
+    ],
+    "logo": [
+      "fogo",
+      "jogo",
+      "lago",
+      "lobo"
+    ],
+    "loja": [
+      "lona"
+    ],
+    "lona": [
+      "dona",
+      "loja",
+      "tona",
+      "zona"
+    ],
+    "longe": [
+      "monge"
+    ],
+    "louco": [
+      "louro",
+      "pouco"
+    ],
+    "louro": [
+      "louco",
+      "touro"
+    ],
+    "lu": [
+      "eu",
+      "la",
+      "le",
+      "li",
+      "lo"
+    ],
+    "lua": [
+      "cua",
+      "dua",
+      "luz",
+      "nua",
+      "pua",
+      "rua",
+      "sua",
+      "tua"
+    ],
+    "lugar": [
+      "ligar",
+      "lutar"
+    ],
+    "luta": [
+      "lata",
+      "luva"
+    ],
+    "lutar": [
+      "lugar"
+    ],
+    "luva": [
+      "leva",
+      "luta"
+    ],
+    "luxo": [
+      "lixo"
+    ],
+    "luz": [
+      "lua"
+    ],
+    "ma": [
+      "la",
+      "me",
+      "pa"
+    ],
+    "maca": [
+      "caca",
+      "faca",
+      "jaca",
+      "maco",
+      "maia",
+      "mala",
+      "mana",
+      "mapa",
+      "mata",
+      "mica",
+      "raca",
+      "saca",
+      "taca",
+      "vaca"
+    ],
+    "macia": [
+      "bacia",
+      "macio",
+      "magia",
+      "maria"
+    ],
+    "macio": [
+      "macia"
+    ],
+    "maco": [
+      "maca",
+      "mago",
+      "mano",
+      "mato",
+      "mico",
+      "saco",
+      "taco"
+    ],
+    "magia": [
+      "macia",
+      "maria"
+    ],
+    "mago": [
+      "lago",
+      "maco",
+      "mano",
+      "mato",
+      "pago",
+      "vago"
+    ],
+    "maia": [
+      "gaia",
+      "maca",
+      "mala",
+      "mana",
+      "mapa",
+      "mata",
+      "meia",
+      "raia",
+      "saia"
+    ],
+    "mal": [
+      "cal",
+      "mao",
+      "mar",
+      "mel",
+      "mil",
+      "sal"
+    ],
+    "mala": [
+      "bala",
+      "cala",
+      "fala",
+      "gala",
+      "maca",
+      "maia",
+      "mana",
+      "mapa",
+      "mata",
+      "mela",
+      "mila",
+      "mola",
+      "mula",
+      "pala",
+      "rala",
+      "sala",
+      "tala",
+      "vala"
+    ],
+    "malha": [
+      "falha",
+      "manha",
+      "palha"
+    ],
+    "mana": [
+      "bana",
+      "cana",
+      "gana",
+      "maca",
+      "maia",
+      "mala",
+      "mano",
+      "mapa",
+      "mata",
+      "mina"
+    ],
+    "manca": [
+      "banca",
+      "danca",
+      "lanca",
+      "manda",
+      "manga",
+      "manha",
+      "manta",
+      "marca"
+    ],
+    "manda": [
+      "banda",
+      "manca",
+      "manga",
+      "manha",
+      "manta"
+    ],
+    "manga": [
+      "canga",
+      "manca",
+      "manda",
+      "manha",
+      "manta"
+    ],
+    "mangue": [
+      "sangue"
+    ],
+    "manha": [
+      "banha",
+      "malha",
+      "manca",
+      "manda",
+      "manga",
+      "manho",
+      "manta"
+    ],
+    "manho": [
+      "banho",
+      "manha",
+      "manso"
+    ],
+    "mano": [
+      "bano",
+      "maco",
+      "mago",
+      "mana",
+      "mato",
+      "mono",
+      "pano"
+    ],
+    "manso": [
+      "ganso",
+      "manho"
+    ],
+    "manta": [
+      "canta",
+      "manca",
+      "manda",
+      "manga",
+      "manha"
+    ],
+    "mao": [
+      "cao",
+      "mal",
+      "mar",
+      "moo",
+      "nao",
+      "pao",
+      "tao"
+    ],
+    "mapa": [
+      "capa",
+      "maca",
+      "maia",
+      "mala",
+      "mana",
+      "mata",
+      "papa",
+      "rapa",
+      "tapa"
+    ],
+    "mar": [
+      "bar",
+      "dar",
+      "mal",
+      "mao",
+      "par"
+    ],
+    "marca": [
+      "barca",
+      "garca",
+      "manca",
+      "maria"
+    ],
+    "maria": [
+      "macia",
+      "magia",
+      "marca"
+    ],
+    "massa": [
+      "passa"
+    ],
+    "mata": [
+      "data",
+      "lata",
+      "maca",
+      "maia",
+      "mala",
+      "mana",
+      "mapa",
+      "mato",
+      "meta",
+      "nata",
+      "pata"
+    ],
+    "mato": [
+      "fato",
+      "gato",
+      "jato",
+      "maco",
+      "mago",
+      "mano",
+      "mata",
+      "moto",
+      "pato",
+      "rato",
+      "tato"
+    ],
+    "me": [
+      "de",
+      "fe",
+      "le",
+      "ma",
+      "pe",
+      "re",
+      "se",
+      "te"
+    ],
+    "medir": [
+      "pedir"
+    ],
+    "medo": [
+      "cedo",
+      "dedo",
+      "meio",
+      "mudo"
+    ],
+    "meia": [
+      "ceia",
+      "deia",
+      "feia",
+      "maia",
+      "meio",
+      "mela",
+      "mesa",
+      "meta",
+      "reia",
+      "teia"
+    ],
+    "meiga": [
+      "meigo"
+    ],
+    "meigo": [
+      "meiga"
+    ],
+    "meio": [
+      "feio",
+      "medo",
+      "meia"
+    ],
+    "mel": [
+      "mal",
+      "mes",
+      "meu",
+      "mil"
+    ],
+    "mela": [
+      "bela",
+      "cela",
+      "gela",
+      "mala",
+      "meia",
+      "mesa",
+      "meta",
+      "mila",
+      "mola",
+      "mula",
+      "nela",
+      "rela",
+      "sela",
+      "tela",
+      "vela"
+    ],
+    "menina": [
+      "menino"
+    ],
+    "menino": [
+      "menina"
+    ],
+    "mes": [
+      "mel",
+      "meu"
+    ],
+    "mesa": [
+      "meia",
+      "mela",
+      "meta",
+      "pesa"
+    ],
+    "meta": [
+      "beta",
+      "mata",
+      "meia",
+      "mela",
+      "mesa",
+      "neta",
+      "reta",
+      "seta"
+    ],
+    "meu": [
+      "ceu",
+      "mel",
+      "mes",
+      "teu"
+    ],
+    "mica": [
+      "bica",
+      "dica",
+      "fica",
+      "maca",
+      "mico",
+      "mika",
+      "mila",
+      "mina",
+      "mira",
+      "pica",
+      "rica"
+    ],
+    "mico": [
+      "bico",
+      "maco",
+      "mica",
+      "mimo",
+      "pico",
+      "rico"
+    ],
+    "mika": [
+      "mica",
+      "mila",
+      "mina",
+      "mira"
+    ],
+    "mil": [
+      "mal",
+      "mel",
+      "mim"
+    ],
+    "mila": [
+      "fila",
+      "mala",
+      "mela",
+      "mica",
+      "mika",
+      "mina",
+      "mira",
+      "mola",
+      "mula",
+      "vila"
+    ],
+    "milho": [
+      "filho",
+      "molho"
+    ],
+    "mim": [
+      "fim",
+      "mil",
+      "rim",
+      "sim",
+      "vim"
+    ],
+    "mimo": [
+      "limo",
+      "mico"
+    ],
+    "mina": [
+      "mana",
+      "mica",
+      "mika",
+      "mila",
+      "mira",
+      "nina",
+      "pina",
+      "tina"
+    ],
+    "mira": [
+      "gira",
+      "lira",
+      "mica",
+      "mika",
+      "mila",
+      "mina",
+      "mora",
+      "pira",
+      "tira",
+      "vira"
+    ],
+    "mirar": [
+      "girar",
+      "morar",
+      "tirar",
+      "virar"
+    ],
+    "moa": [
+      "boa",
+      "doa",
+      "moo",
+      "poa",
+      "voa"
+    ],
+    "mocho": [
+      "molho"
+    ],
+    "moda": [
+      "mola",
+      "mora",
+      "muda",
+      "poda",
+      "roda",
+      "soda",
+      "toda"
+    ],
+    "moer": [
+      "doer"
+    ],
+    "mofo": [
+      "fofo",
+      "mono",
+      "moto"
+    ],
+    "mola": [
+      "bola",
+      "cola",
+      "gola",
+      "mala",
+      "mela",
+      "mila",
+      "moda",
+      "mole",
+      "mora",
+      "mula",
+      "rola",
+      "sola"
+    ],
+    "molde": [
+      "morde"
+    ],
+    "mole": [
+      "gole",
+      "mola",
+      "pole"
+    ],
+    "molho": [
+      "milho",
+      "mocho"
+    ],
+    "monge": [
+      "longe",
+      "monte"
+    ],
+    "mono": [
+      "dono",
+      "mano",
+      "mofo",
+      "moto",
+      "sono",
+      "tono"
+    ],
+    "monte": [
+      "fonte",
+      "monge",
+      "ponte"
+    ],
+    "moo": [
+      "mao",
+      "moa",
+      "voo"
+    ],
+    "mora": [
+      "cora",
+      "fora",
+      "hora",
+      "mira",
+      "moda",
+      "mola",
+      "nora",
+      "pora",
+      "tora"
+    ],
+    "morar": [
+      "mirar"
+    ],
+    "morde": [
+      "molde"
+    ],
+    "morno": [
+      "forno",
+      "morro"
+    ],
+    "morro": [
+      "gorro",
+      "morno"
+    ],
+    "moto": [
+      "foto",
+      "mato",
+      "mofo",
+      "mono",
+      "voto"
+    ],
+    "muda": [
+      "moda",
+      "mudo",
+      "mula"
+    ],
+    "mudo": [
+      "medo",
+      "muda",
+      "muro",
+      "tudo"
+    ],
+    "mula": [
+      "aula",
+      "mala",
+      "mela",
+      "mila",
+      "mola",
+      "muda",
+      "pula"
+    ],
+    "muro": [
+      "duro",
+      "furo",
+      "juro",
+      "mudo",
+      "ouro",
+      "puro"
+    ],
+    "nabo": [
+      "cabo",
+      "rabo"
+    ],
+    "nada": [
+      "cada",
+      "fada",
+      "lada",
+      "nata"
+    ],
+    "nao": [
+      "cao",
+      "mao",
+      "pao",
+      "tao"
+    ],
+    "nata": [
+      "data",
+      "lata",
+      "mata",
+      "nada",
+      "neta",
+      "nota",
+      "pata"
+    ],
+    "nave": [
+      "lave",
+      "neve",
+      "nove"
+    ],
+    "nega": [
+      "lega",
+      "nela",
+      "neta",
+      "pega",
+      "rega"
+    ],
+    "nela": [
+      "bela",
+      "cela",
+      "gela",
+      "mela",
+      "nega",
+      "nele",
+      "neta",
+      "rela",
+      "sela",
+      "tela",
+      "vela"
+    ],
+    "nele": [
+      "nela",
+      "neve",
+      "pele"
+    ],
+    "neta": [
+      "beta",
+      "meta",
+      "nata",
+      "nega",
+      "nela",
+      "neto",
+      "nota",
+      "reta",
+      "seta"
+    ],
+    "neto": [
+      "neta",
+      "reto",
+      "teto"
+    ],
+    "neve": [
+      "leve",
+      "nave",
+      "nele",
+      "nove"
+    ],
+    "nina": [
+      "mina",
+      "nino",
+      "pina",
+      "tina"
+    ],
+    "ninho": [
+      "pinho",
+      "vinho"
+    ],
+    "nino": [
+      "fino",
+      "nina",
+      "pino",
+      "sino"
+    ],
+    "no": [
+      "do",
+      "lo",
+      "so"
+    ],
+    "nobre": [
+      "cobre",
+      "pobre"
+    ],
+    "noite": [
+      "norte"
+    ],
+    "noiva": [
+      "noivo"
+    ],
+    "noivo": [
+      "noiva"
+    ],
+    "nome": [
+      "come",
+      "fome",
+      "nove"
+    ],
+    "nora": [
+      "cora",
+      "fora",
+      "hora",
+      "mora",
+      "nota",
+      "pora",
+      "tora"
+    ],
+    "norte": [
+      "corte",
+      "forte",
+      "noite",
+      "sorte"
+    ],
+    "nota": [
+      "bota",
+      "gota",
+      "nata",
+      "neta",
+      "nora",
+      "rota",
+      "vota"
+    ],
+    "nove": [
+      "nave",
+      "neve",
+      "nome",
+      "novo"
+    ],
+    "novo": [
+      "nove",
+      "vovo"
+    ],
+    "nua": [
+      "cua",
+      "dua",
+      "lua",
+      "nus",
+      "pua",
+      "rua",
+      "sua",
+      "tua"
+    ],
+    "nus": [
+      "nua"
+    ],
+    "oca": [
+      "ora"
+    ],
+    "oito": [
+      "dito",
+      "pito",
+      "rito"
+    ],
+    "onca": [
+      "onda"
+    ],
+    "onda": [
+      "onca",
+      "onde"
+    ],
+    "onde": [
+      "onda",
+      "onze"
+    ],
+    "onze": [
+      "onde"
+    ],
+    "ora": [
+      "ira",
+      "oca"
+    ],
+    "orelha": [
+      "ovelha"
+    ],
+    "os": [
+      "as"
+    ],
+    "ouro": [
+      "duro",
+      "furo",
+      "juro",
+      "muro",
+      "puro"
+    ],
+    "ovelha": [
+      "orelha"
+    ],
+    "pa": [
+      "la",
+      "ma",
+      "pe"
+    ],
+    "paga": [
+      "caga",
+      "pago",
+      "pala",
+      "papa",
+      "para",
+      "pata",
+      "pava",
+      "pega",
+      "vaga"
+    ],
+    "pagar": [
+      "pegar",
+      "vagar"
+    ],
+    "pago": [
+      "lago",
+      "mago",
+      "paga",
+      "pano",
+      "pato",
+      "vago"
+    ],
+    "pai": [
+      "pao",
+      "par",
+      "paz"
+    ],
+    "pala": [
+      "bala",
+      "cala",
+      "fala",
+      "gala",
+      "mala",
+      "paga",
+      "papa",
+      "para",
+      "pata",
+      "pava",
+      "pula",
+      "rala",
+      "sala",
+      "tala",
+      "vala"
+    ],
+    "palco": [
+      "talco"
+    ],
+    "palha": [
+      "falha",
+      "malha",
+      "palma",
+      "pilha"
+    ],
+    "palma": [
+      "calma",
+      "palha"
+    ],
+    "panela": [
+      "canela",
+      "janela"
+    ],
+    "pano": [
+      "bano",
+      "mano",
+      "pago",
+      "pato",
+      "pino"
+    ],
+    "pao": [
+      "cao",
+      "mao",
+      "nao",
+      "pai",
+      "par",
+      "paz",
+      "tao"
+    ],
+    "papa": [
+      "capa",
+      "mapa",
+      "paga",
+      "pala",
+      "para",
+      "pata",
+      "pava",
+      "pipa",
+      "popa",
+      "rapa",
+      "tapa"
+    ],
+    "par": [
+      "bar",
+      "dar",
+      "mar",
+      "pai",
+      "pao",
+      "paz"
+    ],
+    "para": [
+      "cara",
+      "paga",
+      "pala",
+      "papa",
+      "pare",
+      "pata",
+      "pava",
+      "pera",
+      "pira",
+      "pora",
+      "pura",
+      "rara",
+      "tara",
+      "vara"
+    ],
+    "pare": [
+      "para"
+    ],
+    "passa": [
+      "massa",
+      "pasta"
+    ],
+    "pasta": [
+      "basta",
+      "casta",
+      "passa",
+      "pista"
+    ],
+    "pata": [
+      "data",
+      "lata",
+      "mata",
+      "nata",
+      "paga",
+      "pala",
+      "papa",
+      "para",
+      "pato",
+      "pava"
+    ],
+    "pato": [
+      "fato",
+      "gato",
+      "jato",
+      "mato",
+      "pago",
+      "pano",
+      "pata",
+      "pito",
+      "rato",
+      "tato"
+    ],
+    "pava": [
+      "cava",
+      "fava",
+      "paga",
+      "pala",
+      "papa",
+      "para",
+      "pata"
+    ],
+    "paz": [
+      "faz",
+      "pai",
+      "pao",
+      "par"
+    ],
+    "pe": [
+      "de",
+      "fe",
+      "le",
+      "me",
+      "pa",
+      "re",
+      "se",
+      "te"
+    ],
+    "peba": [
+      "peca",
+      "pega",
+      "pena",
+      "pera",
+      "pesa"
+    ],
+    "peca": [
+      "jeca",
+      "peba",
+      "pega",
+      "pena",
+      "pera",
+      "pesa",
+      "pica",
+      "seca",
+      "teca"
+    ],
+    "pede": [
+      "dede",
+      "pedi",
+      "pele",
+      "rede",
+      "sede"
+    ],
+    "pedi": [
+      "pede"
+    ],
+    "pedir": [
+      "medir"
+    ],
+    "pega": [
+      "lega",
+      "nega",
+      "paga",
+      "peba",
+      "peca",
+      "pena",
+      "pera",
+      "pesa",
+      "rega"
+    ],
+    "pegar": [
+      "cegar",
+      "pagar",
+      "pesar",
+      "regar"
+    ],
+    "peito": [
+      "jeito"
+    ],
+    "peixe": [
+      "feixe"
+    ],
+    "pele": [
+      "nele",
+      "pede",
+      "pole"
+    ],
+    "pena": [
+      "cena",
+      "peba",
+      "peca",
+      "pega",
+      "pera",
+      "pesa",
+      "pina",
+      "sena",
+      "vena"
+    ],
+    "penca": [
+      "benca",
+      "pensa",
+      "pesca"
+    ],
+    "pensa": [
+      "penca"
+    ],
+    "pente": [
+      "dente",
+      "gente",
+      "lente",
+      "ponte",
+      "rente"
+    ],
+    "pera": [
+      "para",
+      "peba",
+      "peca",
+      "pega",
+      "pena",
+      "peru",
+      "pesa",
+      "pira",
+      "pora",
+      "pura",
+      "vera"
+    ],
+    "peru": [
+      "pera"
+    ],
+    "pesa": [
+      "mesa",
+      "peba",
+      "peca",
+      "pega",
+      "pena",
+      "pera",
+      "peso",
+      "pisa"
+    ],
+    "pesar": [
+      "pegar"
+    ],
+    "pesca": [
+      "penca"
+    ],
+    "peso": [
+      "pesa",
+      "piso"
+    ],
+    "pia": [
+      "bia",
+      "dia",
+      "jia",
+      "poa",
+      "pua",
+      "ria",
+      "tia",
+      "via"
+    ],
+    "piano": [
+      "plano"
+    ],
+    "pica": [
+      "bica",
+      "dica",
+      "fica",
+      "mica",
+      "peca",
+      "pico",
+      "pina",
+      "pipa",
+      "pira",
+      "pisa",
+      "rica"
+    ],
+    "picar": [
+      "ficar"
+    ],
+    "pico": [
+      "bico",
+      "mico",
+      "pica",
+      "pino",
+      "piso",
+      "pito",
+      "poco",
+      "rico"
+    ],
+    "pilha": [
+      "filha",
+      "palha",
+      "pinha"
+    ],
+    "pina": [
+      "mina",
+      "nina",
+      "pena",
+      "pica",
+      "pino",
+      "pipa",
+      "pira",
+      "pisa",
+      "tina"
+    ],
+    "pinga": [
+      "pingo",
+      "pinha",
+      "pinta"
+    ],
+    "pingo": [
+      "bingo",
+      "pinga",
+      "pinho",
+      "pinto"
+    ],
+    "pinha": [
+      "linha",
+      "pilha",
+      "pinga",
+      "pinho",
+      "pinta",
+      "rinha"
+    ],
+    "pinho": [
+      "ninho",
+      "pingo",
+      "pinha",
+      "pinto",
+      "punho",
+      "vinho"
+    ],
+    "pino": [
+      "fino",
+      "nino",
+      "pano",
+      "pico",
+      "pina",
+      "piso",
+      "pito",
+      "sino"
+    ],
+    "pinta": [
+      "cinta",
+      "pinga",
+      "pinha",
+      "pinto",
+      "pista",
+      "tinta"
+    ],
+    "pinto": [
+      "cinto",
+      "pingo",
+      "pinho",
+      "pinta",
+      "ponto"
+    ],
+    "pipa": [
+      "papa",
+      "pica",
+      "pina",
+      "pira",
+      "pisa",
+      "popa"
+    ],
+    "pira": [
+      "gira",
+      "lira",
+      "mira",
+      "para",
+      "pera",
+      "pica",
+      "pina",
+      "pipa",
+      "pisa",
+      "pora",
+      "pura",
+      "tira",
+      "vira"
+    ],
+    "pisa": [
+      "pesa",
+      "pica",
+      "pina",
+      "pipa",
+      "pira",
+      "piso"
+    ],
+    "piso": [
+      "liso",
+      "peso",
+      "pico",
+      "pino",
+      "pisa",
+      "pito",
+      "riso"
+    ],
+    "pista": [
+      "lista",
+      "pasta",
+      "pinta"
+    ],
+    "pito": [
+      "dito",
+      "oito",
+      "pato",
+      "pico",
+      "pino",
+      "piso",
+      "rito"
+    ],
+    "plano": [
+      "piano"
+    ],
+    "poa": [
+      "boa",
+      "doa",
+      "moa",
+      "pia",
+      "pos",
+      "pua",
+      "voa"
+    ],
+    "pobre": [
+      "cobre",
+      "nobre"
+    ],
+    "poco": [
+      "coco",
+      "pico",
+      "pomo",
+      "toco"
+    ],
+    "poda": [
+      "moda",
+      "poma",
+      "popa",
+      "pora",
+      "roda",
+      "soda",
+      "toda"
+    ],
+    "poema": [
+      "poeta"
+    ],
+    "poeta": [
+      "poema",
+      "porta"
+    ],
+    "pole": [
+      "gole",
+      "mole",
+      "pele",
+      "pose",
+      "pote"
+    ],
+    "poma": [
+      "poda",
+      "pomo",
+      "popa",
+      "pora",
+      "puma",
+      "roma"
+    ],
+    "pomo": [
+      "como",
+      "poco",
+      "poma"
+    ],
+    "ponte": [
+      "fonte",
+      "monte",
+      "pente",
+      "ponto",
+      "poste"
+    ],
+    "ponto": [
+      "conto",
+      "pinto",
+      "ponte"
+    ],
+    "popa": [
+      "copa",
+      "papa",
+      "pipa",
+      "poda",
+      "poma",
+      "pora",
+      "sopa",
+      "topa"
+    ],
+    "pora": [
+      "cora",
+      "fora",
+      "hora",
+      "mora",
+      "nora",
+      "para",
+      "pera",
+      "pira",
+      "poda",
+      "poma",
+      "popa",
+      "pura",
+      "tora"
+    ],
+    "porca": [
+      "forca",
+      "porco",
+      "porta"
+    ],
+    "porco": [
+      "porca",
+      "pouco"
+    ],
+    "porta": [
+      "horta",
+      "poeta",
+      "porca",
+      "torta"
+    ],
+    "pos": [
+      "poa"
+    ],
+    "pose": [
+      "dose",
+      "pole",
+      "pote"
+    ],
+    "posse": [
+      "poste",
+      "tosse"
+    ],
+    "poste": [
+      "ponte",
+      "posse"
+    ],
+    "pote": [
+      "bote",
+      "pole",
+      "pose"
+    ],
+    "pouco": [
+      "louco",
+      "porco"
+    ],
+    "poupa": [
+      "roupa"
+    ],
+    "praca": [
+      "graca",
+      "praia",
+      "prata",
+      "traca"
+    ],
+    "praia": [
+      "praca",
+      "prata"
+    ],
+    "prata": [
+      "praca",
+      "praia",
+      "prato"
+    ],
+    "prato": [
+      "prata",
+      "prazo",
+      "preto"
+    ],
+    "prazo": [
+      "prato"
+    ],
+    "preco": [
+      "prego",
+      "preso",
+      "preto"
+    ],
+    "prega": [
+      "prego",
+      "presa"
+    ],
+    "prego": [
+      "preco",
+      "prega",
+      "preso",
+      "preto"
+    ],
+    "presa": [
+      "prega",
+      "preso"
+    ],
+    "preso": [
+      "preco",
+      "prego",
+      "presa",
+      "preto"
+    ],
+    "preto": [
+      "prato",
+      "preco",
+      "prego",
+      "preso"
+    ],
+    "prima": [
+      "primo"
+    ],
+    "primo": [
+      "prima"
+    ],
+    "pua": [
+      "cua",
+      "dua",
+      "lua",
+      "nua",
+      "pia",
+      "poa",
+      "rua",
+      "sua",
+      "tua"
+    ],
+    "pula": [
+      "aula",
+      "mula",
+      "pala",
+      "pulo",
+      "puma",
+      "pura"
+    ],
+    "pular": [
+      "puxar"
+    ],
+    "pulo": [
+      "pula",
+      "puro"
+    ],
+    "puma": [
+      "poma",
+      "pula",
+      "pura"
+    ],
+    "punho": [
+      "pinho"
+    ],
+    "pura": [
+      "cura",
+      "para",
+      "pera",
+      "pira",
+      "pora",
+      "pula",
+      "puma",
+      "puro"
+    ],
+    "puro": [
+      "duro",
+      "furo",
+      "juro",
+      "muro",
+      "ouro",
+      "pulo",
+      "pura"
+    ],
+    "puxar": [
+      "pular"
+    ],
+    "quadra": [
+      "quadro"
+    ],
+    "quadro": [
+      "quadra"
+    ],
+    "rabo": [
+      "cabo",
+      "nabo",
+      "raio",
+      "ramo",
+      "raro",
+      "raso",
+      "rato"
+    ],
+    "raca": [
+      "caca",
+      "faca",
+      "jaca",
+      "maca",
+      "raia",
+      "rala",
+      "rama",
+      "rapa",
+      "rara",
+      "rica",
+      "roca",
+      "saca",
+      "taca",
+      "vaca"
+    ],
+    "rade": [
+      "rede"
+    ],
+    "raia": [
+      "gaia",
+      "maia",
+      "raca",
+      "raio",
+      "raiz",
+      "rala",
+      "rama",
+      "rapa",
+      "rara",
+      "reia",
+      "saia"
+    ],
+    "raio": [
+      "rabo",
+      "raia",
+      "raiz",
+      "ramo",
+      "raro",
+      "raso",
+      "rato"
+    ],
+    "raiz": [
+      "raia",
+      "raio"
+    ],
+    "rala": [
+      "bala",
+      "cala",
+      "fala",
+      "gala",
+      "mala",
+      "pala",
+      "raca",
+      "raia",
+      "rama",
+      "rapa",
+      "rara",
+      "rela",
+      "rola",
+      "sala",
+      "tala",
+      "vala"
+    ],
+    "ralar": [
+      "calar",
+      "falar"
+    ],
+    "rama": [
+      "cama",
+      "dama",
+      "fama",
+      "lama",
+      "raca",
+      "raia",
+      "rala",
+      "ramo",
+      "rapa",
+      "rara",
+      "rema",
+      "rima",
+      "roma"
+    ],
+    "ramo": [
+      "rabo",
+      "raio",
+      "rama",
+      "raro",
+      "raso",
+      "rato",
+      "remo",
+      "rumo"
+    ],
+    "rapa": [
+      "capa",
+      "mapa",
+      "papa",
+      "raca",
+      "raia",
+      "rala",
+      "rama",
+      "rara",
+      "tapa"
+    ],
+    "rara": [
+      "cara",
+      "para",
+      "raca",
+      "raia",
+      "rala",
+      "rama",
+      "rapa",
+      "raro",
+      "tara",
+      "vara"
+    ],
+    "raro": [
+      "caro",
+      "rabo",
+      "raio",
+      "ramo",
+      "rara",
+      "raso",
+      "rato"
+    ],
+    "raso": [
+      "caso",
+      "rabo",
+      "raio",
+      "ramo",
+      "raro",
+      "rato",
+      "riso",
+      "vaso"
+    ],
+    "rato": [
+      "fato",
+      "gato",
+      "jato",
+      "mato",
+      "pato",
+      "rabo",
+      "raio",
+      "ramo",
+      "raro",
+      "raso",
+      "reto",
+      "rito",
+      "tato"
+    ],
+    "re": [
+      "de",
+      "fe",
+      "le",
+      "me",
+      "pe",
+      "se",
+      "te"
+    ],
+    "reco": [
+      "rego",
+      "remo",
+      "reto",
+      "rico",
+      "seco"
+    ],
+    "rede": [
+      "dede",
+      "pede",
+      "rade",
+      "sede"
+    ],
+    "rega": [
+      "lega",
+      "nega",
+      "pega",
+      "rego",
+      "reia",
+      "rela",
+      "rema",
+      "reta",
+      "ruga"
+    ],
+    "regar": [
+      "cegar",
+      "pegar",
+      "remar"
+    ],
+    "rego": [
+      "cego",
+      "reco",
+      "rega",
+      "remo",
+      "reto"
+    ],
+    "rei": [
+      "lei",
+      "sei"
+    ],
+    "reia": [
+      "ceia",
+      "deia",
+      "feia",
+      "meia",
+      "raia",
+      "rega",
+      "rela",
+      "rema",
+      "reta",
+      "teia"
+    ],
+    "rela": [
+      "bela",
+      "cela",
+      "gela",
+      "mela",
+      "nela",
+      "rala",
+      "rega",
+      "reia",
+      "rema",
+      "reta",
+      "rola",
+      "sela",
+      "tela",
+      "vela"
+    ],
+    "relva": [
+      "selva"
+    ],
+    "rema": [
+      "gema",
+      "lema",
+      "rama",
+      "rega",
+      "reia",
+      "rela",
+      "remo",
+      "reta",
+      "rima",
+      "roma",
+      "tema"
+    ],
+    "remar": [
+      "regar"
+    ],
+    "remo": [
+      "ramo",
+      "reco",
+      "rego",
+      "rema",
+      "reto",
+      "rumo"
+    ],
+    "rente": [
+      "dente",
+      "gente",
+      "lente",
+      "pente"
+    ],
+    "reta": [
+      "beta",
+      "meta",
+      "neta",
+      "rega",
+      "reia",
+      "rela",
+      "rema",
+      "reto",
+      "rota",
+      "seta"
+    ],
+    "reto": [
+      "neto",
+      "rato",
+      "reco",
+      "rego",
+      "remo",
+      "reta",
+      "rito",
+      "teto"
+    ],
+    "ria": [
+      "bia",
+      "dia",
+      "jia",
+      "pia",
+      "rim",
+      "rio",
+      "rir",
+      "rua",
+      "tia",
+      "via"
+    ],
+    "riba": [
+      "rica",
+      "rima"
+    ],
+    "rica": [
+      "bica",
+      "dica",
+      "fica",
+      "mica",
+      "pica",
+      "raca",
+      "riba",
+      "rico",
+      "rima",
+      "roca"
+    ],
+    "rico": [
+      "bico",
+      "mico",
+      "pico",
+      "reco",
+      "rica",
+      "riso",
+      "rito"
+    ],
+    "rim": [
+      "fim",
+      "mim",
+      "ria",
+      "rio",
+      "rir",
+      "sim",
+      "vim"
+    ],
+    "rima": [
+      "cima",
+      "lima",
+      "rama",
+      "rema",
+      "riba",
+      "rica",
+      "roma"
+    ],
+    "rinha": [
+      "linha",
+      "pinha"
+    ],
+    "rio": [
+      "fio",
+      "ria",
+      "rim",
+      "rir",
+      "tio"
+    ],
+    "rir": [
+      "ria",
+      "rim",
+      "rio"
+    ],
+    "risco": [
+      "disco"
+    ],
+    "riso": [
+      "liso",
+      "piso",
+      "raso",
+      "rico",
+      "rito"
+    ],
+    "rito": [
+      "dito",
+      "oito",
+      "pito",
+      "rato",
+      "reto",
+      "rico",
+      "riso"
+    ],
+    "roca": [
+      "boca",
+      "foca",
+      "raca",
+      "rica",
+      "roda",
+      "rola",
+      "roma",
+      "rosa",
+      "rota",
+      "roxa",
+      "toca"
+    ],
+    "rocha": [
+      "rolha"
+    ],
+    "roda": [
+      "moda",
+      "poda",
+      "roca",
+      "rola",
+      "roma",
+      "rosa",
+      "rota",
+      "roxa",
+      "soda",
+      "toda"
+    ],
+    "rola": [
+      "bola",
+      "cola",
+      "gola",
+      "mola",
+      "rala",
+      "rela",
+      "roca",
+      "roda",
+      "rolo",
+      "roma",
+      "rosa",
+      "rota",
+      "roxa",
+      "sola"
+    ],
+    "rolha": [
+      "bolha",
+      "folha",
+      "rocha"
+    ],
+    "rolo": [
+      "bolo",
+      "colo",
+      "rola",
+      "roxo"
+    ],
+    "roma": [
+      "poma",
+      "rama",
+      "rema",
+      "rima",
+      "roca",
+      "roda",
+      "rola",
+      "rosa",
+      "rota",
+      "roxa"
+    ],
+    "rosa": [
+      "roca",
+      "roda",
+      "rola",
+      "roma",
+      "rota",
+      "roxa",
+      "tosa"
+    ],
+    "rosto": [
+      "gosto"
+    ],
+    "rota": [
+      "bota",
+      "gota",
+      "nota",
+      "reta",
+      "roca",
+      "roda",
+      "rola",
+      "roma",
+      "rosa",
+      "roxa",
+      "vota"
+    ],
+    "roupa": [
+      "poupa"
+    ],
+    "roxa": [
+      "coxa",
+      "roca",
+      "roda",
+      "rola",
+      "roma",
+      "rosa",
+      "rota",
+      "roxo"
+    ],
+    "roxo": [
+      "rolo",
+      "roxa"
+    ],
+    "rua": [
+      "cua",
+      "dua",
+      "lua",
+      "nua",
+      "pua",
+      "ria",
+      "sua",
+      "tua"
+    ],
+    "ruas": [
+      "duas"
+    ],
+    "ruga": [
+      "fuga",
+      "rega"
+    ],
+    "rumo": [
+      "ramo",
+      "remo"
+    ],
+    "sabao": [
+      "salao"
+    ],
+    "saber": [
+      "caber",
+      "sabor"
+    ],
+    "sabor": [
+      "saber"
+    ],
+    "saca": [
+      "caca",
+      "faca",
+      "jaca",
+      "maca",
+      "raca",
+      "saco",
+      "saia",
+      "sala",
+      "seca",
+      "taca",
+      "vaca"
+    ],
+    "saco": [
+      "maco",
+      "saca",
+      "sapo",
+      "seco",
+      "suco",
+      "taco"
+    ],
+    "saia": [
+      "gaia",
+      "maia",
+      "raia",
+      "saca",
+      "sair",
+      "sala"
+    ],
+    "sair": [
+      "cair",
+      "saia"
+    ],
+    "sal": [
+      "cal",
+      "mal",
+      "sol"
+    ],
+    "sala": [
+      "bala",
+      "cala",
+      "fala",
+      "gala",
+      "mala",
+      "pala",
+      "rala",
+      "saca",
+      "saia",
+      "sela",
+      "sola",
+      "tala",
+      "vala"
+    ],
+    "salao": [
+      "sabao",
+      "salto"
+    ],
+    "salto": [
+      "salao",
+      "santo"
+    ],
+    "sangue": [
+      "mangue"
+    ],
+    "santo": [
+      "canto",
+      "salto"
+    ],
+    "sapo": [
+      "saco"
+    ],
+    "sarda": [
+      "farda"
+    ],
+    "se": [
+      "de",
+      "fe",
+      "le",
+      "me",
+      "pe",
+      "re",
+      "so",
+      "te"
+    ],
+    "seca": [
+      "jeca",
+      "peca",
+      "saca",
+      "seco",
+      "seda",
+      "sela",
+      "sena",
+      "seta",
+      "teca"
+    ],
+    "seco": [
+      "reco",
+      "saco",
+      "seca",
+      "selo",
+      "suco"
+    ],
+    "seda": [
+      "seca",
+      "sede",
+      "sela",
+      "sena",
+      "seta",
+      "soda"
+    ],
+    "sede": [
+      "dede",
+      "pede",
+      "rede",
+      "seda",
+      "sete"
+    ],
+    "sei": [
+      "lei",
+      "rei"
+    ],
+    "sela": [
+      "bela",
+      "cela",
+      "gela",
+      "mela",
+      "nela",
+      "rela",
+      "sala",
+      "seca",
+      "seda",
+      "selo",
+      "sena",
+      "seta",
+      "sola",
+      "tela",
+      "vela"
+    ],
+    "selo": [
+      "belo",
+      "gelo",
+      "seco",
+      "sela",
+      "velo"
+    ],
+    "selva": [
+      "relva",
+      "silva"
+    ],
+    "sena": [
+      "cena",
+      "pena",
+      "seca",
+      "seda",
+      "sela",
+      "seta",
+      "vena"
+    ],
+    "senha": [
+      "lenha"
+    ],
+    "serra": [
+      "terra"
+    ],
+    "seta": [
+      "beta",
+      "meta",
+      "neta",
+      "reta",
+      "seca",
+      "seda",
+      "sela",
+      "sena",
+      "sete"
+    ],
+    "sete": [
+      "sede",
+      "seta"
+    ],
+    "silva": [
+      "selva"
+    ],
+    "sim": [
+      "fim",
+      "mim",
+      "rim",
+      "vim"
+    ],
+    "sino": [
+      "fino",
+      "nino",
+      "pino",
+      "sono"
+    ],
+    "so": [
+      "do",
+      "lo",
+      "no",
+      "se"
+    ],
+    "soar": [
+      "voar"
+    ],
+    "sobra": [
+      "cobra",
+      "dobra",
+      "sogra"
+    ],
+    "soda": [
+      "moda",
+      "poda",
+      "roda",
+      "seda",
+      "sofa",
+      "sola",
+      "sopa",
+      "toda"
+    ],
+    "sofa": [
+      "soda",
+      "sola",
+      "sopa"
+    ],
+    "sogra": [
+      "sobra",
+      "sogro"
+    ],
+    "sogro": [
+      "sogra",
+      "sopro"
+    ],
+    "sol": [
+      "gol",
+      "sal",
+      "sou"
+    ],
+    "sola": [
+      "bola",
+      "cola",
+      "gola",
+      "mola",
+      "rola",
+      "sala",
+      "sela",
+      "soda",
+      "sofa",
+      "sopa"
+    ],
+    "soltar": [
+      "voltar"
+    ],
+    "sono": [
+      "dono",
+      "mono",
+      "sino",
+      "tono"
+    ],
+    "sopa": [
+      "copa",
+      "popa",
+      "soda",
+      "sofa",
+      "sola",
+      "topa"
+    ],
+    "sopro": [
+      "sogro"
+    ],
+    "sorte": [
+      "corte",
+      "forte",
+      "norte"
+    ],
+    "sou": [
+      "sol",
+      "vou"
+    ],
+    "sua": [
+      "cua",
+      "dua",
+      "lua",
+      "nua",
+      "pua",
+      "rua",
+      "tua"
+    ],
+    "subir": [
+      "sumir"
+    ],
+    "suco": [
+      "saco",
+      "seco",
+      "sujo"
+    ],
+    "sujo": [
+      "suco"
+    ],
+    "sumir": [
+      "subir"
+    ],
+    "susto": [
+      "justo"
+    ],
+    "tabu": [
+      "tatu"
+    ],
+    "taca": [
+      "caca",
+      "faca",
+      "jaca",
+      "maca",
+      "raca",
+      "saca",
+      "taco",
+      "tala",
+      "tapa",
+      "tara",
+      "teca",
+      "toca",
+      "vaca"
+    ],
+    "tacho": [
+      "cacho"
+    ],
+    "taco": [
+      "maco",
+      "saco",
+      "taca",
+      "talo",
+      "tato",
+      "toco"
+    ],
+    "tala": [
+      "bala",
+      "cala",
+      "fala",
+      "gala",
+      "mala",
+      "pala",
+      "rala",
+      "sala",
+      "taca",
+      "talo",
+      "tapa",
+      "tara",
+      "tela",
+      "vala"
+    ],
+    "talco": [
+      "palco"
+    ],
+    "talo": [
+      "calo",
+      "galo",
+      "taco",
+      "tala",
+      "tato"
+    ],
+    "tao": [
+      "cao",
+      "mao",
+      "nao",
+      "pao",
+      "tio"
+    ],
+    "tapa": [
+      "capa",
+      "mapa",
+      "papa",
+      "rapa",
+      "taca",
+      "tala",
+      "tara",
+      "topa"
+    ],
+    "tara": [
+      "cara",
+      "para",
+      "rara",
+      "taca",
+      "tala",
+      "tapa",
+      "tira",
+      "tora",
+      "vara"
+    ],
+    "tato": [
+      "fato",
+      "gato",
+      "jato",
+      "mato",
+      "pato",
+      "rato",
+      "taco",
+      "talo",
+      "tatu",
+      "teto"
+    ],
+    "tatu": [
+      "tabu",
+      "tato"
+    ],
+    "te": [
+      "de",
+      "fe",
+      "le",
+      "me",
+      "pe",
+      "re",
+      "se"
+    ],
+    "teca": [
+      "jeca",
+      "peca",
+      "seca",
+      "taca",
+      "teia",
+      "tela",
+      "tema",
+      "toca"
+    ],
+    "teia": [
+      "ceia",
+      "deia",
+      "feia",
+      "meia",
+      "reia",
+      "teca",
+      "tela",
+      "tema"
+    ],
+    "tela": [
+      "bela",
+      "cela",
+      "gela",
+      "mela",
+      "nela",
+      "rela",
+      "sela",
+      "tala",
+      "teca",
+      "teia",
+      "tema",
+      "vela"
+    ],
+    "tem": [
+      "cem",
+      "teu",
+      "tom"
+    ],
+    "tema": [
+      "gema",
+      "lema",
+      "rema",
+      "teca",
+      "teia",
+      "tela",
+      "teme"
+    ],
+    "teme": [
+      "leme",
+      "tema",
+      "time"
+    ],
+    "tenda": [
+      "venda"
+    ],
+    "terra": [
+      "serra"
+    ],
+    "teto": [
+      "neto",
+      "reto",
+      "tato"
+    ],
+    "teu": [
+      "ceu",
+      "meu",
+      "tem"
+    ],
+    "tia": [
+      "bia",
+      "dia",
+      "jia",
+      "pia",
+      "ria",
+      "tio",
+      "tua",
+      "via"
+    ],
+    "time": [
+      "teme",
+      "vime"
+    ],
+    "tina": [
+      "mina",
+      "nina",
+      "pina",
+      "tira",
+      "tona",
+      "tuna"
+    ],
+    "tinta": [
+      "cinta",
+      "pinta"
+    ],
+    "tio": [
+      "fio",
+      "rio",
+      "tao",
+      "tia"
+    ],
+    "tipo": [
+      "tiro",
+      "topo"
+    ],
+    "tira": [
+      "gira",
+      "lira",
+      "mira",
+      "pira",
+      "tara",
+      "tina",
+      "tiro",
+      "tora",
+      "vira"
+    ],
+    "tirar": [
+      "girar",
+      "mirar",
+      "virar"
+    ],
+    "tiro": [
+      "giro",
+      "tipo",
+      "tira",
+      "toro"
+    ],
+    "toca": [
+      "boca",
+      "foca",
+      "roca",
+      "taca",
+      "teca",
+      "toco",
+      "toda",
+      "toga",
+      "tona",
+      "topa",
+      "tora",
+      "tosa"
+    ],
+    "toco": [
+      "coco",
+      "poco",
+      "taco",
+      "toca",
+      "todo",
+      "tono",
+      "topo",
+      "toro"
+    ],
+    "toda": [
+      "moda",
+      "poda",
+      "roda",
+      "soda",
+      "toca",
+      "todo",
+      "toga",
+      "tona",
+      "topa",
+      "tora",
+      "tosa"
+    ],
+    "todo": [
+      "toco",
+      "toda",
+      "tono",
+      "topo",
+      "toro",
+      "tudo"
+    ],
+    "toga": [
+      "ioga",
+      "joga",
+      "toca",
+      "toda",
+      "tona",
+      "topa",
+      "tora",
+      "tosa"
+    ],
+    "tom": [
+      "bom",
+      "tem"
+    ],
+    "tona": [
+      "dona",
+      "lona",
+      "tina",
+      "toca",
+      "toda",
+      "toga",
+      "tono",
+      "topa",
+      "tora",
+      "tosa",
+      "tuna",
+      "zona"
+    ],
+    "tonel": [
+      "tunel"
+    ],
+    "tono": [
+      "dono",
+      "mono",
+      "sono",
+      "toco",
+      "todo",
+      "tona",
+      "topo",
+      "toro"
+    ],
+    "topa": [
+      "copa",
+      "popa",
+      "sopa",
+      "tapa",
+      "toca",
+      "toda",
+      "toga",
+      "tona",
+      "topo",
+      "tora",
+      "tosa"
+    ],
+    "topo": [
+      "copo",
+      "tipo",
+      "toco",
+      "todo",
+      "tono",
+      "topa",
+      "toro"
+    ],
+    "tora": [
+      "cora",
+      "fora",
+      "hora",
+      "mora",
+      "nora",
+      "pora",
+      "tara",
+      "tira",
+      "toca",
+      "toda",
+      "toga",
+      "tona",
+      "topa",
+      "toro",
+      "tosa"
+    ],
+    "tordo": [
+      "gordo",
+      "torto"
+    ],
+    "toro": [
+      "tiro",
+      "toco",
+      "todo",
+      "tono",
+      "topo",
+      "tora"
+    ],
+    "torre": [
+      "corre"
+    ],
+    "torta": [
+      "horta",
+      "porta",
+      "torto"
+    ],
+    "torto": [
+      "tordo",
+      "torta"
+    ],
+    "tosa": [
+      "rosa",
+      "toca",
+      "toda",
+      "toga",
+      "tona",
+      "topa",
+      "tora"
+    ],
+    "tosse": [
+      "posse"
+    ],
+    "touro": [
+      "louro"
+    ],
+    "traca": [
+      "graca",
+      "praca",
+      "troca"
+    ],
+    "trago": [
+      "trigo"
+    ],
+    "trave": [
+      "grave"
+    ],
+    "trem": [
+      "tres"
+    ],
+    "treno": [
+      "trevo",
+      "trono"
+    ],
+    "tres": [
+      "trem"
+    ],
+    "trevo": [
+      "treno"
+    ],
+    "tribo": [
+      "trigo"
+    ],
+    "trigo": [
+      "trago",
+      "tribo"
+    ],
+    "tripa": [
+      "tropa"
+    ],
+    "troca": [
+      "broca",
+      "traca",
+      "troco",
+      "tropa"
+    ],
+    "troco": [
+      "troca",
+      "trono"
+    ],
+    "trono": [
+      "treno",
+      "troco"
+    ],
+    "tropa": [
+      "tripa",
+      "troca"
+    ],
+    "tua": [
+      "cua",
+      "dua",
+      "lua",
+      "nua",
+      "pua",
+      "rua",
+      "sua",
+      "tia"
+    ],
+    "tuba": [
+      "cuba",
+      "fuba",
+      "juba",
+      "tubo",
+      "tuna"
+    ],
+    "tubo": [
+      "cubo",
+      "tuba",
+      "tudo"
+    ],
+    "tudo": [
+      "mudo",
+      "todo",
+      "tubo"
+    ],
+    "tuna": [
+      "duna",
+      "tina",
+      "tona",
+      "tuba"
+    ],
+    "tunel": [
+      "tonel"
+    ],
+    "ufa": [
+      "uva"
+    ],
+    "uva": [
+      "ufa"
+    ],
+    "vaca": [
+      "caca",
+      "faca",
+      "jaca",
+      "maca",
+      "raca",
+      "saca",
+      "taca",
+      "vaga",
+      "vala",
+      "vara"
+    ],
+    "vaga": [
+      "caga",
+      "paga",
+      "vaca",
+      "vago",
+      "vala",
+      "vara"
+    ],
+    "vagao": [
+      "vagar"
+    ],
+    "vagar": [
+      "pagar",
+      "vagao"
+    ],
+    "vago": [
+      "lago",
+      "mago",
+      "pago",
+      "vaga",
+      "vaso"
+    ],
+    "vala": [
+      "bala",
+      "cala",
+      "fala",
+      "gala",
+      "mala",
+      "pala",
+      "rala",
+      "sala",
+      "tala",
+      "vaca",
+      "vaga",
+      "vale",
+      "vara",
+      "vela",
+      "vila"
+    ],
+    "vale": [
+      "vala"
+    ],
+    "valor": [
+      "calor",
+      "vapor"
+    ],
+    "vapor": [
+      "valor"
+    ],
+    "vara": [
+      "cara",
+      "para",
+      "rara",
+      "tara",
+      "vaca",
+      "vaga",
+      "vala",
+      "vera",
+      "vira"
+    ],
+    "vario": [
+      "vazio"
+    ],
+    "vaso": [
+      "caso",
+      "raso",
+      "vago"
+    ],
+    "vazio": [
+      "vario"
+    ],
+    "vela": [
+      "bela",
+      "cela",
+      "gela",
+      "mela",
+      "nela",
+      "rela",
+      "sela",
+      "tela",
+      "vala",
+      "velo",
+      "vena",
+      "vera",
+      "vila"
+    ],
+    "velo": [
+      "belo",
+      "gelo",
+      "selo",
+      "vela"
+    ],
+    "vena": [
+      "cena",
+      "pena",
+      "sena",
+      "vela",
+      "vera"
+    ],
+    "venda": [
+      "tenda"
+    ],
+    "vento": [
+      "lento"
+    ],
+    "ver": [
+      "vez"
+    ],
+    "vera": [
+      "pera",
+      "vara",
+      "vela",
+      "vena",
+      "vira"
+    ],
+    "verde": [
+      "verme"
+    ],
+    "verme": [
+      "verde"
+    ],
+    "vez": [
+      "ver"
+    ],
+    "via": [
+      "bia",
+      "dia",
+      "jia",
+      "pia",
+      "ria",
+      "tia",
+      "vim",
+      "voa"
+    ],
+    "vida": [
+      "lida",
+      "vila",
+      "vira",
+      "viva"
+    ],
+    "vila": [
+      "fila",
+      "mila",
+      "vala",
+      "vela",
+      "vida",
+      "vira",
+      "viva"
+    ],
+    "vim": [
+      "fim",
+      "mim",
+      "rim",
+      "sim",
+      "via"
+    ],
+    "vime": [
+      "time"
+    ],
+    "vinho": [
+      "ninho",
+      "pinho"
+    ],
+    "vira": [
+      "gira",
+      "lira",
+      "mira",
+      "pira",
+      "tira",
+      "vara",
+      "vera",
+      "vida",
+      "vila",
+      "viva"
+    ],
+    "virar": [
+      "girar",
+      "mirar",
+      "tirar"
+    ],
+    "viva": [
+      "vida",
+      "vila",
+      "vira",
+      "vivo"
+    ],
+    "vivo": [
+      "viva",
+      "vovo"
+    ],
+    "voa": [
+      "boa",
+      "doa",
+      "moa",
+      "poa",
+      "via",
+      "voo",
+      "vou"
+    ],
+    "voar": [
+      "soar"
+    ],
+    "voce": [
+      "doce"
+    ],
+    "voltar": [
+      "soltar"
+    ],
+    "voo": [
+      "moo",
+      "voa",
+      "vou"
+    ],
+    "vota": [
+      "bota",
+      "gota",
+      "nota",
+      "rota",
+      "voto"
+    ],
+    "voto": [
+      "foto",
+      "moto",
+      "vota",
+      "vovo"
+    ],
+    "vou": [
+      "sou",
+      "voa",
+      "voo"
+    ],
+    "vovo": [
+      "novo",
+      "vivo",
+      "voto"
+    ],
+    "zinco": [
+      "cinco"
+    ],
+    "zona": [
+      "dona",
+      "lona",
+      "tona"
+    ]
+  }
+}
