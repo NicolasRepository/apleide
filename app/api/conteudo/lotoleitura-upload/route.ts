@@ -1,24 +1,10 @@
 import { NextResponse } from 'next/server';
-import sharp from 'sharp';
 import { getRequestProfile } from '@/lib/supabase/auth-helpers';
 import { isAuthorized, isPending } from '@/lib/types';
 import { createSupabaseAdminClient } from '@/lib/supabase/admin';
 
 // Tamanho máximo aceito (5 MB). Protege o bucket público contra uploads abusivos.
 const MAX_SIZE = 5 * 1024 * 1024;
-
-// Limites de dimensão e de pixels totais para mitigar "decompression bombs":
-// um arquivo pequeno em bytes pode declarar dimensões enormes e estourar a
-// memória ao ser decodificado. Rejeitamos antes de qualquer gravação.
-const MAX_DIMENSION = 4096;
-const MAX_PIXELS = 24_000_000;
-
-// Formato de saída único e seguro. Em vez de reaproveitar os bytes originais
-// (que podem ser poliglota/malformados mesmo com cabeçalho raster válido),
-// sempre REPROCESSAMOS os pixels e re-encodamos para WEBP. A extensão e o
-// contentType armazenados passam a refletir o formato re-encodado.
-const OUTPUT_EXT = 'webp';
-const OUTPUT_MIME = 'image/webp';
 
 // Tipos raster permitidos: validamos pelos bytes reais (magic numbers), nunca
 // pelo Content-Type declarado nem pela extensão do nome do arquivo (que vêm do
@@ -130,51 +116,22 @@ export async function POST(request: Request) {
     );
   }
 
-  // A detecção por magic bytes acima já rejeitou SVG e não-raster. Agora
-  // decodificamos de fato com o sharp para (1) garantir que os pixels são
-  // válidos e (2) reprocessá-los, descartando qualquer payload poliglota
-  // escondido após o cabeçalho. limitInputPixels e fail: 'error' protegem
-  // contra imagens malformadas ou com dimensões abusivas durante o decode.
-  let reencoded: Buffer;
-  try {
-    const image = sharp(bytes, { limitInputPixels: MAX_PIXELS, failOn: 'error' });
-    const metadata = await image.metadata();
-    const width = metadata.width;
-    const height = metadata.height;
-
-    if (
-      !width ||
-      !height ||
-      width > MAX_DIMENSION ||
-      height > MAX_DIMENSION ||
-      width * height > MAX_PIXELS
-    ) {
-      return NextResponse.json(
-        { error: 'A imagem excede as dimensões máximas permitidas' },
-        { status: 400 }
-      );
-    }
-
-    // .rotate() aplica a orientação EXIF e, como NÃO chamamos withMetadata(),
-    // todos os metadados (incluindo EXIF) são descartados no re-encode.
-    reencoded = await image.rotate().webp().toBuffer();
-  } catch {
-    // Imagem malformada que passou pelo sniff de cabeçalho: 400, nunca 500,
-    // e sem gravar nada no bucket.
-    return NextResponse.json(
-      { error: 'Não foi possível processar a imagem enviada' },
-      { status: 400 }
-    );
-  }
-
-  // Extensão e contentType refletem o formato re-encodado (WEBP), não o
-  // detectado nem o nome do arquivo do cliente.
-  const path = `${crypto.randomUUID()}.${OUTPUT_EXT}`;
+  // Esta imagem é PÚBLICA e renderizada INLINE no jogo (lotoleitura_words.image_url),
+  // então NÃO a transformamos em download-only. A base de segurança para o serving
+  // inline é a allowlist estrita por magic byte (JPEG/PNG/GIF/WEBP; SVG rejeitado
+  // acima) somada ao cap de tamanho: formatos raster permitidos não executam script
+  // dentro de um <img>. Guardamos os BYTES ORIGINAIS validados, com extensão e
+  // contentType derivados do magic byte detectado (nunca do nome/Content-Type do
+  // cliente).
+  //
+  // Trade-off explícito: sem o re-encode, o EXIF e demais metadados são RETIDOS e
+  // não há recompressão dos pixels.
+  const path = `${crypto.randomUUID()}.${detected.ext}`;
   const admin = createSupabaseAdminClient();
 
   const { error: uploadError } = await admin.storage
     .from('lotoleitura-images')
-    .upload(path, reencoded, { contentType: OUTPUT_MIME });
+    .upload(path, bytes, { contentType: detected.mime });
 
   if (uploadError) {
     console.error('lotoleitura-upload upload falhou:', uploadError);

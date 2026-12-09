@@ -3,7 +3,8 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 // Estado controlado por teste: quem é o chamador, o snapshot do perfil e
 // eventuais erros de storage/insert. A rota autoriza via getRequestProfile e
-// grava via o cliente admin (service_role); o sharp também é mockado.
+// grava via o cliente admin (service_role). Sem sharp: imagens raster e PDF são
+// gravados com os bytes originais.
 const state: {
   caller: { id: string; role: string; account_status?: string } | null;
   profile: { full_name: string | null; email: string | null } | null;
@@ -15,8 +16,6 @@ const state: {
   lastUploadBody: unknown;
   lastInsert: Record<string, unknown> | null;
   uploadCalls: number;
-  sharpMetadata: { width?: number; height?: number };
-  sharpThrows: boolean;
 } = {
   caller: null,
   profile: { full_name: 'Maria Aluna', email: 'maria@test.dev' },
@@ -28,40 +27,7 @@ const state: {
   lastUploadBody: null,
   lastInsert: null,
   uploadCalls: 0,
-  sharpMetadata: { width: 800, height: 600 },
-  sharpThrows: false,
 };
-
-// Buffer sentinela devolvido pelo re-encode do sharp. Prova que é ELE que vai
-// ao storage, e não os bytes originais.
-const REENCODED = Buffer.from('reencoded-webp-bytes');
-
-vi.mock('sharp', () => {
-  const factory = vi.fn(() => {
-    if (state.sharpThrows) {
-      throw new Error('Input buffer contains unsupported image format');
-    }
-    const instance: {
-      metadata: () => Promise<{ width?: number; height?: number }>;
-      rotate: () => typeof instance;
-      webp: () => typeof instance;
-      toBuffer: () => Promise<Buffer>;
-    } = {
-      metadata: async () => {
-        if (state.sharpThrows) throw new Error('metadata failed');
-        return state.sharpMetadata;
-      },
-      rotate: () => instance,
-      webp: () => instance,
-      toBuffer: async () => {
-        if (state.sharpThrows) throw new Error('toBuffer failed');
-        return REENCODED;
-      },
-    };
-    return instance;
-  });
-  return { default: factory };
-});
 
 vi.mock('@/lib/supabase/auth-helpers', () => ({
   getRequestProfile: vi.fn(async () => state.caller),
@@ -154,8 +120,6 @@ beforeEach(() => {
   state.lastUploadBody = null;
   state.lastInsert = null;
   state.uploadCalls = 0;
-  state.sharpMetadata = { width: 800, height: 600 };
-  state.sharpThrows = false;
 });
 
 describe('POST /api/feedback', () => {
@@ -227,20 +191,20 @@ describe('POST /api/feedback', () => {
     expect(state.lastInsert).toBeNull();
   });
 
-  it('re-encoda imagem raster para WEBP e sobe o buffer reprocessado', async () => {
+  it('grava os bytes originais da imagem raster com mime/extensão detectados', async () => {
     state.caller = { id: 'u1', role: 'usuario_comum' };
-    // Nome/Content-Type enganosos: o servidor usa o formato de saída WEBP.
+    // Nome/Content-Type enganosos: o servidor usa o tipo detectado por magic byte.
     const res = await POST(
       feedbackRequest({ file: { bytes: PNG, filename: 'foto.txt', type: 'text/plain' } })
     );
     expect(res.status).toBe(200);
-    expect(state.lastUploadPath).toMatch(/\.webp$/);
-    expect(state.lastContentType).toBe('image/webp');
-    expect(state.lastUploadBody).toBe(REENCODED);
-    expect(state.lastInsert).toMatchObject({
-      attachment_mime: 'image/webp',
-    });
-    expect((state.lastInsert as Record<string, unknown>).attachment_path).toMatch(/\.webp$/);
+    expect(state.lastUploadPath).toMatch(/\.png$/);
+    expect(state.lastContentType).toBe('image/png');
+    // O que subiu são os BYTES ORIGINAIS, não um buffer re-encodado.
+    const body = state.lastUploadBody as Uint8Array;
+    expect(Array.from(body)).toEqual(Array.from(PNG));
+    expect(state.lastInsert).toMatchObject({ attachment_mime: 'image/png' });
+    expect((state.lastInsert as Record<string, unknown>).attachment_path).toMatch(/\.png$/);
   });
 
   it('aceita PDF válido (%PDF-) guardando os bytes originais como application/pdf', async () => {
@@ -265,15 +229,6 @@ describe('POST /api/feedback', () => {
     expect(res.status).toBe(400);
     const json = await res.json();
     expect(json.error).toBe('O anexo excede o tamanho máximo de 10 MB');
-    expect(state.uploadCalls).toBe(0);
-    expect(state.lastInsert).toBeNull();
-  });
-
-  it('retorna 400 (nunca 500) quando o sharp falha e não sobe nada', async () => {
-    state.caller = { id: 'u1', role: 'usuario_comum' };
-    state.sharpThrows = true;
-    const res = await POST(feedbackRequest({ file: { bytes: PNG } }));
-    expect(res.status).toBe(400);
     expect(state.uploadCalls).toBe(0);
     expect(state.lastInsert).toBeNull();
   });
