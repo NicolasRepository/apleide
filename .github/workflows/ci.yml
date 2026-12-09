@@ -27,16 +27,14 @@ jobs:
       - name: Configura Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       # Usamos `npm install` (e não `npm ci`) porque o package-lock.json ainda
-      # não inclui as devDependencies de teste nem o campo `overrides`. Assim o
-      # install atualiza a árvore a partir do package.json sem exigir um lock em
-      # sincronia. Quando o lock for regenerado e commitado, pode-se trocar por
-      # `npm ci` + `cache: npm` no passo acima para builds mais reproduzíveis.
-      # Os binários de plataforma do sharp agora vêm do bloco `optionalDependencies`
-      # do package.json, então o próprio runner linux-x64 do CI também recebe o
-      # binário nativo (@img/sharp-linux-x64 + @img/sharp-libvips-linux-x64).
+      # está desatualizado: ele não lista as devDependencies de teste nem o campo
+      # `overrides`. Assim o install atualiza a árvore a partir do package.json
+      # sem exigir um lock em sincronia. Quando o lock for regenerado e commitado,
+      # pode-se trocar por `npm ci` + `cache: npm` no passo acima para builds mais
+      # reproduzíveis.
       - name: Instala dependências
         run: npm install
 

@@ -69,7 +69,7 @@ export default function RecuperarSenhaPage() {
     <div className="min-h-screen flex flex-col bg-gradient-to-b from-brand-50 to-white">
       <Navbar />
 
-      <div className="flex-1 flex items-center justify-center px-4 py-12">
+      <div id="conteudo" className="flex-1 flex items-center justify-center px-4 py-12">
         <Card className="w-full max-w-md border-2 border-brand-100 shadow-xl shadow-brand-500/10">
           <CardHeader className="space-y-1 text-center">
             <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-500 text-white shadow-lg shadow-brand-500/30">

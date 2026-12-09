@@ -9,6 +9,8 @@ import { Footer } from '@/components/site/Footer';
 import { Card } from '@/components/ui/card';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { FeedbackPanel } from '@/components/admin/FeedbackPanel';
 import {
   Select,
   SelectContent,
@@ -156,9 +158,16 @@ export default function AdminPage() {
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
-      <main className="flex-1 container mx-auto px-4 py-10">
-        <h1 className="text-2xl font-bold mb-6">Administração de Usuários</h1>
-        <Card className="p-4 overflow-x-auto">
+      <main id="conteudo" className="flex-1 container mx-auto px-4 py-10">
+        <h1 className="text-2xl font-bold mb-6">Administração</h1>
+        <Tabs defaultValue="usuarios">
+          <TabsList>
+            <TabsTrigger value="usuarios">Usuários</TabsTrigger>
+            <TabsTrigger value="feedbacks">Feedbacks</TabsTrigger>
+          </TabsList>
+          <TabsContent value="usuarios" className="space-y-6">
+            <h2 className="text-xl font-semibold">Usuários</h2>
+            <Card className="p-4 overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>
@@ -268,7 +277,12 @@ export default function AdminPage() {
               ))}
             </TableBody>
           </Table>
-        </Card>
+            </Card>
+          </TabsContent>
+          <TabsContent value="feedbacks">
+            <FeedbackPanel />
+          </TabsContent>
+        </Tabs>
       </main>
       <Footer />
     </div>
