@@ -229,7 +229,7 @@ export default function ConteudoPage() {
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
-      <main className="flex-1 container mx-auto px-4 py-10 max-w-2xl">
+      <main id="conteudo" className="flex-1 container mx-auto px-4 py-10 max-w-2xl">
         <h1 className="text-2xl font-bold mb-6">Criação de Conteúdo</h1>
         <Tabs defaultValue="musica">
           <TabsList className="mb-6">

@@ -133,7 +133,7 @@ export default function FeedbackPage() {
     <div className="min-h-screen flex flex-col bg-white">
       <Navbar />
 
-      <main className="flex-1 mx-auto max-w-2xl w-full px-4 py-12 md:px-6 md:py-16">
+      <main id="conteudo" className="flex-1 mx-auto max-w-2xl w-full px-4 py-12 md:px-6 md:py-16">
         <div className="mb-8">
           <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-gray-900 mb-2">
             <span className="text-brand-500">Feedback</span>

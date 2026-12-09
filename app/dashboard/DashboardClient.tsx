@@ -71,7 +71,7 @@ export function DashboardClient({ games, songsCount, lotoWordsCount, dataLoading
     return (
       <div className="min-h-screen flex flex-col bg-gradient-to-b from-brand-50/50 to-white">
         <Navbar />
-        <main className="flex-1 mx-auto max-w-7xl w-full px-4 py-8 md:px-6 md:py-12">
+        <main id="conteudo" className="flex-1 mx-auto max-w-7xl w-full px-4 py-8 md:px-6 md:py-12">
           <div className="mb-8">
             <Skeleton className="h-10 w-72 mb-3" />
             <Skeleton className="h-5 w-96" />
@@ -89,7 +89,7 @@ export function DashboardClient({ games, songsCount, lotoWordsCount, dataLoading
   return (
     <div className="min-h-screen flex flex-col bg-gradient-to-b from-brand-50/50 to-white">
       <Navbar />
-      <main className="flex-1 mx-auto max-w-7xl w-full px-4 py-8 md:px-6 md:py-12">
+      <main id="conteudo" className="flex-1 mx-auto max-w-7xl w-full px-4 py-8 md:px-6 md:py-12">
         <div className="mb-8">
           <h1 className="text-3xl md:text-4xl font-bold text-gray-900">
             Olá, <span className="text-brand-500">{profile?.full_name?.split(' ')[0] ?? 'Aluno'}</span>!

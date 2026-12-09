@@ -13,7 +13,7 @@ export default function TermosPage() {
     <div className="min-h-screen flex flex-col bg-white">
       <Navbar />
 
-      <main className="flex-1 mx-auto max-w-4xl w-full px-4 py-12 md:px-6 md:py-20">
+      <main id="conteudo" className="flex-1 mx-auto max-w-4xl w-full px-4 py-12 md:px-6 md:py-20">
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
             <span className="text-brand-500">Termos de Uso</span>

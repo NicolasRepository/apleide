@@ -76,7 +76,7 @@ export default function PerfilPage() {
     return (
       <div className="min-h-screen flex flex-col bg-gradient-to-b from-brand-50/50 to-white">
         <Navbar />
-        <main className="flex-1 mx-auto max-w-4xl w-full px-4 py-8 md:px-6 md:py-12">
+        <main id="conteudo" className="flex-1 mx-auto max-w-4xl w-full px-4 py-8 md:px-6 md:py-12">
           <ProfileSkeleton />
         </main>
         <Footer />
@@ -90,7 +90,7 @@ export default function PerfilPage() {
     <div className="min-h-screen flex flex-col bg-gradient-to-b from-brand-50/50 to-white">
       <Navbar />
 
-      <main className="flex-1 mx-auto max-w-4xl w-full px-4 py-8 md:px-6 md:py-12">
+      <main id="conteudo" className="flex-1 mx-auto max-w-4xl w-full px-4 py-8 md:px-6 md:py-12">
         {/* Profile header */}
         <Card className="p-6 mb-8 border-2 border-brand-100">
           <div className="flex items-center gap-4">
