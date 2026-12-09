@@ -75,6 +75,31 @@ CREATE TABLE IF NOT EXISTS user_progress (
 
 ALTER TABLE user_progress ENABLE ROW LEVEL SECURITY;
 
+-- 5. FEEDBACK (Caixa de feedback: reclamações / sugestões / bug)
+--    Recebe os envios da caixa de feedback do site. Qualquer usuário logado e
+--    com e-mail confirmado (aluno ou professor, aprovado ou não) pode enviar.
+--    O fluxo é "enviar e pronto": o usuário NÃO tem tela de histórico; somente o
+--    admin lê tudo pela área administrativa (caminho service_role). Guardamos um
+--    snapshot de nome/e-mail de quem enviou para a listagem admin ser
+--    autossuficiente. O anexo opcional (1 arquivo, PDF ou imagem) fica fora do
+--    banco, no bucket PRIVADO `feedback-anexos` (criado manualmente no Supabase
+--    Storage); aqui guardamos apenas o caminho e o mime real validado no servidor.
+CREATE TABLE IF NOT EXISTS feedback (
+  id               UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id          UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  submitter_name   TEXT,
+  submitter_email  TEXT NOT NULL,
+  category         TEXT NOT NULL CHECK (category IN ('reclamacao', 'sugestao', 'bug')),
+  message          TEXT NOT NULL CHECK (char_length(message) <= 4000),
+  attachment_path  TEXT,
+  attachment_mime  TEXT,
+  status           TEXT NOT NULL DEFAULT 'novo'
+                   CHECK (status IN ('novo', 'lido', 'resolvido')),
+  created_at       TIMESTAMPTZ DEFAULT now()
+);
+
+ALTER TABLE feedback ENABLE ROW LEVEL SECURITY;
+
 -- ============================================================
 -- POLÍTICAS DE SEGURANÇA (RLS - Row Level Security)
 -- ============================================================
@@ -173,6 +198,17 @@ DROP POLICY IF EXISTS "delete_own_progress" ON user_progress;
 CREATE POLICY "delete_own_progress" ON user_progress
   FOR DELETE TO authenticated USING (auth.uid() = user_id);
 
+-- FEEDBACK: "enviar e pronto". Com RLS habilitada e exatamente uma política
+-- (só de INSERT), o usuário logado (papel 'authenticated', via chave anon) pode
+-- apenas inserir a própria linha (auth.uid() = user_id) e NÃO consegue ler,
+-- alterar ou apagar nenhum feedback — nem o seu. Não há política de SELECT,
+-- UPDATE ou DELETE propositalmente: isso implementa, no banco, a ausência de
+-- tela de histórico. Toda a leitura administrativa e a troca de status passam
+-- pelo caminho service_role (lib/supabase/admin.ts), que ignora RLS.
+DROP POLICY IF EXISTS "insert_own_feedback" ON feedback;
+CREATE POLICY "insert_own_feedback" ON feedback
+  FOR INSERT TO authenticated WITH CHECK (auth.uid() = user_id);
+
 -- ============================================================
 -- ÍNDICES
 -- ============================================================
@@ -180,6 +216,8 @@ CREATE INDEX IF NOT EXISTS idx_games_subject_id ON games(subject_id);
 CREATE INDEX IF NOT EXISTS idx_games_school_year ON games(school_year);
 CREATE INDEX IF NOT EXISTS idx_user_progress_user_id ON user_progress(user_id);
 CREATE INDEX IF NOT EXISTS idx_user_progress_game_id ON user_progress(game_id);
+CREATE INDEX IF NOT EXISTS idx_feedback_created_at ON feedback(created_at);
+CREATE INDEX IF NOT EXISTS idx_feedback_user_id ON feedback(user_id);
 
 -- ============================================================
 -- TRIGGER: criar profile automaticamente no signup

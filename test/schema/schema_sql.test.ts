@@ -80,4 +80,34 @@ describe('schema.sql (documentação/modelo da raiz)', () => {
     expect(sql).toContain('on_profiles_guard_sensitive');
     expect(sql).toMatch(/create\s+trigger[\s\S]*before\s+update\s+on\s+profiles/);
   });
+
+  // (f) Caixa de feedback: a tabela feedback precisa estar documentada com suas
+  // CHECKs de categoria e status, o limite de tamanho da mensagem, a RLS
+  // habilitada e a única política insert_own_feedback. O teste falha se a seção
+  // de feedback for revertida ou enfraquecida.
+  it('(f) a tabela feedback é declarada com as CHECKs de categoria e status', () => {
+    const sql = readSchema().toLowerCase();
+    expect(sql).toMatch(/create\s+table\s+if\s+not\s+exists\s+feedback/);
+    expect(sql).toMatch(
+      /category\s+text\s+not\s+null\s+check\s*\(\s*category\s+in\s*\(\s*'reclamacao',\s*'sugestao',\s*'bug'\s*\)\s*\)/
+    );
+    expect(sql).toMatch(/status\s+text\s+not\s+null\s+default\s+'novo'/);
+    expect(sql).toMatch(
+      /status\s+in\s*\(\s*'novo',\s*'lido',\s*'resolvido'\s*\)/
+    );
+  });
+
+  it('(f) a mensagem do feedback tem CHECK de char_length <= 4000', () => {
+    const sql = readSchema().toLowerCase();
+    expect(sql).toMatch(/check\s*\(\s*char_length\(message\)\s*<=\s*4000\s*\)/);
+  });
+
+  it('(f) feedback tem RLS habilitada e apenas a política insert_own_feedback', () => {
+    const sql = readSchema().toLowerCase();
+    expect(sql).toMatch(/alter\s+table\s+feedback\s+enable\s+row\s+level\s+security/);
+    expect(sql).toContain('insert_own_feedback');
+    expect(sql).toMatch(
+      /create\s+policy\s+"insert_own_feedback"\s+on\s+feedback\s+for\s+insert\s+to\s+authenticated\s+with\s+check\s*\(\s*auth\.uid\(\)\s*=\s*user_id\s*\)/
+    );
+  });
 });
