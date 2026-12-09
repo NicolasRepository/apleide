@@ -1,7 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import { createSupabaseServerClient } from './server';
 import { createSupabaseAdminClient } from './admin';
-import type { UserRole } from '@/lib/types';
+import type { AccountStatus, UserRole } from '@/lib/types';
 
 // Resolve o perfil do solicitante autenticado a partir de DUAS fontes, nesta
 // ordem:
@@ -15,7 +15,7 @@ import type { UserRole } from '@/lib/types';
 // clientes migram do Bearer para o cookie.
 export async function getRequestProfile(
   request: Request
-): Promise<{ id: string; role: UserRole } | null> {
+): Promise<{ id: string; role: UserRole; account_status?: AccountStatus } | null> {
   const token = request.headers.get('authorization')?.replace('Bearer ', '') ?? '';
 
   let userId: string | null = null;
@@ -43,9 +43,9 @@ export async function getRequestProfile(
   const admin = createSupabaseAdminClient();
   const { data: profile } = await admin
     .from('profiles')
-    .select('id, role')
+    .select('id, role, account_status')
     .eq('id', userId)
     .maybeSingle();
 
-  return profile as { id: string; role: UserRole } | null;
+  return profile as { id: string; role: UserRole; account_status?: AccountStatus } | null;
 }
