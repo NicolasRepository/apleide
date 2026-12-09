@@ -10,7 +10,8 @@ import { resolveIcon } from '@/lib/icon-map';
 import { Skeleton } from '@/components/ui/skeleton';
 import { GameCardGridSkeleton } from '@/components/ui/page-skeletons';
 import type { GameRecord, GameType } from '@/lib/types';
-import { Play, Sparkles, Music, ImageIcon, Search, Lock } from 'lucide-react';
+import { isPending } from '@/lib/types';
+import { Play, Sparkles, Music, ImageIcon, Search, Lock, Clock } from 'lucide-react';
 
 // Decide qual contagem (se alguma) o card de um jogo deve exibir.
 // Jogos de lotoleitura/memória usam imagens do banco; jogos baseados em
@@ -94,6 +95,17 @@ export function DashboardClient({ games, songsCount, lotoWordsCount, dataLoading
             Olá, <span className="text-brand-500">{profile?.full_name?.split(' ')[0] ?? 'Aluno'}</span>!
           </h1>
           <p className="text-gray-500 mt-2">Escolha um jogo para começar a aprender brincando</p>
+          {isPending(profile) && (
+            <div className="mt-4 flex items-start gap-2 rounded-lg bg-amber-50 border-2 border-amber-200 px-4 py-3 text-sm text-amber-800">
+              <Clock className="h-4 w-4 shrink-0 mt-0.5" />
+              <span>
+                Sua conta de <span className="font-semibold">professor</span> está{' '}
+                <span className="font-semibold">pendente</span> de aprovação. Confirmar o e-mail não libera os
+                recursos de professor: eles permanecem bloqueados até um administrador liberar o seu acesso.
+                Enquanto isso, você pode usar os jogos como qualquer usuário.
+              </span>
+            </div>
+          )}
           {profile?.role === 'usuario_autorizado' && (
             <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-brand-100 px-4 py-1.5 text-sm font-medium text-brand-700">
               <Sparkles className="h-4 w-4" />

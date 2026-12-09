@@ -14,13 +14,29 @@ import { NextRequest } from 'next/server';
 // Mockamos @supabase/ssr para controlar o retorno de getUser por teste. O teste
 // FALHA se a migração for revertida (volta a checar presença de cookie), pois
 // aqui não há cookie algum e o pass-through depende de getUser -> usuário.
-const state: { user: { id: string } | null } = { user: null };
+const state: {
+  user: { id: string } | null;
+  accountStatus: 'ativo' | 'pendente' | null;
+} = { user: null, accountStatus: 'ativo' };
 
 vi.mock('@supabase/ssr', () => ({
   createServerClient: vi.fn(() => ({
     auth: {
       getUser: vi.fn(async () => ({ data: { user: state.user }, error: null })),
     },
+    // Cadeia from(...).select(...).eq(...).maybeSingle() usada pelo gate de
+    // conta pendente. Devolve account_status configurável por teste. Usa a
+    // MESMA (anon) key do client de cookie; nunca a service_role no edge.
+    from: vi.fn(() => ({
+      select: vi.fn(() => ({
+        eq: vi.fn(() => ({
+          maybeSingle: vi.fn(async () => ({
+            data: state.accountStatus ? { account_status: state.accountStatus } : null,
+            error: null,
+          })),
+        })),
+      })),
+    })),
   })),
 }));
 
@@ -32,6 +48,7 @@ function makeRequest(path: string): NextRequest {
 
 beforeEach(() => {
   state.user = null;
+  state.accountStatus = 'ativo';
 });
 
 describe('middleware (defesa em profundidade)', () => {
@@ -49,19 +66,41 @@ describe('middleware (defesa em profundidade)', () => {
     expect(res.headers.get('location')).toContain('/login');
   });
 
-  it('deixa passar /admin quando getUser devolve um usuário válido', async () => {
+  it('deixa passar /admin quando getUser devolve um usuário válido e ativo', async () => {
     state.user = { id: 'user-1' };
+    state.accountStatus = 'ativo';
     const res = await middleware(makeRequest('/admin'));
     // NextResponse.next() não define redirecionamento.
     expect(res.headers.get('location')).toBeNull();
     expect(res.status).toBe(200);
   });
 
-  it('deixa passar /conteudo quando getUser devolve um usuário válido', async () => {
+  it('deixa passar /conteudo quando getUser devolve um usuário válido e ativo', async () => {
     state.user = { id: 'user-1' };
+    state.accountStatus = 'ativo';
     const res = await middleware(makeRequest('/conteudo'));
     expect(res.headers.get('location')).toBeNull();
     expect(res.status).toBe(200);
+  });
+
+  it('redireciona /conteudo para /dashboard quando a conta está pendente', async () => {
+    state.user = { id: 'user-1' };
+    state.accountStatus = 'pendente';
+    const res = await middleware(makeRequest('/conteudo'));
+    expect([307, 308]).toContain(res.status);
+    const location = res.headers.get('location');
+    expect(location).toContain('/dashboard');
+    expect(location).toContain('pendente=1');
+  });
+
+  it('redireciona /admin para /dashboard quando a conta está pendente', async () => {
+    state.user = { id: 'user-1' };
+    state.accountStatus = 'pendente';
+    const res = await middleware(makeRequest('/admin'));
+    expect([307, 308]).toContain(res.status);
+    const location = res.headers.get('location');
+    expect(location).toContain('/dashboard');
+    expect(location).toContain('pendente=1');
   });
 
   it('escopa o matcher apenas para /admin e /conteudo', () => {
