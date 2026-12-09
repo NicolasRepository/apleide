@@ -94,7 +94,7 @@
 
 > Acrescente novas entradas no topo desta lista, sempre com data.
 
-- **2026-12-09** — Forçado o binário nativo do `sharp` para dentro das funções
+- **2026-12-09**: Forçado o binário nativo do `sharp` para dentro das funções
   serverless via `experimental.outputFileTracingIncludes` no `next.config.js` e
   removido o `installCommand` do `vercel.json`.
   - **Causa raiz (confirmada por evidência):** o `@img/sharp-linux-x64` é carregado
