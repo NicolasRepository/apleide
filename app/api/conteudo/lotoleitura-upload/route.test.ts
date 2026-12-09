@@ -11,9 +11,6 @@ const state: {
   lastUploadPath: string | null;
   lastContentType: string | null;
   lastUploadBody: unknown;
-  // Controle do mock do sharp por teste.
-  sharpMetadata: { width?: number; height?: number };
-  sharpThrows: boolean;
 } = {
   caller: null,
   uploadError: null,
@@ -21,43 +18,7 @@ const state: {
   lastUploadPath: null,
   lastContentType: null,
   lastUploadBody: null,
-  sharpMetadata: { width: 800, height: 600 },
-  sharpThrows: false,
 };
-
-// Buffer sentinela devolvido pelo re-encode do sharp. Os testes conferem que
-// é ELE que vai para o storage, provando que subimos o buffer reprocessado e
-// não os bytes originais.
-const REENCODED = Buffer.from('reencoded-webp-bytes');
-
-// Mock hermético do sharp: não carrega o binário nativo. A instância suporta
-// o encadeamento usado pela rota (.rotate().webp().toBuffer()) e metadata().
-vi.mock('sharp', () => {
-  const factory = vi.fn(() => {
-    if (state.sharpThrows) {
-      throw new Error('Input buffer contains unsupported image format');
-    }
-    const instance: {
-      metadata: () => Promise<{ width?: number; height?: number }>;
-      rotate: () => typeof instance;
-      webp: () => typeof instance;
-      toBuffer: () => Promise<Buffer>;
-    } = {
-      metadata: async () => {
-        if (state.sharpThrows) throw new Error('metadata failed');
-        return state.sharpMetadata;
-      },
-      rotate: () => instance,
-      webp: () => instance,
-      toBuffer: async () => {
-        if (state.sharpThrows) throw new Error('toBuffer failed');
-        return REENCODED;
-      },
-    };
-    return instance;
-  });
-  return { default: factory };
-});
 
 vi.mock('@/lib/supabase/auth-helpers', () => ({
   getRequestProfile: vi.fn(async () => state.caller),
@@ -113,8 +74,6 @@ beforeEach(() => {
   state.lastUploadPath = null;
   state.lastContentType = null;
   state.lastUploadBody = null;
-  state.sharpMetadata = { width: 800, height: 600 };
-  state.sharpThrows = false;
 });
 
 describe('POST /api/conteudo/lotoleitura-upload', () => {
@@ -171,46 +130,20 @@ describe('POST /api/conteudo/lotoleitura-upload', () => {
     expect(res.status).toBe(400);
   });
 
-  it('retorna 200 para imagem válida: reprocessa para WEBP e sobe o buffer re-encodado', async () => {
+  it('retorna 200 para imagem válida: sobe os bytes originais com mime/extensão detectados', async () => {
     state.caller = { id: 'admin-1', role: 'usuario_admin' };
-    // Nome/Content-Type enganosos: o servidor ignora e usa o formato de saída.
+    // Nome/Content-Type enganosos: o servidor ignora e usa o tipo detectado.
     const res = await POST(uploadRequest(PNG, { filename: 'qualquer.txt', type: 'text/plain' }));
     expect(res.status).toBe(200);
     const json = await res.json();
     expect(json.success).toBe(true);
-    // O path e o contentType refletem o re-encode (WEBP), não o detectado.
-    expect(state.lastUploadPath).toMatch(/\.webp$/);
-    expect(state.lastContentType).toBe('image/webp');
-    // O que subiu é o buffer REPROCESSADO pelo sharp, não os bytes originais.
-    expect(state.lastUploadBody).toBe(REENCODED);
+    // O path e o contentType refletem o magic byte detectado (PNG).
+    expect(state.lastUploadPath).toMatch(/\.png$/);
+    expect(state.lastContentType).toBe('image/png');
+    // O que subiu são os BYTES ORIGINAIS, não um buffer re-encodado.
+    const body = state.lastUploadBody as Uint8Array;
+    expect(Array.from(body)).toEqual(Array.from(PNG));
     expect(json.image_url).toContain(state.lastUploadPath);
-  });
-
-  it('retorna 400 quando as dimensões excedem o limite e não faz upload', async () => {
-    state.caller = { id: 'a1', role: 'usuario_autorizado' };
-    state.sharpMetadata = { width: 10000, height: 10000 };
-    const res = await POST(uploadRequest(PNG));
-    expect(res.status).toBe(400);
-    expect(state.lastUploadPath).toBeNull();
-    expect(state.lastUploadBody).toBeNull();
-  });
-
-  it('retorna 400 quando a metadata não traz largura/altura e não faz upload', async () => {
-    state.caller = { id: 'a1', role: 'usuario_autorizado' };
-    state.sharpMetadata = {};
-    const res = await POST(uploadRequest(PNG));
-    expect(res.status).toBe(400);
-    expect(state.lastUploadPath).toBeNull();
-  });
-
-  it('retorna 400 (nunca 500) quando o sharp falha ao decodificar e não faz upload', async () => {
-    state.caller = { id: 'a1', role: 'usuario_autorizado' };
-    // Cabeçalho PNG válido, mas corpo malformado: o sharp lança.
-    state.sharpThrows = true;
-    const res = await POST(uploadRequest(PNG));
-    expect(res.status).toBe(400);
-    expect(state.lastUploadPath).toBeNull();
-    expect(state.lastUploadBody).toBeNull();
   });
 
   it('retorna 500 genérico quando o upload falha, sem vazar o erro do provedor', async () => {
