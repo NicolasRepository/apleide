@@ -1,9 +1,13 @@
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import type { GameRecord } from '@/lib/types';
 
+const authState: { profile: Record<string, unknown> } = {
+  profile: { full_name: 'Maria Silva', role: 'usuario_comum' },
+};
+
 vi.mock('@/lib/auth-context', () => ({
-  useAuth: () => ({ profile: { full_name: 'Maria Silva', role: 'usuario_comum' }, loading: false }),
+  useAuth: () => ({ profile: authState.profile, loading: false }),
 }));
 vi.mock('@/components/site/Navbar', () => ({ Navbar: () => <nav data-testid="navbar" /> }));
 vi.mock('@/components/site/Footer', () => ({ Footer: () => <footer data-testid="footer" /> }));
@@ -25,6 +29,10 @@ const games: GameRecord[] = [
 ];
 
 describe('DashboardClient', () => {
+  beforeEach(() => {
+    authState.profile = { full_name: 'Maria Silva', role: 'usuario_comum' };
+  });
+
   it('mostra o skeleton enquanto carrega', () => {
     const { container } = render(
       <DashboardClient games={[]} songsCount={0} lotoWordsCount={0} dataLoading />
@@ -43,5 +51,17 @@ describe('DashboardClient', () => {
   it('mostra o estado de erro quando loadError é verdadeiro', () => {
     render(<DashboardClient games={[]} songsCount={0} lotoWordsCount={0} loadError />);
     expect(screen.getByText(/Não foi possível carregar os jogos/i)).toBeInTheDocument();
+  });
+
+  it('não mostra o aviso de pendência para conta ativa', () => {
+    render(<DashboardClient games={games} songsCount={0} lotoWordsCount={0} />);
+    expect(screen.queryByText(/pendente de aprovação/i)).not.toBeInTheDocument();
+  });
+
+  it('mostra o aviso de pendência quando a conta está pendente', () => {
+    authState.profile = { full_name: 'Maria Silva', role: 'usuario_comum', account_status: 'pendente' };
+    render(<DashboardClient games={games} songsCount={0} lotoWordsCount={0} />);
+    expect(screen.getByText(/pendente/i)).toBeInTheDocument();
+    expect(screen.getByText(/administrador/i)).toBeInTheDocument();
   });
 });

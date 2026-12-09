@@ -85,6 +85,19 @@ describe('getRequestProfile (Bearer + cookie)', () => {
     expect(profile).toEqual({ id: 'user-cookie', role: 'usuario_autorizado' });
   });
 
+  it('devolve account_status junto de id e role quando presente no perfil', async () => {
+    state.cookieUser = { id: 'user-cookie' };
+    state.profile = { id: 'user-cookie', role: 'usuario_comum', account_status: 'pendente' };
+
+    const profile = await getRequestProfile(requestWith());
+
+    expect(profile).toEqual({
+      id: 'user-cookie',
+      role: 'usuario_comum',
+      account_status: 'pendente',
+    });
+  });
+
   it('retorna null quando não há Bearer nem sessão em cookie', async () => {
     state.bearerUser = null;
     state.cookieUser = null;
