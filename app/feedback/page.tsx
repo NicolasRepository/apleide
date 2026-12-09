@@ -8,6 +8,7 @@ import { Footer } from '@/components/site/Footer';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import {
   Select,
@@ -27,6 +28,7 @@ const CATEGORIES: { value: Category; label: string }[] = [
   { value: 'bug', label: 'Bug' },
 ];
 
+const MAX_TITLE = 150;
 const MAX_MESSAGE = 4000;
 const MAX_FILE_BYTES = 10 * 1024 * 1024; // 10 MB
 
@@ -35,6 +37,7 @@ export default function FeedbackPage() {
   const { user, loading } = useAuth();
 
   const [category, setCategory] = useState<Category>('reclamacao');
+  const [title, setTitle] = useState('');
   const [message, setMessage] = useState('');
   const [file, setFile] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
@@ -73,6 +76,15 @@ export default function FeedbackPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const trimmedTitle = title.trim();
+    if (!trimmedTitle) {
+      toast.error('Escreva um título antes de enviar');
+      return;
+    }
+    if (trimmedTitle.length > MAX_TITLE) {
+      toast.error(`O título deve ter no máximo ${MAX_TITLE} caracteres`);
+      return;
+    }
     const trimmed = message.trim();
     if (!trimmed) {
       toast.error('Escreva uma mensagem antes de enviar');
@@ -85,6 +97,7 @@ export default function FeedbackPage() {
 
     const formData = new FormData();
     formData.append('category', category);
+    formData.append('title', trimmedTitle);
     formData.append('message', message);
     if (file) formData.append('anexo', file);
 
@@ -102,6 +115,7 @@ export default function FeedbackPage() {
       if (res.ok) {
         toast.success('Feedback enviado. Obrigado!');
         setCategory('reclamacao');
+        setTitle('');
         setMessage('');
         setFile(null);
         (e.target as HTMLFormElement).reset();
@@ -149,6 +163,21 @@ export default function FeedbackPage() {
                   ))}
                 </SelectContent>
               </Select>
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="feedback-title">Título</Label>
+              <Input
+                id="feedback-title"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                maxLength={MAX_TITLE}
+                placeholder="Resumo do seu feedback"
+                disabled={busy}
+              />
+              <p className="text-right text-xs text-gray-400">
+                {title.length}/{MAX_TITLE}
+              </p>
             </div>
 
             <div className="space-y-2">
