@@ -61,7 +61,7 @@ export default function HomePage() {
           <div className="absolute bottom-20 right-1/3 text-7xl animate-float" style={{ animationDelay: '0.5s' }}>🧩</div>
         </div>
 
-        <div className="relative mx-auto max-w-7xl px-4 py-16 md:py-24 md:px-6">
+        <div id="conteudo" className="relative mx-auto max-w-7xl px-4 py-16 md:py-24 md:px-6">
           <div className="grid md:grid-cols-2 gap-10 lg:gap-12 items-center">
             <div className="space-y-6 animate-fade-in">
               <div className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-100/70 px-4 py-1.5 text-sm font-medium text-brand-700 backdrop-blur-sm">

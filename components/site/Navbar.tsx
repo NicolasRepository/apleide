@@ -45,7 +45,14 @@ export function Navbar() {
     : profile?.email?.[0]?.toUpperCase() ?? 'U';
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-brand-100/80 bg-white/80 backdrop-blur-md shadow-sm shadow-brand-500/[0.03]">
+    <header className="no-print sticky top-0 z-50 w-full border-b border-brand-100/80 bg-white/80 backdrop-blur-md shadow-sm shadow-brand-500/[0.03]">
+      {/* Pular para o conteúdo: primeiro elemento focável, visível só no foco (categoria 9). */}
+      <a
+        href="#conteudo"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-[60] focus:rounded-lg focus:bg-brand-500 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white focus:shadow-lg"
+      >
+        Pular para o conteúdo
+      </a>
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 md:px-6">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2 transition-transform active:scale-[0.98]">
@@ -66,6 +73,7 @@ export function Navbar() {
             <Link
               key={link.href}
               href={link.href}
+              aria-current={pathname === link.href ? 'page' : undefined}
               className={cn(
                 'px-4 py-2 rounded-lg text-sm font-medium transition-colors',
                 pathname === link.href
@@ -162,6 +170,7 @@ export function Navbar() {
               key={link.href}
               href={link.href}
               onClick={() => setMobileOpen(false)}
+              aria-current={pathname === link.href ? 'page' : undefined}
               className={cn(
                 'block px-4 py-2 rounded-lg text-sm font-medium transition-colors',
                 pathname === link.href
