@@ -30,15 +30,22 @@ jobs:
           node-version: 20
 
       # Usamos `npm install` (e não `npm ci`) porque o package-lock.json ainda
-      # não inclui as devDependencies de teste nem o campo `overrides`. Assim o
+      # está desatualizado: ele não lista o sharp, os binários @img de
+      # plataforma, as devDependencies de teste nem o campo `overrides`. Assim o
       # install atualiza a árvore a partir do package.json sem exigir um lock em
       # sincronia. Quando o lock for regenerado e commitado, pode-se trocar por
       # `npm ci` + `cache: npm` no passo acima para builds mais reproduzíveis.
-      # Os binários de plataforma do sharp agora vêm do bloco `optionalDependencies`
-      # do package.json, então o próprio runner linux-x64 do CI também recebe o
-      # binário nativo (@img/sharp-linux-x64 + @img/sharp-libvips-linux-x64).
+      #
+      # As flags `--include=optional --os=linux --cpu=x64` forçam o npm a
+      # resolver e baixar os binários de plataforma linux-x64 do sharp
+      # (@img/sharp-linux-x64 + @img/sharp-libvips-linux-x64), mesmo com o lock
+      # desatualizado omitindo-os. Sem elas, o runner poderia pular esses
+      # optionalDependencies e o `require('sharp')` falharia ao carregar. Com as
+      # flags, o próprio runner linux-x64 do CI instala o binário nativo e assim
+      # realmente exercita o sharp nos testes/build, espelhando o install da
+      # Vercel (definido em vercel.json).
       - name: Instala dependências
-        run: npm install
+        run: npm install --include=optional --os=linux --cpu=x64
 
       - name: Typecheck (tsc --noEmit)
         run: npm run typecheck

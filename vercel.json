@@ -1,0 +1,3 @@
+{
+  "installCommand": "npm install && npm install --include=optional --os=linux --cpu=x64 sharp"
+}
