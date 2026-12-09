@@ -12,8 +12,6 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Navbar } from '@/components/site/Navbar';
 import { Mail, Lock, User, ArrowRight, AlertCircle, Check, Eye, EyeOff, GraduationCap, BookOpen, MailCheck, Clock } from 'lucide-react';
 
-const ADMIN_EMAIL = 'nicolasalmeidafaria@gmail.com';
-
 export default function CadastroPage() {
   const router = useRouter();
   const { user, signUp, loading } = useAuth();
@@ -56,6 +54,21 @@ export default function CadastroPage() {
       );
       setSubmitting(false);
     } else {
+      // Cadastro de professor: avisa o administrador, pelo servidor, que uma
+      // conta ficou pendente de aprovação. A falha dessa notificação nunca
+      // pode travar o cadastro, então é toda capturada e ignorada para a UX.
+      if (pendingProfessor) {
+        try {
+          await fetch('/api/cadastro/notificar-professor', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, fullName }),
+          });
+        } catch {
+          // Notificação é best-effort: ignoramos qualquer erro de rede.
+        }
+      }
+
       // Login automático foi removido: a conta precisa confirmar o e-mail
       // antes do primeiro acesso, então mostramos uma tela de sucesso em vez
       // de redirecionar para /dashboard.
@@ -89,7 +102,7 @@ export default function CadastroPage() {
                   <span>
                     Como você se cadastrou como <span className="font-semibold">professor</span>, sua conta
                     ficará <span className="font-semibold">pendente</span> até ser liberada por um administrador.
-                    Enviamos um e-mail de aprovação para você e para {ADMIN_EMAIL}.
+                    Já avisamos o responsável pelo site para analisar o seu pedido de acesso.
                   </span>
                 </div>
               )}
@@ -274,8 +287,8 @@ export default function CadastroPage() {
                   <Clock className="h-4 w-4 shrink-0 mt-0.5" />
                   <span>
                     Ao se cadastrar como professor, sua conta ficará <span className="font-semibold">pendente</span> até
-                    ser liberada por um administrador. Um e-mail de confirmação será enviado para você e para{' '}
-                    <span className="font-semibold">{ADMIN_EMAIL}</span> para aprovar o acesso.
+                    ser liberada por um administrador. O responsável pelo site será avisado para analisar e aprovar o
+                    seu acesso.
                   </span>
                 </div>
               )}

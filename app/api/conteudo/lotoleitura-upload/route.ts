@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import sharp from 'sharp';
 import { getRequestProfile } from '@/lib/supabase/auth-helpers';
-import { isAuthorized } from '@/lib/types';
+import { isAuthorized, isPending } from '@/lib/types';
 import { createSupabaseAdminClient } from '@/lib/supabase/admin';
 
 // Tamanho máximo aceito (5 MB). Protege o bucket público contra uploads abusivos.
@@ -77,7 +77,11 @@ export async function POST(request: Request) {
   // quem pode escrever no bucket público. Exige Bearer token válido de um
   // usuario_autorizado/usuario_admin.
   const caller = await getRequestProfile(request);
-  if (!caller || !isAuthorized(caller.role)) {
+  // Defesa em profundidade para o estado 'pendente': uma conta pendente nunca
+  // pode escrever no bucket, mesmo que alguma checagem de papel passasse. Um
+  // professor pendente já tem role 'usuario_comum' e falha em isAuthorized, mas
+  // a rejeição explícita documenta e garante a intenção.
+  if (!caller || isPending(caller) || !isAuthorized(caller.role)) {
     return NextResponse.json({ error: 'Não autorizado' }, { status: 403 });
   }
 
