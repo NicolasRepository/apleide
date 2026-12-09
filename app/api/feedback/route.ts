@@ -1,14 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
-import sharp from 'sharp';
 import { getRequestProfile } from '@/lib/supabase/auth-helpers';
 import { createSupabaseAdminClient } from '@/lib/supabase/admin';
-import {
-  MAX_ATTACHMENT_SIZE,
-  MAX_DIMENSION,
-  MAX_PIXELS,
-  detectRasterImage,
-  isPdf,
-} from '@/lib/feedback/attachment';
+import { MAX_ATTACHMENT_SIZE, detectRasterImage, isPdf } from '@/lib/feedback/attachment';
 
 // Envio da caixa de feedback (reclamação/sugestão/bug) por qualquer usuário
 // logado. É "enviar e pronto": não há histórico para o usuário; só o
@@ -23,9 +16,13 @@ import {
 //     no POST, onde o caller é resolvido).
 //   - Guarda CSRF same-origin (Sec-Fetch-Site/Origin), igual a /api/me/delete.
 //   - Anexo OPCIONAL validado pelos bytes reais (magic numbers): imagens raster
-//     são re-encodadas para WEBP pelo sharp (descarta payloads/metadados); PDF é
-//     aceito só com assinatura '%PDF-' e guardado como está num bucket PRIVADO.
-//     SVG e desconhecidos são rejeitados. Nenhum erro bruto do Supabase vaza.
+//     (JPEG/PNG/GIF/WEBP) e PDF são guardados com os BYTES ORIGINAIS num bucket
+//     PRIVADO. A imagem recebe o mesmo tratamento do PDF: nunca renderiza inline
+//     na origem do site; é entregue apenas por URL assinada de vida curta com
+//     Content-Disposition: attachment (download forçado), então não há vetor de
+//     execução inline e não é preciso re-encodar os pixels. O tipo/extensão vêm
+//     SEMPRE do magic byte detectado, nunca do nome/Content-Type do cliente. SVG
+//     e desconhecidos são rejeitados. Nenhum erro bruto do Supabase vaza.
 
 const VALID_CATEGORIES = ['reclamacao', 'sugestao', 'bug'];
 const MAX_MESSAGE_LENGTH = 4000;
@@ -131,47 +128,23 @@ export async function POST(request: NextRequest) {
     const bytes = new Uint8Array(await file.arrayBuffer());
     let uploadBody: Buffer | Uint8Array;
 
-    if (detectRasterImage(bytes)) {
-      // Imagem raster: decodifica e re-encoda para WEBP, descartando qualquer
-      // payload poliglota/metadado escondido após o cabeçalho. limitInputPixels
-      // e failOn:'error' protegem contra imagens malformadas/abusivas no decode.
-      try {
-        const image = sharp(bytes, { limitInputPixels: MAX_PIXELS, failOn: 'error' });
-        const metadata = await image.metadata();
-        const width = metadata.width;
-        const height = metadata.height;
+    const detected = detectRasterImage(bytes);
 
-        if (
-          !width ||
-          !height ||
-          width > MAX_DIMENSION ||
-          height > MAX_DIMENSION ||
-          width * height > MAX_PIXELS
-        ) {
-          return NextResponse.json(
-            { error: 'A imagem excede as dimensões máximas permitidas' },
-            { status: 400 }
-          );
-        }
-
-        // .rotate() aplica a orientação EXIF e, como NÃO chamamos withMetadata(),
-        // todos os metadados são descartados no re-encode.
-        uploadBody = await image.rotate().webp().toBuffer();
-      } catch {
-        // Imagem malformada que passou pelo sniff de cabeçalho: 400, nunca 500,
-        // e sem gravar nada no bucket.
-        return NextResponse.json(
-          { error: 'Não foi possível processar a imagem enviada' },
-          { status: 400 }
-        );
-      }
-      attachmentMime = 'image/webp';
-      attachmentPath = `${crypto.randomUUID()}.webp`;
+    if (detected) {
+      // Imagem raster: guardamos os BYTES ORIGINAIS, exatamente como o PDF. Não
+      // re-encodamos porque o anexo nunca renderiza inline na origem do site: ele
+      // vive em bucket PRIVADO e só é servido por URL assinada com download
+      // forçado (ver rota de anexo do admin), então não há vetor de execução
+      // inline. O tipo/extensão vêm do magic byte detectado, nunca do nome/
+      // Content-Type enviados pelo cliente.
+      uploadBody = bytes;
+      attachmentMime = detected.mime;
+      attachmentPath = `${crypto.randomUUID()}.${detected.ext}`;
     } else if (isPdf(bytes)) {
-      // PDF não pode ser re-encodado por pixels; guardamos os bytes originais.
-      // A neutralização de qualquer script embutido acontece no download: o
-      // anexo vive em bucket PRIVADO e é servido via URL assinada com
-      // Content-Disposition: attachment (ver rota de anexo do admin).
+      // PDF guardado com os bytes originais. A neutralização de qualquer script
+      // embutido acontece no download: o anexo vive em bucket PRIVADO e é servido
+      // via URL assinada com Content-Disposition: attachment (ver rota de anexo
+      // do admin).
       uploadBody = bytes;
       attachmentMime = 'application/pdf';
       attachmentPath = `${crypto.randomUUID()}.pdf`;

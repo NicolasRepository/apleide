@@ -10,12 +10,6 @@
 // Tamanho máximo aceito para o anexo (10 MB).
 export const MAX_ATTACHMENT_SIZE = 10 * 1024 * 1024;
 
-// Limites de dimensão e de pixels totais para mitigar "decompression bombs":
-// um arquivo pequeno em bytes pode declarar dimensões enormes e estourar a
-// memória ao ser decodificado. Rejeitamos antes de qualquer gravação.
-export const MAX_DIMENSION = 4096;
-export const MAX_PIXELS = 24_000_000;
-
 // Tipos raster permitidos, detectados pelos bytes reais.
 export type DetectedImage = { ext: string; mime: string };
 
