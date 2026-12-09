@@ -27,7 +27,7 @@ jobs:
       - name: Configura Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       # Usamos `npm install` (e não `npm ci`) porque o package-lock.json ainda
       # está desatualizado: ele não lista o sharp, os binários @img de
