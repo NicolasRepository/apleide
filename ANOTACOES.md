@@ -172,3 +172,15 @@
   nativo em vez de traceá-lo. **A confirmar** após redeploy sem cache.
 - **2026-12-09** — Criado este arquivo (`ANOTACOES.md`) como registro vivo do estado
   do site e das hipóteses de trabalho.
+- **2026-12-11** — Feedback ganhou **título obrigatório** (FEAT-001 do lote
+  `issue/feedback-titulo-abas-filtro`). Nova coluna `title TEXT NOT NULL CHECK
+  (char_length(title) <= 150)` na tabela `feedback`. Migration
+  `supabase/migrations/20261011000000_feedback_add_title.sql` (idempotente e não
+  destrutiva: ADD COLUMN IF NOT EXISTS -> backfill `'Sem título'` nas linhas
+  antigas -> SET NOT NULL -> CHECK `feedback_title_len` protegida por bloco DO)
+  precisa ser aplicada **MANUALMENTE** no painel do Supabase; o backfill só
+  existe para permitir o NOT NULL numa tabela já populada, pois novos envios
+  sempre trazem um título real. O limite de 150 caracteres é idêntico no CHECK do
+  banco, no `MAX_TITLE_LENGTH` da rota `app/api/feedback/route.ts` e no `MAX_TITLE`
+  do formulário `app/feedback/page.tsx` (input obrigatório acima da mensagem). A
+  exibição do título na listagem admin fica para o FEAT-002.

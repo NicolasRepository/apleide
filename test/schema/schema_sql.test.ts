@@ -102,6 +102,13 @@ describe('schema.sql (documentação/modelo da raiz)', () => {
     expect(sql).toMatch(/check\s*\(\s*char_length\(message\)\s*<=\s*4000\s*\)/);
   });
 
+  it('(f) o título do feedback é NOT NULL com CHECK de char_length <= 150', () => {
+    const sql = readSchema().toLowerCase();
+    expect(sql).toMatch(
+      /title\s+text\s+not\s+null\s+check\s*\(\s*char_length\(title\)\s*<=\s*150\s*\)/
+    );
+  });
+
   it('(f) feedback tem RLS habilitada e apenas a política insert_own_feedback', () => {
     const sql = readSchema().toLowerCase();
     expect(sql).toMatch(/alter\s+table\s+feedback\s+enable\s+row\s+level\s+security/);
