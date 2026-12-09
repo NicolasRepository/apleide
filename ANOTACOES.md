@@ -94,6 +94,33 @@
 
 > Acrescente novas entradas no topo desta lista, sempre com data.
 
+- **2026-12-09**: Forçado o binário nativo do `sharp` para dentro das funções
+  serverless via `experimental.outputFileTracingIncludes` no `next.config.js` e
+  removido o `installCommand` do `vercel.json`.
+  - **Causa raiz (confirmada por evidência):** o `@img/sharp-linux-x64` é carregado
+    por um `require` dinâmico cujo nome do pacote é montado em runtime a partir de
+    `process.platform`/`arch`/`libc`. O tracing estático do `@vercel/nft` não enxerga
+    esse require, então o `.node` fica presente no build mas ausente na função em
+    runtime, gerando o 500 `Could not load the "sharp" module using the linux-x64
+    runtime`.
+  - **Fix aplicado:** `outputFileTracingIncludes` mapeando `/api/feedback` e
+    `/api/conteudo/lotoleitura-upload` para globs que incluem
+    `node_modules/@img/sharp-linux-x64`, `node_modules/@img/sharp-libvips-linux-x64`
+    e `node_modules/sharp`, forçando o binário para dentro de cada função. Mantido o
+    `serverComponentsExternalPackages: ['sharp']`. Removido o `installCommand` do
+    `vercel.json` (o segundo `npm install --os=linux --cpu=x64 sharp` por cima da
+    árvore já resolvida é não-determinístico e desnecessário agora que o lockfile
+    está completo); a Vercel volta ao install padrão dirigido pelo `package-lock.json`.
+  - **Relação com a hipótese anterior:** isto supera a nota de 2026-12-09 que
+    apostava apenas no `serverComponentsExternalPackages`. Aquela mudança só tira o
+    `sharp` do bundle do webpack; não garante que o binário `@img` seja traceado para
+    dentro da função. As duas convivem.
+  - **A confirmar no próximo deploy sem cache.** Sinais de verificação: no log de
+    build, um único install dirigido pelo lockfile (sem a segunda linha
+    `npm install --os=linux --cpu=x64 sharp`); `POST /api/feedback` com anexo de
+    imagem retornando 200 em vez de 500; upload do Lotoleitura
+    (`/api/conteudo/lotoleitura-upload`) com imagem retornando 200; ausência da
+    mensagem `Could not load the "sharp" module` nos logs de runtime.
 - **2026-12-09** — Externalizado o `sharp` no `next.config.js`
   (`experimental.serverComponentsExternalPackages: ['sharp']`) como hipótese de
   causa raiz do 500 `Could not load the "sharp" module using the linux-x64 runtime`
