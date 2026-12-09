@@ -26,14 +26,12 @@ export function FabricaContent({
   monte,
   isHighContrast,
   isFixedFooter,
-  isLousa,
   addScore,
   complete,
 }: {
   monte: FabricaMonte;
   isHighContrast: boolean;
   isFixedFooter: boolean;
-  isLousa: boolean;
   addScore: (p: number) => void;
   complete: (s: number) => void;
 }) {
@@ -117,7 +115,7 @@ export function FabricaContent({
 
   const tileClass = cn(
     'inline-flex items-center justify-center !p-0 leading-none font-bold uppercase select-none cursor-pointer',
-    isLousa ? 'h-20 w-20 md:h-24 md:w-24 text-4xl md:text-5xl' : 'h-14 w-14 md:h-16 md:w-16 text-2xl md:text-3xl'
+    'h-14 w-14 md:h-16 md:w-16 text-2xl md:text-3xl'
   );
 
   const pileTiles = tiles.filter((t) => !tray.includes(t.id));
@@ -150,7 +148,7 @@ export function FabricaContent({
             <GameTextBox
               key={id}
               highContrast={isHighContrast}
-              size={isLousa ? 'lg' : 'md'}
+              size="md"
               variant={feedback === 'correct' ? 'success' : feedback === 'wrong' ? 'error' : 'highlight'}
               className={tileClass}
               role="button"
@@ -177,7 +175,7 @@ export function FabricaContent({
           <GameTextBox
             key={t.id}
             highContrast={isHighContrast}
-            size={isLousa ? 'lg' : 'md'}
+            size="md"
             className={tileClass}
             role="button"
             aria-label={`Letra ${t.char.toUpperCase()}`}
@@ -195,7 +193,7 @@ export function FabricaContent({
     <div className="flex flex-wrap items-center justify-center gap-3">
       <GameButton
         variant="success"
-        size={isLousa ? 'lg' : 'md'}
+        size="md"
         highContrast={isHighContrast}
         onClick={checkWord}
         disabled={done || tray.length < 2}
@@ -205,7 +203,7 @@ export function FabricaContent({
       </GameButton>
       <GameButton
         variant="secondary"
-        size={isLousa ? 'lg' : 'md'}
+        size="md"
         highContrast={isHighContrast}
         onClick={clearTray}
         disabled={done || tray.length === 0}
@@ -214,7 +212,7 @@ export function FabricaContent({
       </GameButton>
       <GameButton
         variant="primary"
-        size={isLousa ? 'lg' : 'md'}
+        size="md"
         highContrast={isHighContrast}
         onClick={finishRound}
         disabled={done}

@@ -22,7 +22,6 @@ function renderFixed() {
       monte={monte}
       isHighContrast={false}
       isFixedFooter={true}
-      isLousa={true}
       addScore={vi.fn()}
       complete={vi.fn()}
     />

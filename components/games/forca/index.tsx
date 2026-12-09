@@ -49,14 +49,13 @@ export function Forca({ game, onScore, onComplete, onExit }: GameProps) {
       extraCompleteAction={{ label: 'Novas palavras', onClick: () => setRound(null) }}
       replayNewAction={{ label: 'Nova palavra sorteada', onReplayNew: drawNewWord }}
     >
-      {({ isHighContrast, isFixedFooter, isLousa, addScore, setScore, complete }) => (
+      {({ isHighContrast, isFixedFooter, addScore, setScore, complete }) => (
         <ForcaContent
           key={`${round.answer}-${round.drawCount}`}
           answer={round.answer}
           mode={round.mode}
           isHighContrast={isHighContrast}
           isFixedFooter={isFixedFooter}
-          isLousa={isLousa}
           addScore={addScore}
           complete={complete}
           onRestart={() => setRound(null)}

@@ -21,7 +21,6 @@ export function TrocaLetraContent({
   vizinhancas,
   isHighContrast,
   isFixedFooter,
-  isLousa,
   addScore,
   complete,
 }: {
@@ -30,7 +29,6 @@ export function TrocaLetraContent({
   vizinhancas: TrocaLetraVizinhancas;
   isHighContrast: boolean;
   isFixedFooter: boolean;
-  isLousa: boolean;
   addScore: (p: number) => void;
   complete: (s: number) => void;
 }) {
@@ -114,7 +112,7 @@ export function TrocaLetraContent({
 
   const boxClass = cn(
     'inline-flex items-center justify-center !p-0 leading-none font-bold uppercase cursor-pointer',
-    isLousa ? 'h-20 w-20 md:h-24 md:w-24 text-4xl md:text-5xl' : 'h-14 w-14 md:h-16 md:w-16 text-2xl md:text-3xl'
+    'h-14 w-14 md:h-16 md:w-16 text-2xl md:text-3xl'
   );
 
   // Alvo interativo: cada posição da palavra atual é um botão tocável para
@@ -131,7 +129,7 @@ export function TrocaLetraContent({
           <GameTextBox
             key={i}
             highContrast={isHighContrast}
-            size={isLousa ? 'lg' : 'md'}
+            size="md"
             variant={isSelected ? 'highlight' : feedback === 'correct' ? 'success' : 'default'}
             className={cn(
               boxClass,
@@ -164,11 +162,11 @@ export function TrocaLetraContent({
         <GameTextBox
           key={i}
           highContrast={isHighContrast}
-          size={isLousa ? 'lg' : 'md'}
+          size="md"
           variant={selected === i ? 'highlight' : feedback === 'correct' ? 'success' : 'default'}
           className={cn(
             'inline-flex items-center justify-center !p-0 leading-none font-bold uppercase',
-            isLousa ? 'h-20 w-20 md:h-24 md:w-24 text-4xl md:text-5xl' : 'h-14 w-14 md:h-16 md:w-16 text-2xl md:text-3xl',
+            'h-14 w-14 md:h-16 md:w-16 text-2xl md:text-3xl',
             selected === i && 'ring-4 ring-brand-400'
           )}
         >
@@ -230,7 +228,7 @@ export function TrocaLetraContent({
           <div className="flex flex-wrap items-center justify-center gap-3">
             <GameButton
               variant="secondary"
-              size={isLousa ? 'lg' : 'md'}
+              size="md"
               highContrast={isHighContrast}
               onClick={giveHint}
               disabled={done}
@@ -239,7 +237,7 @@ export function TrocaLetraContent({
             </GameButton>
             <GameButton
               variant="primary"
-              size={isLousa ? 'lg' : 'md'}
+              size="md"
               highContrast={isHighContrast}
               onClick={() => complete(scoreRef.current)}
               disabled={done}
@@ -251,7 +249,6 @@ export function TrocaLetraContent({
             onPress={tryLetter}
             onBackspace={() => setSelected(null)}
             isHighContrast={isHighContrast}
-            isLousa={isLousa}
           />
         </div>
       </GameFooterBar>
