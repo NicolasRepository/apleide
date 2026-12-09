@@ -42,12 +42,11 @@ export function TextoLacunado({ game, onScore, onComplete, onExit }: GameProps) 
       extraCompleteAction={{ label: 'Escolher Outra Música', onClick: () => setSong(null) }}
       replayNewAction={{ label: 'Sortear outra música', onReplayNew: drawNewSong }}
     >
-      {({ isHighContrast, isFixedFooter, isLousa, addScore, complete, settings }) => (
+      {({ isHighContrast, isFixedFooter, addScore, complete, settings }) => (
         <LacunadoLoader
           songId={song.id}
           isHighContrast={isHighContrast}
           isFixedFooter={isFixedFooter}
-          isLousa={isLousa}
           correctionMode={settings.correctionMode}
           addScore={addScore}
           complete={complete}
@@ -68,7 +67,6 @@ export function LacunadoContent({
   lines,
   isHighContrast,
   isFixedFooter,
-  isLousa,
   correctionMode,
   addScore,
   complete,
@@ -76,7 +74,6 @@ export function LacunadoContent({
   lines: PlayLine[];
   isHighContrast: boolean;
   isFixedFooter: boolean;
-  isLousa: boolean;
   correctionMode: CorrectionMode;
   addScore: (p: number) => void;
   complete: (s: number) => void;
@@ -129,7 +126,7 @@ export function LacunadoContent({
               key={line.id}
               highContrast={isHighContrast}
               variant={answer ? (isCorrectAnswer ? 'success' : 'error') : isCurrent ? 'highlight' : 'default'}
-              size={isLousa ? 'lg' : 'md'}
+              size="md"
             >
               {display.toUpperCase()} {/* ALTERADO */}
               {answer && !isCorrectAnswer && <span className="ml-2 text-sm opacity-70">(correto: {line.gap!.word.toUpperCase()})</span>} {/* ALTERADO */}
@@ -140,9 +137,9 @@ export function LacunadoContent({
 
       {current?.gap && (
         <GameFooterBar isFixedFooter={isFixedFooter} isHighContrast={isHighContrast}>
-          <div className={cn('grid gap-2', isLousa ? 'grid-cols-2 md:grid-cols-3' : 'grid-cols-3 md:grid-cols-4')}>
+          <div className={cn('grid gap-2', 'grid-cols-3 md:grid-cols-4')}>
             {current.gap.options.map((opt) => (
-              <GameButton key={opt} silentClick highContrast={isHighContrast} size={isLousa ? 'xl' : 'md'} variant="secondary" onClick={() => handlePick(opt)}>
+              <GameButton key={opt} silentClick highContrast={isHighContrast} size="md" variant="secondary" onClick={() => handlePick(opt)}>
                 {opt.toUpperCase()} {/* ALTERADO */}
               </GameButton>
             ))}

@@ -43,13 +43,12 @@ export function FabricaPalavras({ game, onScore, onComplete, onExit }: GameProps
       extraCompleteAction={{ label: 'Escolher outro monte', onClick: () => setMonte(null) }}
       replayNewAction={{ label: 'Sortear outro monte', onReplayNew: drawNewMonte }}
     >
-      {({ isHighContrast, isFixedFooter, isLousa, addScore, complete }) => (
+      {({ isHighContrast, isFixedFooter, addScore, complete }) => (
         <FabricaContent
           key={`${monte.id}-${drawCount}`}
           monte={monte}
           isHighContrast={isHighContrast}
           isFixedFooter={isFixedFooter}
-          isLousa={isLousa}
           addScore={addScore}
           complete={complete}
         />

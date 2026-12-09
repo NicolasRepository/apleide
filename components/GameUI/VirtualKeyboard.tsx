@@ -13,10 +13,9 @@ interface Props {
   onPress: (letter: string) => void;
   onBackspace: () => void;
   isHighContrast?: boolean;
-  isLousa?: boolean;
 }
 
-export function VirtualKeyboard({ onPress, onBackspace, isHighContrast, isLousa }: Props) {
+export function VirtualKeyboard({ onPress, onBackspace, isHighContrast }: Props) {
   return (
     <div className="flex flex-col items-center gap-2 w-full">
       {ROWS.map((row, i) => (
@@ -25,7 +24,7 @@ export function VirtualKeyboard({ onPress, onBackspace, isHighContrast, isLousa 
             <GameButton
               key={letter}
               variant="secondary"
-              size={isLousa ? 'lg' : 'sm'}
+              size="sm"
               highContrast={isHighContrast}
               className="w-7 sm:w-8 md:w-11 px-0"
               silentClick
@@ -38,7 +37,7 @@ export function VirtualKeyboard({ onPress, onBackspace, isHighContrast, isLousa 
       ))}
       <GameButton
         variant="danger"
-        size={isLousa ? 'lg' : 'sm'}
+        size="sm"
         highContrast={isHighContrast}
         onClick={onBackspace}
       >

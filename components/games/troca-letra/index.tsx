@@ -49,7 +49,7 @@ export function TrocaLetra({ game, onScore, onComplete, onExit }: GameProps) {
       extraCompleteAction={{ label: 'Escolher outra palavra', onClick: () => setRound(null) }}
       replayNewAction={{ label: 'Sortear outra palavra', onReplayNew: drawNew }}
     >
-      {({ isHighContrast, isFixedFooter, isLousa, addScore, complete }) => (
+      {({ isHighContrast, isFixedFooter, addScore, complete }) => (
         <TrocaLetraContent
           key={`${round.cadeia.id}-${round.drawCount}`}
           palavraInicial={round.cadeia.palavra_inicial}
@@ -57,7 +57,6 @@ export function TrocaLetra({ game, onScore, onComplete, onExit }: GameProps) {
           vizinhancas={round.vizinhancas}
           isHighContrast={isHighContrast}
           isFixedFooter={isFixedFooter}
-          isLousa={isLousa}
           addScore={addScore}
           complete={complete}
         />

@@ -77,6 +77,21 @@ describe('PATCH /api/admin/users/[id]', () => {
     );
     expect(res.status).toBe(200);
   });
+
+  it('retorna 500 genérico na troca de role sem vazar o erro do provedor', async () => {
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    state.caller = { id: 'admin-1', role: 'usuario_admin' };
+    state.updateError = { message: 'constraint xyz violated' };
+    const res = await PATCH(
+      makeRequest(URL, { method: 'PATCH', token: 't', body: { role: 'usuario_autorizado' } }),
+      params
+    );
+    expect(res.status).toBe(500);
+    const json = await res.json();
+    expect(json.error).toBe('Erro ao atualizar usuário');
+    expect(json.error).not.toContain('constraint');
+    errorSpy.mockRestore();
+  });
 });
 
 describe('DELETE /api/admin/users/[id]', () => {
@@ -98,10 +113,15 @@ describe('DELETE /api/admin/users/[id]', () => {
     expect(res.status).toBe(200);
   });
 
-  it('retorna 500 quando a exclusão falha', async () => {
+  it('retorna 500 genérico na exclusão sem vazar o erro do provedor', async () => {
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
     state.caller = { id: 'admin-1', role: 'usuario_admin' };
-    state.deleteError = { message: 'falha' };
+    state.deleteError = { message: 'constraint xyz violated' };
     const res = await DELETE(makeRequest(URL, { method: 'DELETE', token: 't' }), params);
     expect(res.status).toBe(500);
+    const json = await res.json();
+    expect(json.error).toBe('Erro ao remover usuário');
+    expect(json.error).not.toContain('constraint');
+    errorSpy.mockRestore();
   });
 });
