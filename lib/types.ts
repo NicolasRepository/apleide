@@ -139,7 +139,6 @@ export interface UserProgress {
 }
 
 // --- Acessibilidade ---
-export type DeviceMode = 'pc' | 'lousa';
 export type VisualMode = 'cores_vivas' | 'alto_contraste';
 export type LayoutMode = 'tela_cheia' | 'rodape_fixo';
 export type CorrectionMode = 'imediata' | 'livre'; // NOVO
@@ -151,7 +150,6 @@ export const ELEMENT_SCALE_MAX = 300;
 export const ELEMENT_SCALE_DEFAULT = 100;
 
 export interface AccessibilitySettings {
-  deviceMode: DeviceMode;
   visualMode: VisualMode;
   layoutMode: LayoutMode;
   correctionMode: CorrectionMode; // NOVO
@@ -159,7 +157,6 @@ export interface AccessibilitySettings {
 }
 
 export const DEFAULT_ACCESSIBILITY: AccessibilitySettings = {
-  deviceMode: 'pc',
   visualMode: 'cores_vivas',
   layoutMode: 'tela_cheia',
   correctionMode: 'imediata',

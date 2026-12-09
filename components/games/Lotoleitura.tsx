@@ -46,13 +46,12 @@ export function Lotoleitura({ game, onScore, onComplete, onExit }: GameProps) {
       extraCompleteAction={{ label: 'Escolher Outra Imagem', onClick: () => setWord(null) }}
       replayNewAction={{ label: 'Sortear outra imagem', onReplayNew: drawNewWord }}
     >
-      {({ isHighContrast, isFixedFooter, isLousa, addScore, complete }) => (
+      {({ isHighContrast, isFixedFooter, addScore, complete }) => (
         <LotoleituraContent
           word={word}
           mode={mode}
           isHighContrast={isHighContrast}
           isFixedFooter={isFixedFooter}
-          isLousa={isLousa}
           addScore={addScore}
           complete={complete}
         />
@@ -66,7 +65,6 @@ function LotoleituraContent({
   mode,
   isHighContrast,
   isFixedFooter,
-  isLousa,
   addScore,
   complete,
 }: {
@@ -74,7 +72,6 @@ function LotoleituraContent({
   mode: LotoMode;
   isHighContrast: boolean;
   isFixedFooter: boolean;
-  isLousa: boolean;
   addScore: (p: number) => void;
   complete: (s: number) => void;
 }) {
@@ -126,7 +123,7 @@ function LotoleituraContent({
   // especialmente no modo lousa em telas largas. Dimensões maiores na lousa.
   const boxClass = cn(
     'inline-flex items-center justify-center !p-0 leading-none',
-    isLousa ? 'h-16 w-16 md:h-20 md:w-20' : 'h-12 w-12 md:h-14 md:w-14'
+    'h-12 w-12 md:h-14 md:w-14'
   );
 
   // Enquanto a imagem não estiver decodificada, mantém a tela de carregamento.
@@ -141,7 +138,7 @@ function LotoleituraContent({
         alt={word.word}
         className={cn(
           'rounded-2xl object-contain shadow-lg bg-white',
-          isLousa ? 'h-64 md:h-80' : 'h-48 md:h-64'
+          'h-48 md:h-64'
         )}
       />
 
@@ -152,7 +149,7 @@ function LotoleituraContent({
               <GameTextBox
                 key={i}
                 highContrast={isHighContrast}
-                size={isLousa ? 'lg' : 'md'}
+                size="md"
                 className={boxClass}
               >
                 {m.char.toUpperCase()}
@@ -165,7 +162,7 @@ function LotoleituraContent({
             <GameTextBox
               key={i}
               highContrast={isHighContrast}
-              size={isLousa ? 'lg' : 'md'}
+              size="md"
               variant={letter ? 'success' : 'highlight'}
               className={cn(boxClass, shakeIndex === i && 'animate-bounce')}
             >
@@ -180,7 +177,6 @@ function LotoleituraContent({
           onPress={handlePress}
           onBackspace={handleBackspace}
           isHighContrast={isHighContrast}
-          isLousa={isLousa}
         />
       </GameFooterBar>
     </div>

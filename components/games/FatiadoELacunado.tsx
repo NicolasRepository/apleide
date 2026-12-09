@@ -46,14 +46,13 @@ export function FatiadoELacunado({ game, onScore, onComplete, onExit }: GameProp
       }}
       replayNewAction={{ label: 'Sortear outra música', onReplayNew: drawNewSong }}
     >
-      {({ isHighContrast, isFixedFooter, isLousa, addScore, complete, settings }) => (
+      {({ isHighContrast, isFixedFooter, addScore, complete, settings }) => (
         <Loader
           songId={song.id}
           phase={phase}
           setPhase={setPhase}
           isHighContrast={isHighContrast}
           isFixedFooter={isFixedFooter}
-          isLousa={isLousa}
           correctionMode={settings.correctionMode}
           addScore={addScore}
           complete={complete}
@@ -74,7 +73,6 @@ function Loader({
   setPhase: (p: 'ordering' | 'filling') => void;
   isHighContrast: boolean;
   isFixedFooter: boolean;
-  isLousa: boolean;
   correctionMode: CorrectionMode;
   addScore: (p: number) => void;
   complete: (s: number) => void;
