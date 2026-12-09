@@ -82,6 +82,10 @@
     "jsdom": "25.0.1",
     "vitest": "1.6.1"
   },
+  "optionalDependencies": {
+    "@img/sharp-libvips-linux-x64": "1.0.4",
+    "@img/sharp-linux-x64": "0.33.5"
+  },
   "overrides": {
     "vite": "5.4.20"
   }

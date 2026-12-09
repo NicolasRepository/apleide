@@ -34,6 +34,9 @@ jobs:
       # install atualiza a árvore a partir do package.json sem exigir um lock em
       # sincronia. Quando o lock for regenerado e commitado, pode-se trocar por
       # `npm ci` + `cache: npm` no passo acima para builds mais reproduzíveis.
+      # Os binários de plataforma do sharp agora vêm do bloco `optionalDependencies`
+      # do package.json, então o próprio runner linux-x64 do CI também recebe o
+      # binário nativo (@img/sharp-linux-x64 + @img/sharp-libvips-linux-x64).
       - name: Instala dependências
         run: npm install
 
