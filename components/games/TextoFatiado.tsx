@@ -42,12 +42,11 @@ export function TextoFatiado({ game, onScore, onComplete, onExit }: GameProps) {
       extraCompleteAction={{ label: 'Escolher Outra Música', onClick: () => setSong(null) }}
       replayNewAction={{ label: 'Sortear outra música', onReplayNew: drawNewSong }}
     >
-      {({ isHighContrast, isFixedFooter, isLousa, addScore, complete, settings }) => (
+      {({ isHighContrast, isFixedFooter, addScore, complete, settings }) => (
         <FatiadoLoader
           songId={song.id}
           isHighContrast={isHighContrast}
           isFixedFooter={isFixedFooter}
-          isLousa={isLousa}
           correctionMode={settings.correctionMode}
           addScore={addScore}
           complete={complete}
@@ -68,7 +67,6 @@ export function FatiadoContent({
   lines,
   isHighContrast,
   isFixedFooter,
-  isLousa,
   correctionMode,
   addScore,
   complete,
@@ -78,7 +76,6 @@ export function FatiadoContent({
   lines: PlayLine[];
   isHighContrast: boolean;
   isFixedFooter: boolean;
-  isLousa: boolean;
   correctionMode: CorrectionMode;
   addScore: (p: number) => void;
   complete: (s: number) => void;
@@ -135,13 +132,13 @@ export function FatiadoContent({
           const line = lines.find((l) => l.id === id)!;
           const isCorrectPosition = correctionMode === 'livre' ? id === lines[idx].id : true;
           return (
-            <GameTextBox key={id} highContrast={isHighContrast} variant={isCorrectPosition ? 'success' : 'error'} size={isLousa ? 'lg' : 'md'}>
+            <GameTextBox key={id} highContrast={isHighContrast} variant={isCorrectPosition ? 'success' : 'error'} size="md">
               {idx + 1}. {displayText(line)}
             </GameTextBox>
           );
         })}
         {!done && (
-          <GameTextBox highContrast={isHighContrast} variant="highlight" size={isLousa ? 'lg' : 'md'}>
+          <GameTextBox highContrast={isHighContrast} variant="highlight" size="md">
             {pickedIds.length + 1}. ?
           </GameTextBox>
         )}
@@ -149,9 +146,9 @@ export function FatiadoContent({
 
       {!done && (
         <GameFooterBar isFixedFooter={isFixedFooter} isHighContrast={isHighContrast}>
-          <div className={cn('grid gap-2', isLousa ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-2 md:grid-cols-3')}>
+          <div className={cn('grid gap-2', 'grid-cols-2 md:grid-cols-3')}>
             {remaining.map((line) => (
-              <GameButton key={line.id} silentClick highContrast={isHighContrast} size={isLousa ? 'xl' : 'md'} variant={wrongFlash === line.id ? 'danger' : 'secondary'} onClick={() => handlePick(line.id)}>
+              <GameButton key={line.id} silentClick highContrast={isHighContrast} size="md" variant={wrongFlash === line.id ? 'danger' : 'secondary'} onClick={() => handlePick(line.id)}>
                 {displayText(line)}
               </GameButton>
             ))}

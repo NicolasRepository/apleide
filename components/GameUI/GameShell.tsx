@@ -26,7 +26,6 @@ interface GameShellProps {
     complete: (finalScore: number) => void;
     isHighContrast: boolean;
     isFixedFooter: boolean;
-    isLousa: boolean;
   }) => ReactNode;
 }
 
@@ -84,7 +83,6 @@ export function GameShell({
 
   const isHighContrast = settings.visualMode === 'alto_contraste';
   const isFixedFooter = settings.layoutMode === 'rodape_fixo';
-  const isLousa = settings.deviceMode === 'lousa';
   const elementScale = settings.elementScale ?? ELEMENT_SCALE_DEFAULT;
 
   return (
@@ -100,7 +98,7 @@ export function GameShell({
         />
       ) : (
         <div key={resetKey}>
-          {children({ settings, score, setScore: handleScore, addScore: handleAddScore, complete: handleComplete, isHighContrast, isFixedFooter, isLousa })}
+          {children({ settings, score, setScore: handleScore, addScore: handleAddScore, complete: handleComplete, isHighContrast, isFixedFooter })}
         </div>
       )}
     </GameLayout>
