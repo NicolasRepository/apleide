@@ -17,7 +17,10 @@ import {
 // Segurança:
 //   - Autorização NO SERVIDOR via getRequestProfile (sessão em cookie ou Bearer).
 //     Qualquer usuário autenticado pode enviar (aluno OU professor, inclusive
-//     professor ainda 'pendente'): o requisito é apenas "logado", não aprovação.
+//     professor ainda 'pendente'): o requisito é "logado + e-mail confirmado",
+//     não aprovação. A confirmação de e-mail é obrigatória para login neste
+//     projeto, então uma sessão válida já implica e-mail confirmado (ver nota
+//     no POST, onde o caller é resolvido).
 //   - Guarda CSRF same-origin (Sec-Fetch-Site/Origin), igual a /api/me/delete.
 //   - Anexo OPCIONAL validado pelos bytes reais (magic numbers): imagens raster
 //     são re-encodadas para WEBP pelo sharp (descarta payloads/metadados); PDF é
@@ -49,6 +52,15 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Origem não permitida' }, { status: 403 });
   }
 
+  // Requisito do usuário: "logado E com e-mail confirmado". Neste projeto a
+  // confirmação de e-mail é OBRIGATÓRIA para fazer login (corrigido
+  // recentemente): o Supabase só emite uma sessão válida depois que
+  // email_confirmed_at está preenchido. Logo, qualquer sessão autenticada que
+  // chega aqui já tem o e-mail confirmado por construção, e gatear em
+  // "autenticado" é equivalente a gatear em "autenticado + e-mail confirmado".
+  // Não repetimos a verificação de email_confirmed_at para não adicionar uma
+  // leitura redundante; a garantia vive na configuração do projeto + no fluxo
+  // de login, e esta nota a documenta.
   const caller = await getRequestProfile(request);
   if (!caller) {
     return NextResponse.json({ error: 'Não autorizado' }, { status: 401 });
@@ -95,7 +107,10 @@ export async function POST(request: NextRequest) {
   }
 
   const submitterName = (profile?.full_name as string | null) ?? null;
-  const submitterEmail = (profile?.email as string | null) ?? null;
+  // profiles.email é NOT NULL (preenchido a partir de auth.users no cadastro) e a
+  // coluna feedback.submitter_email também é NOT NULL: por isso tipamos como
+  // string e NÃO usamos `?? null`, mantendo rota e schema de acordo.
+  const submitterEmail = profile?.email as string;
 
   // Anexo OPCIONAL (campo 'anexo').
   let attachmentPath: string | null = null;

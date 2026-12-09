@@ -39,11 +39,22 @@ export async function PATCH(request: NextRequest, { params }: { params: { id: st
   }
 
   const admin = createSupabaseAdminClient();
-  const { error } = await admin.from('feedback').update({ status }).eq('id', params.id);
+  // .select('id') devolve as linhas afetadas pelo UPDATE. Como o update().eq()
+  // casa zero linhas silenciosamente para um id inexistente, usamos o retorno
+  // para diferenciar sucesso (1 linha) de "não encontrado" (0 linhas) e evitar
+  // reportar success para um id que não existe.
+  const { data, error } = await admin
+    .from('feedback')
+    .update({ status })
+    .eq('id', params.id)
+    .select('id');
 
   if (error) {
     console.error('admin/feedback/[id] PATCH falhou:', error);
     return NextResponse.json({ error: 'Erro ao atualizar o feedback' }, { status: 500 });
+  }
+  if (!data || data.length === 0) {
+    return NextResponse.json({ error: 'Feedback não encontrado' }, { status: 404 });
   }
   return NextResponse.json({ success: true });
 }
