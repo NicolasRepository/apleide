@@ -45,7 +45,10 @@ export async function DELETE(request: NextRequest) {
     const admin = createSupabaseAdminClient();
     const { error } = await admin.auth.admin.deleteUser(caller.id);
 
-    if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+    if (error) {
+      console.error('me/delete DELETE falhou:', error);
+      return NextResponse.json({ error: 'Erro interno' }, { status: 500 });
+    }
     return NextResponse.json({ success: true });
   } catch {
     return NextResponse.json({ error: 'Erro interno' }, { status: 500 });

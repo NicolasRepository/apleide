@@ -25,7 +25,10 @@ export async function PATCH(request: Request, { params }: { params: { id: string
       })
       .eq('id', params.id);
 
-    if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+    if (error) {
+      console.error('admin/users/[id] PATCH approve falhou:', error);
+      return NextResponse.json({ error: 'Erro ao atualizar usuário' }, { status: 500 });
+    }
     return NextResponse.json({ success: true });
   }
 
@@ -44,7 +47,10 @@ export async function PATCH(request: Request, { params }: { params: { id: string
     .update({ role, account_status: 'ativo', requested_role: null })
     .eq('id', params.id);
 
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  if (error) {
+    console.error('admin/users/[id] PATCH role falhou:', error);
+    return NextResponse.json({ error: 'Erro ao atualizar usuário' }, { status: 500 });
+  }
   return NextResponse.json({ success: true });
 }
 
@@ -68,6 +74,9 @@ export async function DELETE(request: Request, { params }: { params: { id: strin
   // a partir de auth.users.
   const { error } = await admin.auth.admin.deleteUser(params.id);
 
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  if (error) {
+    console.error('admin/users/[id] DELETE falhou:', error);
+    return NextResponse.json({ error: 'Erro ao remover usuário' }, { status: 500 });
+  }
   return NextResponse.json({ success: true });
 }
