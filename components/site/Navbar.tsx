@@ -34,8 +34,11 @@ export function Navbar() {
     { href: '/novidades', label: 'Novidades' },
     // Mostra "Criar Conteúdo" se for autorizado ou admin
     ...(isAutorizado ? [{ href: '/conteudo', label: 'Criar Conteúdo' }] : []),
-    // Mostra "Administração" apenas se for admin
+    // Mostra "Feedback" para qualquer usuário logado
+    ...(user ? [{ href: '/feedback', label: 'Feedback' }] : []),
+    // Mostra "Administração" e "Feedbacks" apenas se for admin
     ...(isAdmin ? [{ href: '/admin', label: 'Administração' }] : []),
+    ...(isAdmin ? [{ href: '/admin/feedback', label: 'Feedbacks' }] : []),
   ];
 
   const initials = profile?.full_name
