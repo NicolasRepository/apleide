@@ -14,6 +14,8 @@ interface GameLayoutProps {
   children: ReactNode;
   onExit?: () => void;
   showSettings?: boolean;
+  /** Escala contínua dos elementos do jogo, em porcentagem (10..300). */
+  elementScale?: number;
 }
 
 export function GameLayout({
@@ -25,9 +27,11 @@ export function GameLayout({
   children,
   onExit,
   showSettings = true,
+  elementScale = 100,
 }: GameLayoutProps) {
   const isHighContrast = settings.visualMode === 'alto_contraste';
   const isFixedFooter = settings.layoutMode === 'rodape_fixo';
+  const scaleFraction = elementScale / 100;
 
   return (
     <div
@@ -92,7 +96,24 @@ export function GameLayout({
       </header>
 
       {/* Game content */}
-      <main className={cn('flex-1 flex flex-col', isFixedFooter ? 'pb-24 md:pb-28' : 'p-4 md:p-8')}>
+      {/*
+        A escala é aplicada SOMENTE à superfície do jogo (este <main>), nunca ao
+        header (título/pontuação/engrenagem), para o painel de configurações
+        permanecer utilizável em qualquer escala.
+
+        Mecanismo: CSS `zoom` em vez de `transform: scale()`. Um `transform` em um
+        ancestral cria um "containing block" para descendentes `position: fixed`,
+        o que quebraria o GameFooterBar (que usa position:fixed no modo rodapé
+        fixo, ancorado na viewport). O `zoom` escala o layout sem criar esse
+        containing block no Chromium/WebKit, então o rodapé fixo continua preso à
+        viewport e é escalado junto com o restante do conteúdo. O <main> mantém
+        overflow-x-auto para permitir rolagem quando a 300% a superfície excede a
+        largura, em vez de recortar o conteúdo.
+      */}
+      <main
+        className={cn('flex-1 flex flex-col overflow-x-auto', isFixedFooter ? 'pb-24 md:pb-28' : 'p-4 md:p-8')}
+        style={{ zoom: scaleFraction }}
+      >
         <div className={cn('flex-1', !isFixedFooter && 'flex flex-col')}>
           {children}
         </div>

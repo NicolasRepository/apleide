@@ -1,18 +1,20 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { cn } from '@/lib/utils';
-import type { AccessibilitySettings, DeviceMode, VisualMode, LayoutMode, CorrectionMode } from '@/lib/types';
+import type { AccessibilitySettings, VisualMode, LayoutMode, CorrectionMode } from '@/lib/types';
+import {
+  ELEMENT_SCALE_MIN,
+  ELEMENT_SCALE_MAX,
+  ELEMENT_SCALE_DEFAULT,
+  clampElementScale,
+} from '@/lib/types';
 
 interface AccessibilityPanelProps {
   settings: AccessibilitySettings;
   onSettingsChange: (settings: AccessibilitySettings) => void;
 }
 
-const deviceOptions: { value: DeviceMode; label: string }[] = [
-  { value: 'pc', label: '🖥️ PC' },
-  { value: 'lousa', label: '📋 Lousa' },
-];
 const visualOptions: { value: VisualMode; label: string }[] = [
   { value: 'cores_vivas', label: 'Cores Vivas' },
   { value: 'alto_contraste', label: 'Alto Contraste' },
@@ -59,7 +61,11 @@ export function AccessibilityPanel({ settings, onSettingsChange }: Accessibility
             <h3 className={cn('font-bold text-sm uppercase tracking-wide', isHighContrast ? 'text-black' : 'text-brand-600')}>
               Configurações do Jogo
             </h3>
-            <SettingGroup label="Modo Dispositivo" options={deviceOptions} value={settings.deviceMode} onChange={(v) => update({ deviceMode: v as DeviceMode })} isHighContrast={isHighContrast} />
+            <ScaleSettingGroup
+              value={settings.elementScale}
+              onChange={(elementScale) => update({ elementScale })}
+              isHighContrast={isHighContrast}
+            />
             <SettingGroup label="Modo Visual" options={visualOptions} value={settings.visualMode} onChange={(v) => update({ visualMode: v as VisualMode })} isHighContrast={isHighContrast} />
             <SettingGroup label="Posicionamento" options={layoutOptions} value={settings.layoutMode} onChange={(v) => update({ layoutMode: v as LayoutMode })} isHighContrast={isHighContrast} />
             <SettingGroup label="Modo de Correção" options={correctionOptions} value={settings.correctionMode} onChange={(v) => update({ correctionMode: v as CorrectionMode })} isHighContrast={isHighContrast} />
@@ -101,6 +107,90 @@ function SettingGroup({
             {opt.label}
           </button>
         ))}
+      </div>
+    </div>
+  );
+}
+
+// Controle contínuo de escala dos elementos (10%–300%). Mantém slider e campo
+// numérico em sincronia: ambos refletem `value`. Durante a digitação no campo
+// numérico guardamos uma string local (permitindo vazio/intermediário) e só
+// aplicamos o clamp + commit no blur ou Enter, para nunca empurrar NaN ao estado.
+function ScaleSettingGroup({
+  value,
+  onChange,
+  isHighContrast,
+}: {
+  value: number;
+  onChange: (v: number) => void;
+  isHighContrast: boolean;
+}) {
+  const [draft, setDraft] = useState<string>(String(value));
+
+  // Ressincroniza o campo de texto quando o valor efetivo muda por outra via
+  // (ex.: slider), para que os dois controles exibam sempre o mesmo número.
+  useEffect(() => {
+    setDraft(String(value));
+  }, [value]);
+
+  const commitDraft = () => {
+    const parsed = Number.parseInt(draft, 10);
+    const next = Number.isNaN(parsed) ? ELEMENT_SCALE_DEFAULT : clampElementScale(parsed);
+    onChange(next);
+    setDraft(String(next));
+  };
+
+  return (
+    <div>
+      <div className="flex items-center justify-between mb-2">
+        <label
+          htmlFor="element-scale-range"
+          className={cn('text-xs font-semibold block', isHighContrast ? 'text-gray-700' : 'text-gray-500')}
+        >
+          Tamanho dos Elementos
+        </label>
+        <span className={cn('text-xs font-bold', isHighContrast ? 'text-black' : 'text-brand-600')}>
+          {value}%
+        </span>
+      </div>
+      <div className="flex items-center gap-2">
+        <input
+          id="element-scale-range"
+          type="range"
+          min={ELEMENT_SCALE_MIN}
+          max={ELEMENT_SCALE_MAX}
+          step={1}
+          value={value}
+          onChange={(e) => onChange(clampElementScale(Number(e.target.value)))}
+          aria-label="Tamanho dos elementos"
+          className={cn(
+            'flex-1 cursor-pointer',
+            isHighContrast ? 'accent-black' : 'accent-brand-500'
+          )}
+        />
+        <input
+          id="element-scale-number"
+          type="number"
+          min={ELEMENT_SCALE_MIN}
+          max={ELEMENT_SCALE_MAX}
+          step={1}
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+          onBlur={commitDraft}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') {
+              commitDraft();
+              e.currentTarget.blur();
+            }
+          }}
+          aria-label="Tamanho dos elementos em porcentagem"
+          className={cn(
+            'w-16 px-2 py-1 rounded-lg text-sm font-medium text-center border-2',
+            isHighContrast
+              ? 'border-black text-black bg-white'
+              : 'border-brand-200 text-brand-700 bg-brand-50'
+          )}
+        />
       </div>
     </div>
   );

@@ -144,11 +144,18 @@ export type VisualMode = 'cores_vivas' | 'alto_contraste';
 export type LayoutMode = 'tela_cheia' | 'rodape_fixo';
 export type CorrectionMode = 'imediata' | 'livre'; // NOVO
 
+// Escala contínua dos elementos da tela, em porcentagem (inteiro).
+// Substitui o antigo toggle PC/Lousa: o usuário escolhe de 10% a 300%.
+export const ELEMENT_SCALE_MIN = 10;
+export const ELEMENT_SCALE_MAX = 300;
+export const ELEMENT_SCALE_DEFAULT = 100;
+
 export interface AccessibilitySettings {
   deviceMode: DeviceMode;
   visualMode: VisualMode;
   layoutMode: LayoutMode;
   correctionMode: CorrectionMode; // NOVO
+  elementScale: number; // porcentagem inteira entre ELEMENT_SCALE_MIN e ELEMENT_SCALE_MAX
 }
 
 export const DEFAULT_ACCESSIBILITY: AccessibilitySettings = {
@@ -156,7 +163,16 @@ export const DEFAULT_ACCESSIBILITY: AccessibilitySettings = {
   visualMode: 'cores_vivas',
   layoutMode: 'tela_cheia',
   correctionMode: 'imediata',
+  elementScale: ELEMENT_SCALE_DEFAULT,
 };
+
+// Garante um valor de escala válido: inteiro, dentro de [MIN, MAX].
+// Valores não finitos (NaN/Infinity) caem no mínimo, pois Math.max(MIN, NaN) === NaN,
+// então tratamos explicitamente para nunca propagar NaN às configurações.
+export function clampElementScale(n: number): number {
+  if (!Number.isFinite(n)) return ELEMENT_SCALE_DEFAULT;
+  return Math.min(ELEMENT_SCALE_MAX, Math.max(ELEMENT_SCALE_MIN, Math.round(n)));
+}
 
 export const DIFFICULTY_LABELS: Record<Difficulty, string> = {
   facil: 'Fácil',

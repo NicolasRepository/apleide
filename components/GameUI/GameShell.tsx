@@ -2,7 +2,7 @@
 
 import { useState, useCallback, type ReactNode } from 'react';
 import type { AccessibilitySettings } from '@/lib/types';
-import { DEFAULT_ACCESSIBILITY } from '@/lib/types';
+import { DEFAULT_ACCESSIBILITY, ELEMENT_SCALE_DEFAULT } from '@/lib/types';
 import { GameLayout } from './GameLayout';
 import { GameCompleteScreen } from './GameCompleteScreen';
 import { playSound } from '@/lib/audio';
@@ -85,9 +85,10 @@ export function GameShell({
   const isHighContrast = settings.visualMode === 'alto_contraste';
   const isFixedFooter = settings.layoutMode === 'rodape_fixo';
   const isLousa = settings.deviceMode === 'lousa';
+  const elementScale = settings.elementScale ?? ELEMENT_SCALE_DEFAULT;
 
   return (
-    <GameLayout title={title} description={description} settings={settings} onSettingsChange={setSettings} score={score} onExit={onExit}>
+    <GameLayout title={title} description={description} settings={settings} onSettingsChange={setSettings} score={score} onExit={onExit} elementScale={elementScale}>
       {finished ? (
         <GameCompleteScreen
           score={finalScore}
