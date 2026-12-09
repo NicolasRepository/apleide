@@ -129,10 +129,11 @@ describe('POST /api/progress', () => {
     expect(json.data).toEqual({ id: 'progress-1' });
   });
 
-  it('retorna 500 quando o insert falha', async () => {
+  it('retorna 500 genérico quando o insert falha, sem vazar o erro do provedor', async () => {
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
     state.user = { id: 'user-1' };
     state.game = { id: 'game-1' };
-    state.insertError = { message: 'falha no banco' };
+    state.insertError = { message: 'constraint xyz violated' };
     const res = await POST(
       makeRequest(URL, {
         method: 'POST',
@@ -141,5 +142,9 @@ describe('POST /api/progress', () => {
       }) as never
     );
     expect(res.status).toBe(500);
+    const json = await res.json();
+    expect(json.error).toBe('Erro ao salvar o progresso');
+    expect(json.error).not.toContain('constraint');
+    errorSpy.mockRestore();
   });
 });

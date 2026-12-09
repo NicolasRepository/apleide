@@ -177,10 +177,8 @@ export async function POST(request: Request) {
     .upload(path, reencoded, { contentType: OUTPUT_MIME });
 
   if (uploadError) {
-    return NextResponse.json(
-      { error: `Erro ao enviar imagem: ${uploadError.message}` },
-      { status: 500 }
-    );
+    console.error('lotoleitura-upload upload falhou:', uploadError);
+    return NextResponse.json({ error: 'Erro ao enviar a imagem' }, { status: 500 });
   }
 
   const { data: publicUrl } = admin.storage.from('lotoleitura-images').getPublicUrl(path);
@@ -192,10 +190,8 @@ export async function POST(request: Request) {
   });
 
   if (insertError) {
-    return NextResponse.json(
-      { error: `Erro ao cadastrar palavra: ${insertError.message}` },
-      { status: 500 }
-    );
+    console.error('lotoleitura-upload insert falhou:', insertError);
+    return NextResponse.json({ error: 'Erro ao cadastrar a palavra' }, { status: 500 });
   }
 
   return NextResponse.json({ success: true, image_url: publicUrl.publicUrl, path });

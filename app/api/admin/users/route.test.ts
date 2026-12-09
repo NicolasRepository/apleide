@@ -53,10 +53,15 @@ describe('GET /api/admin/users', () => {
     expect(json.users).toHaveLength(1);
   });
 
-  it('retorna 500 quando a leitura falha', async () => {
+  it('retorna 500 com mensagem genérica e sem vazar o erro do provedor', async () => {
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
     state.caller = { id: 'admin-1', role: 'usuario_admin' };
-    state.listResult = { data: null, error: { message: 'erro' } };
+    state.listResult = { data: null, error: { message: 'constraint xyz violated' } };
     const res = await GET(makeRequest(URL, { token: 't' }));
     expect(res.status).toBe(500);
+    const json = await res.json();
+    expect(json.error).toBe('Erro ao carregar usuários');
+    expect(json.error).not.toContain('constraint');
+    errorSpy.mockRestore();
   });
 });
