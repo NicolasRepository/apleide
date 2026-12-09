@@ -61,7 +61,7 @@ describe('POST /api/cadastro/notificar-professor', () => {
     expect(await res.json()).toEqual({ sent: true });
     expect(fetchMock).toHaveBeenCalledTimes(1);
 
-    const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+    const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
     expect(url).toBe('https://api.brevo.com/v3/smtp/email');
     const headers = init.headers as Record<string, string>;
     expect(headers['api-key']).toBe('chave-de-teste');
