@@ -59,13 +59,12 @@ export function MemoriaLotoleitura({ game, onScore, onComplete, onExit }: GamePr
       extraCompleteAction={{ label: 'Escolher quantidade', onClick: () => setRound(null) }}
       replayNewAction={{ label: 'Sortear novas imagens', onReplayNew: drawNewSet }}
     >
-      {({ isHighContrast, isFixedFooter, isLousa, addScore, complete }) => (
+      {({ isHighContrast, isFixedFooter, addScore, complete }) => (
         <MemoriaContent
           count={round.count}
           words={round.words}
           isHighContrast={isHighContrast}
           isFixedFooter={isFixedFooter}
-          isLousa={isLousa}
           addScore={addScore}
           complete={complete}
         />
@@ -92,7 +91,6 @@ export function MemoriaContent({
   words,
   isHighContrast,
   isFixedFooter,
-  isLousa,
   addScore,
   complete,
 }: {
@@ -100,7 +98,6 @@ export function MemoriaContent({
   words: LotoleituraWord[];
   isHighContrast: boolean;
   isFixedFooter: boolean;
-  isLousa: boolean;
   addScore: (p: number) => void;
   complete: (s: number) => void;
 }) {
@@ -178,11 +175,7 @@ export function MemoriaContent({
   );
 
   const cardSizeClass = isFixedFooter
-    ? isLousa
-      ? 'h-20 w-20 md:h-24 md:w-24'
-      : 'h-16 w-16 md:h-20 md:w-20'
-    : isLousa
-    ? 'h-28 w-28 md:h-32 md:w-32'
+    ? 'h-16 w-16 md:h-20 md:w-20'
     : 'h-20 w-20 md:h-24 md:w-24';
 
   // Enquanto as imagens do tabuleiro não estiverem decodificadas, mantém a tela

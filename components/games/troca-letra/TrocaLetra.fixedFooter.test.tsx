@@ -24,7 +24,6 @@ function renderFixed() {
       vizinhancas={vizinhancas}
       isHighContrast={false}
       isFixedFooter={true}
-      isLousa={true}
       addScore={vi.fn()}
       complete={vi.fn()}
     />

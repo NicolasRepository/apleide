@@ -38,7 +38,6 @@ function renderContent(overrides: Partial<Parameters<typeof MemoriaContent>[0]> 
       words={words}
       isHighContrast={overrides.isHighContrast ?? false}
       isFixedFooter={overrides.isFixedFooter ?? false}
-      isLousa={overrides.isLousa ?? false}
       addScore={overrides.addScore ?? addScore}
       complete={overrides.complete ?? complete}
     />

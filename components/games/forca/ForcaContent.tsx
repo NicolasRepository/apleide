@@ -14,7 +14,6 @@ export function ForcaContent({
   mode,
   isHighContrast,
   isFixedFooter,
-  isLousa,
   addScore,
   complete,
   onRestart,
@@ -26,7 +25,6 @@ export function ForcaContent({
   mode: ForcaMode;
   isHighContrast: boolean;
   isFixedFooter: boolean;
-  isLousa: boolean;
   addScore: (p: number) => void;
   complete: (s: number) => void;
   onRestart: () => void;
@@ -116,10 +114,10 @@ export function ForcaContent({
 
   const boxClass = cn(
     'inline-flex items-center justify-center !p-0 leading-none uppercase',
-    isLousa ? 'h-16 w-16 md:h-20 md:w-20' : 'h-12 w-12 md:h-14 md:w-14'
+    'h-12 w-12 md:h-14 md:w-14'
   );
 
-  const heartSize = isLousa ? 32 : 24;
+  const heartSize = 24;
 
   return (
     <div className={cn('flex flex-col items-center gap-8 p-4 md:p-8', isFixedFooter && 'pb-40 md:pb-48')}>
@@ -171,7 +169,7 @@ export function ForcaContent({
               <GameTextBox
                 key={i}
                 highContrast={isHighContrast}
-                size={isLousa ? 'lg' : 'md'}
+                size="md"
                 className={boxClass}
               >
                 {char}
@@ -184,7 +182,7 @@ export function ForcaContent({
             <GameTextBox
               key={i}
               highContrast={isHighContrast}
-              size={isLousa ? 'lg' : 'md'}
+              size="md"
               variant={show ? 'success' : 'highlight'}
               className={boxClass}
             >
@@ -199,7 +197,6 @@ export function ForcaContent({
           onPress={handlePress}
           onBackspace={() => {}}
           isHighContrast={isHighContrast}
-          isLousa={isLousa}
         />
       </GameFooterBar>
     </div>
