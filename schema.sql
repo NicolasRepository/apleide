@@ -13,7 +13,18 @@ CREATE TABLE IF NOT EXISTS profiles (
   email       TEXT NOT NULL,
   full_name   TEXT,
   role        TEXT NOT NULL DEFAULT 'usuario_comum'
-              CHECK (role IN ('usuario_comum', 'usuario_autorizado')),
+              CHECK (role IN ('usuario_comum', 'usuario_autorizado', 'usuario_admin')),
+  -- account_status: estado de aprovação da conta. 'pendente' é usado quando um
+  -- cadastro solicita o papel de professor e aguarda a liberação de um admin.
+  -- O estado de pendência NÃO é um papel; a conta pendente mantém role
+  -- 'usuario_comum' (sem acesso elevado) até a aprovação.
+  account_status TEXT NOT NULL DEFAULT 'ativo'
+              CHECK (account_status IN ('ativo', 'pendente')),
+  -- requested_role: papel solicitado no cadastro (NULL = nenhum). Apenas
+  -- 'usuario_comum' (aluno) ou 'usuario_autorizado' (professor) são solicitáveis;
+  -- 'usuario_admin' nunca é solicitável pelo cadastro.
+  requested_role TEXT
+              CHECK (requested_role IN ('usuario_comum', 'usuario_autorizado')),
   avatar_url  TEXT,
   created_at  TIMESTAMPTZ DEFAULT now()
 );
@@ -69,10 +80,11 @@ ALTER TABLE user_progress ENABLE ROW LEVEL SECURITY;
 -- ============================================================
 
 -- PROFILES: cada usuário vê e edita apenas seu próprio perfil.
--- Usuários autorizados (usuario_autorizado) podem ver todos os perfis.
+-- Usuários autorizados (usuario_autorizado) e administradores (usuario_admin)
+-- podem ver todos os perfis.
 DROP POLICY IF EXISTS "select_own_profile" ON profiles;
 CREATE POLICY "select_own_profile" ON profiles
-  FOR SELECT TO authenticated USING (auth.uid() = id OR role = 'usuario_autorizado');
+  FOR SELECT TO authenticated USING (auth.uid() = id OR role IN ('usuario_autorizado', 'usuario_admin'));
 
 DROP POLICY IF EXISTS "insert_own_profile" ON profiles;
 CREATE POLICY "insert_own_profile" ON profiles
@@ -172,11 +184,26 @@ CREATE INDEX IF NOT EXISTS idx_user_progress_game_id ON user_progress(game_id);
 -- ============================================================
 -- TRIGGER: criar profile automaticamente no signup
 -- ============================================================
+-- handle_new_user() SEMPRE insere role 'usuario_comum' (sem acesso elevado antes
+-- da aprovação). Se o cadastro solicitou o papel de professor
+-- (raw_user_meta_data->>'requested_role' = 'usuario_autorizado'), a conta nasce
+-- com account_status 'pendente' e requested_role 'usuario_autorizado',
+-- aguardando a aprovação de um admin; caso contrário nasce 'ativo' com
+-- requested_role NULL. Mantém SECURITY DEFINER.
 CREATE OR REPLACE FUNCTION handle_new_user()
 RETURNS TRIGGER AS $$
 BEGIN
-  INSERT INTO public.profiles (id, email, full_name, role)
-  VALUES (NEW.id, NEW.email, NEW.raw_user_meta_data->>'full_name', 'usuario_comum');
+  INSERT INTO public.profiles (id, email, full_name, role, account_status, requested_role)
+  VALUES (
+    NEW.id,
+    NEW.email,
+    NEW.raw_user_meta_data->>'full_name',
+    'usuario_comum',
+    CASE WHEN NEW.raw_user_meta_data->>'requested_role' = 'usuario_autorizado'
+         THEN 'pendente' ELSE 'ativo' END,
+    CASE WHEN NEW.raw_user_meta_data->>'requested_role' = 'usuario_autorizado'
+         THEN 'usuario_autorizado' ELSE NULL END
+  );
   RETURN NEW;
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
