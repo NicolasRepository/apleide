@@ -14,6 +14,9 @@ export async function GET(request: Request) {
     .select('id, email, full_name, role, account_status, requested_role, created_at')
     .order('created_at', { ascending: false });
 
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  if (error) {
+    console.error('admin/users GET falhou:', error);
+    return NextResponse.json({ error: 'Erro ao carregar usuários' }, { status: 500 });
+  }
   return NextResponse.json({ users: data });
 }
