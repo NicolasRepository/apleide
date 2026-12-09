@@ -36,9 +36,8 @@ export function Navbar() {
     ...(isAutorizado ? [{ href: '/conteudo', label: 'Criar Conteúdo' }] : []),
     // Mostra "Feedback" para qualquer usuário logado
     ...(user ? [{ href: '/feedback', label: 'Feedback' }] : []),
-    // Mostra "Administração" e "Feedbacks" apenas se for admin
+    // Mostra "Administração" apenas se for admin (os feedbacks ficam numa aba dentro de /admin)
     ...(isAdmin ? [{ href: '/admin', label: 'Administração' }] : []),
-    ...(isAdmin ? [{ href: '/admin/feedback', label: 'Feedbacks' }] : []),
   ];
 
   const initials = profile?.full_name

@@ -94,6 +94,27 @@
 
 > Acrescente novas entradas no topo desta lista, sempre com data.
 
+- **2026-12-11** — Entendimento atual (FEAT-002 do lote
+  `issue/feedback-titulo-abas-filtro`): o painel de feedbacks da administração foi
+  **movido para dentro de `/admin`** como **abas** (`components/ui/tabs.tsx`):
+  **Usuários** (gestão de usuários, intacta) e **Feedbacks** (listagem). O título do
+  feedback (coluna obrigatória criada no FEAT-001, limite 150, migration
+  `20261011000000_feedback_add_title.sql` aplicada **MANUALMENTE** no Supabase com
+  backfill das linhas antigas) agora aparece na listagem admin. A listagem foi
+  redesenhada para ser **mais espaçada e em cards** (`components/admin/FeedbackPanel.tsx`),
+  com o **título em cima da descrição** (ambos renderizados como filhos React, sem
+  `dangerouslySetInnerHTML`), mais categoria, badge de status + Select de troca de
+  status, nome/e-mail do remetente, data e o botão "Baixar anexo" quando há anexo. Foi
+  adicionado um **filtro de status** (Todos/Novo/Lido/Resolvido, padrão Todos) feito no
+  **cliente** sobre a lista já carregada (a lista admin é pequena, vem inteira num único
+  GET e a rota não aceita query params, então filtrar no cliente evita mexer no contrato
+  da API e mantém a UI instantânea). A rota autônoma **`/admin/feedback` foi removida**
+  (`app/admin/feedback/page.tsx` + teste) e o **link do Navbar** para ela também, já que
+  os feedbacks agora vivem só dentro de `/admin`. As rotas de API de admin
+  (`GET /api/admin/feedback`, `PATCH .../[id]`, `GET .../[id]/anexo`) continuam **iguais**
+  e são reusadas com `credentials: 'same-origin'`; apenas o `SELECT` da listagem passou a
+  incluir `title`. Gating de admin (`usuario_admin`), guarda CSRF, bucket privado com
+  download via URL assinada e higiene de erros preservados.
 - **2026-12-09** — Entendimento atual: a saga do `sharp` foi resolvida
   **REMOVENDO o `sharp` do caminho de request** (Opção B). Depois de seis tentativas
   de fazer o binário nativo `@img/sharp-linux-x64` carregar na função serverless da
