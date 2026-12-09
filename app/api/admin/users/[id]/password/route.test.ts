@@ -60,13 +60,18 @@ describe('POST /api/admin/users/[id]/password', () => {
     expect((await res.json()).success).toBe(true);
   });
 
-  it('retorna 500 quando a atualização falha', async () => {
+  it('retorna 500 genérico sem vazar o erro do provedor', async () => {
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
     state.caller = { id: 'admin-1', role: 'usuario_admin' };
-    state.updateError = { message: 'falha' };
+    state.updateError = { message: 'constraint xyz violated' };
     const res = await POST(
       makeRequest(URL, { method: 'POST', token: 't', body: { password: 'senhaForte123' } }),
       params
     );
     expect(res.status).toBe(500);
+    const json = await res.json();
+    expect(json.error).toBe('Erro ao redefinir a senha');
+    expect(json.error).not.toContain('constraint');
+    errorSpy.mockRestore();
   });
 });

@@ -212,4 +212,28 @@ describe('POST /api/conteudo/lotoleitura-upload', () => {
     expect(state.lastUploadPath).toBeNull();
     expect(state.lastUploadBody).toBeNull();
   });
+
+  it('retorna 500 genérico quando o upload falha, sem vazar o erro do provedor', async () => {
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    state.caller = { id: 'admin-1', role: 'usuario_admin' };
+    state.uploadError = { message: 'constraint xyz violated' };
+    const res = await POST(uploadRequest(PNG));
+    expect(res.status).toBe(500);
+    const json = await res.json();
+    expect(json.error).toBe('Erro ao enviar a imagem');
+    expect(json.error).not.toContain('constraint');
+    errorSpy.mockRestore();
+  });
+
+  it('retorna 500 genérico quando o insert falha, sem vazar o erro do provedor', async () => {
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    state.caller = { id: 'admin-1', role: 'usuario_admin' };
+    state.insertError = { message: 'constraint xyz violated' };
+    const res = await POST(uploadRequest(PNG));
+    expect(res.status).toBe(500);
+    const json = await res.json();
+    expect(json.error).toBe('Erro ao cadastrar a palavra');
+    expect(json.error).not.toContain('constraint');
+    errorSpy.mockRestore();
+  });
 });

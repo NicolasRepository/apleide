@@ -16,6 +16,9 @@ export async function POST(request: Request, { params }: { params: { id: string 
   const admin = createSupabaseAdminClient();
   const { error } = await admin.auth.admin.updateUserById(params.id, { password });
 
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  if (error) {
+    console.error('admin/users/[id]/password POST falhou:', error);
+    return NextResponse.json({ error: 'Erro ao redefinir a senha' }, { status: 500 });
+  }
   return NextResponse.json({ success: true });
 }
