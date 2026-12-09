@@ -56,6 +56,9 @@ describe('Página /feedback', () => {
     global.fetch = fetchMock as unknown as typeof fetch;
 
     render(<FeedbackPage />);
+    fireEvent.change(screen.getByLabelText(/Título/i), {
+      target: { value: 'Minha sugestão' },
+    });
     fireEvent.change(screen.getByLabelText(/Mensagem/i), {
       target: { value: 'minha sugestão' },
     });
