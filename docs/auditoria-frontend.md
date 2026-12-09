@@ -62,10 +62,10 @@ A legenda de status das tabelas: ✅ existe · ⚠️ parcial · ❌ falta · N/
 | Animação de entrada de modais/dropdowns/menus | ✅ | `components/ui/dialog.tsx`, `dropdown-menu.tsx` (animações Radix `data-[state]`) | Entrada/saída animadas | baixa |
 | Transições entre páginas/rotas | ❌ | App Router | Sem transição de rota; navegação é instantânea/seca | baixa |
 | Micro-interações em botões/cards/toggles/ícones | ✅ | `DashboardClient.tsx` (`group-hover:scale-110`), `Navbar.tsx` (`active:scale-[0.98]`) | Micro-interações presentes | baixa |
-| Respeitar `prefers-reduced-motion` | ❌ | `app/globals.css` | **Não há bloco `prefers-reduced-motion`** apesar de várias animações (`float`, `bounce-soft`, `wiggle`, `pop-in`). Risco de acessibilidade/vestibular | **alta** |
+| Respeitar `prefers-reduced-motion` | ✅ | `app/globals.css` | **FEAT-003:** bloco `@media (prefers-reduced-motion: reduce)` neutraliza `animation`/`transition`/`scroll-behavior` globalmente (`*`, `*::before`, `*::after`), cobrindo `float`/`bounce-soft`/`wiggle`/`fade-in`/`pop-in` | baixa |
 | Animar apenas `transform`/`opacity` | ✅ | `tailwind.config.ts` (keyframes usam `transform`/`opacity`) | Keyframes de marca já performáticos | baixa |
 
-**Nota: 6/10**
+**Nota: 6/10 → 9/10 (após FEAT-003)** — resta apenas transição entre rotas, item de prioridade baixa.
 
 ## 4. Hierarquia visual e layout
 
@@ -120,14 +120,14 @@ A legenda de status das tabelas: ✅ existe · ⚠️ parcial · ❌ falta · N/
 
 | Item | Status | Onde (arquivo/componente) | Problema | Prioridade |
 |---|---|---|---|---|
-| Navegação consistente com indicação da página atual | ⚠️ | `components/site/Navbar.tsx` | Link ativo tem estado **visual** (`bg-brand-50`), mas falta `aria-current="page"` | média |
+| Navegação consistente com indicação da página atual | ✅ | `components/site/Navbar.tsx` | **FEAT-003:** `aria-current="page"` no link ativo (desktop e mobile), somado ao estado visual `bg-brand-50` já existente | baixa |
 | Breadcrumbs/voltar em fluxos profundos | ⚠️ | `components/ui/breadcrumb.tsx` (existe), `app/perfil/*` | Primitivo de breadcrumb existe mas não é usado; perfil/subpáginas sem "voltar" explícito | baixa |
 | Página 404 personalizada | ✅ | `app/not-found.tsx` | 404 com marca + CTAs | baixa |
 | Links e botões com rótulos claros | ✅ | `Navbar.tsx`, `Footer.tsx` | Rótulos claros em pt-BR | baixa |
 | Rodapé completo e header consistente | ✅ | `components/site/Footer.tsx`, `Navbar.tsx` | Rodapé com links legais; header fixo | baixa |
 | Scroll to top e restauração de scroll ao navegar | ⚠️ | App Router (restauração padrão do Next) | Next restaura scroll, mas não há "voltar ao topo" em páginas longas | baixa |
 
-**Nota: 7/10**
+**Nota: 7/10 → 8/10 (após FEAT-003)** — indicação da página atual agora acessível via `aria-current`.
 
 ## 9. Acessibilidade
 
@@ -139,9 +139,9 @@ A legenda de status das tabelas: ✅ existe · ⚠️ parcial · ❌ falta · N/
 | `alt` em imagens, `aria-label` em ícones, labels em inputs | ✅ | `Navbar.tsx` (`alt="Apleide"`, `aria-label="Menu"`), `cadastro` (`Label htmlFor`) | Boa cobertura | baixa |
 | `aria-live` para toasts e mensagens dinâmicas | ⚠️ | `components/ui/toast.tsx` (Radix toast tem `role`), caixas de erro inline | Toasts Radix anunciam; **caixas de erro inline do formulário não têm `role="alert"`/`aria-live`** | média |
 | Um único `h1` por página + hierarquia correta | ✅ | `app/sobre/page.tsx`, `DashboardClient.tsx` | Um `h1` por página | baixa |
-| Link "pular para o conteúdo" (skip link) | ❌ | `components/site/Navbar.tsx` | **Não existe skip-to-content** e o `<main>` não tem `id` alvo | **alta** |
+| Link "pular para o conteúdo" (skip link) | ✅ | `components/site/Navbar.tsx`, `app/page.tsx`, `app/dashboard/DashboardClient.tsx`, `app/not-found.tsx` | **FEAT-003:** skip link `sr-only focus:not-sr-only` ("Pular para o conteúdo", `href="#conteudo"`) como primeiro focável do `<header>`; alvo `id="conteudo"` adicionado às páginas mais usadas (home, dashboard, 404) | baixa |
 
-**Nota: 6/10**
+**Nota: 6/10 → 8/10 (após FEAT-003)** — skip link e `aria-current` resolvidos; resta `role="alert"`/`aria-live` nas caixas de erro inline dos formulários (prioridade média, fora do escopo desta feature).
 
 ## 10. Performance percebida
 
@@ -161,10 +161,10 @@ A legenda de status das tabelas: ✅ existe · ⚠️ parcial · ❌ falta · N/
 | Biblioteca de componentes reutilizáveis sem duplicação | ✅ | `components/ui/*` (shadcn completo: button, input, card, dialog, toast, badge...) | Biblioteca ampla e reutilizada | baixa |
 | Ícones de um único conjunto com tamanho/peso consistentes | ⚠️ | `lucide-react` em geral; `Navbar.tsx` e `AccessibilityPanel.tsx` usam **SVG inline** manual | Mistura lucide + SVG inline (menu/engrenagem) | baixa |
 | Estilo padronizado de formulários/tabelas/listas/badges | ✅ | `components/ui/form.tsx`, `table.tsx`, `badge.tsx` | Primitivos padronizados | baixa |
-| Seleção de texto, scrollbar e `:focus-visible` customizados | ⚠️ | `app/globals.css` (`.scrollbar-hide` existe) | Sem `::selection` de marca nem `:focus-visible` global customizado; scrollbar só com utilitário "hide" | baixa |
+| Seleção de texto, scrollbar e `:focus-visible` customizados | ✅ | `app/globals.css` | **FEAT-003:** `:focus-visible` global com o anel de marca (`hsl(var(--ring))`), `::selection` com tom da marca e scrollbar customizada (Webkit `::-webkit-scrollbar-*` + Firefox `scrollbar-width`/`scrollbar-color`), além do `.scrollbar-hide` já existente | baixa |
 | Tratamento de textos longos (truncate) e dados ausentes | ⚠️ | `Navbar.tsx` (`split(' ')[0]`), `DashboardClient.tsx` (fallbacks `?? 'Aluno'`) | Fallbacks presentes; falta `truncate`/`line-clamp` em títulos de card longos | baixa |
 
-**Nota: 8/10**
+**Nota: 8/10 → 9/10 (após FEAT-003)** — seleção/scrollbar/`:focus-visible` de marca resolvidos; resta `truncate`/`line-clamp` em títulos longos.
 
 ## 12. Microcopy e conteúdo
 
@@ -261,13 +261,13 @@ A legenda de status das tabelas: ✅ existe · ⚠️ parcial · ❌ falta · N/
 
 | Item | Status | Onde (arquivo/componente) | Problema | Prioridade |
 |---|---|---|---|---|
-| Banner de cookies/consentimento LGPD com opção de recusar | ❌ | `app/cookies/page.tsx` (só página informativa) | **Não há banner de consentimento**; existe apenas a política em `/cookies` | **alta** |
+| Banner de cookies/consentimento LGPD com opção de recusar | ✅ | `components/site/CookieConsent.tsx`, `app/layout.tsx` | **FEAT-003:** banner fixo (pt-BR) com "Aceitar" e "Recusar", persistência em `localStorage` (`apleide-cookie-consent`), links para `/cookies` e `/privacidade`, `role="region"` + `aria-live="polite"`. Nota honesta: o app usa só cookies essenciais, então "Recusar" apenas registra a preferência e não desativa funcionalidade | baixa |
 | Links para Privacidade e Termos no rodapé e formulários | ⚠️ | `components/site/Footer.tsx` (rodapé ✅) | Rodapé ok; **formulários de cadastro não linkam** termos/privacidade | média |
 | HTTPS e ausência de conteúdo misto | ⚠️ | `app/layout.tsx` (OG aponta `https://bolt.new/...`) | Deploy Vercel usa HTTPS; o placeholder externo deve ser substituído por asset próprio | baixa |
 | Nenhum dado sensível exposto no front | ⚠️ | `app/error.tsx` (`console.error`), chaves via `NEXT_PUBLIC_*` | Anon key do Supabase é pública por design; revisar `console.*` em produção | baixa |
 | Links externos com `rel="noopener noreferrer"` | ⚠️ | `app/contato/page.tsx` (`<a href="/privacidade">` interno), poucos externos | Poucos links externos; garantir `rel` onde houver `target="_blank"` | baixa |
 
-**Nota: 5/10**
+**Nota: 5/10 → 7/10 (após FEAT-003)** — banner de consentimento LGPD implementado; resta linkar termos/privacidade junto aos formulários (prioridade média, fora do escopo desta feature).
 
 ## 20. Performance mensurável (Core Web Vitals)
 
@@ -289,12 +289,12 @@ A legenda de status das tabelas: ✅ existe · ⚠️ parcial · ❌ falta · N/
 | Error boundaries e fallback para erros inesperados | ✅ | `app/error.tsx`, `app/global-error.tsx` | Boundaries presentes | baixa |
 | Comportamento com JS lento/falhando em partes | ⚠️ | `cadastro` (notificação best-effort com try/catch) | Degrada bem em alguns fluxos; cobertura parcial | baixa |
 | Compatibilidade com navegadores principais e iOS/Android | ⚠️ | CSS Tailwind padrão | Sem testes cross-browser executáveis aqui | baixa |
-| Viewport mobile (`100dvh`, safe areas, teclado virtual) | ⚠️ | páginas usam `min-h-screen` (`100vh`) | Usa `min-h-screen`; **sem `100dvh`/safe-area-inset** para barras mobile | média |
-| Estilos de impressão (`@media print`) | ❌ | `app/globals.css` | **Sem `@media print`** (ex.: imprimir termos/privacidade) | média |
+| Viewport mobile (`100dvh`, safe areas, teclado virtual) | ✅ | `app/globals.css` | **FEAT-003:** utilitários `.min-h-dvh` (com fallback `100vh`) e `.safe-area-padding` (`env(safe-area-inset-*)`); o banner de cookies já usa `safe-area-padding`. Aditivos — não restilizam layouts existentes | baixa |
+| Estilos de impressão (`@media print`) | ✅ | `app/globals.css`, `components/site/Navbar.tsx`, `components/site/Footer.tsx` | **FEAT-003:** `@media print` com utilitário `.no-print` (aplicado em Navbar/Footer/banner) e reset preto-sobre-branco para texto e links | baixa |
 | Zoom 200% e fontes maiores do sistema | ⚠️ | layout responsivo | Provável ok via `rem`; validar | baixa |
-| `prefers-color-scheme` e `prefers-contrast` | ⚠️ | `.dark`/`.high-contrast` são por classe | Tokens existem mas **não reagem a `prefers-color-scheme`/`prefers-contrast`** do SO | baixa |
+| `prefers-color-scheme` e `prefers-contrast` | ⚠️ | `.dark`/`.high-contrast` são por classe | Tokens existem mas **não reagem a `prefers-color-scheme`/`prefers-contrast`** do SO (fora do escopo desta feature; ver Sugestões futuras) | baixa |
 
-**Nota: 5/10**
+**Nota: 5/10 → 7/10 (após FEAT-003)** — `100dvh`/safe-areas e `@media print` resolvidos; resta reagir a `prefers-color-scheme`/`prefers-contrast` do SO (prioridade baixa).
 
 ## 22. Organização e manutenção do código de UI
 
@@ -327,15 +327,15 @@ A legenda de status das tabelas: ✅ existe · ⚠️ parcial · ❌ falta · N/
 |---|---|---|
 | 1 | Feedback e confirmação visual | 7/10 |
 | 2 | Antecipação e percepção de velocidade | 8/10 |
-| 3 | Animações e micro-interações | 6/10 |
+| 3 | Animações e micro-interações | 6/10 → 9/10 (FEAT-003) |
 | 4 | Hierarquia visual e layout | 9/10 |
 | 5 | Tipografia | 8/10 |
 | 6 | Cores e contraste | 7/10 |
 | 7 | Responsividade | 7/10 |
-| 8 | Navegação e usabilidade | 7/10 |
-| 9 | Acessibilidade | 6/10 |
+| 8 | Navegação e usabilidade | 7/10 → 8/10 (FEAT-003) |
+| 9 | Acessibilidade | 6/10 → 8/10 (FEAT-003) |
 | 10 | Performance percebida | 5/10 |
-| 11 | Polimento e consistência | 8/10 |
+| 11 | Polimento e consistência | 8/10 → 9/10 (FEAT-003) |
 | 12 | Microcopy e conteúdo | 9/10 |
 | 13 | Formulários avançados | 6/10 |
 | 14 | Busca, filtros e listagens | 8/10 |
@@ -343,9 +343,9 @@ A legenda de status das tabelas: ✅ existe · ⚠️ parcial · ❌ falta · N/
 | 16 | Onboarding e orientação | 4/10 |
 | 17 | Notificações e comunicação | 4/10 |
 | 18 | SEO e compartilhamento | 4/10 |
-| 19 | Privacidade, legal e segurança | 5/10 |
+| 19 | Privacidade, legal e segurança | 5/10 → 7/10 (FEAT-003) |
 | 20 | Performance mensurável (CWV) | 4/10 |
-| 21 | Resiliência e compatibilidade | 5/10 |
+| 21 | Resiliência e compatibilidade | 5/10 → 7/10 (FEAT-003) |
 | 22 | Organização/manutenção de UI | 7/10 |
 | 23 | Verificação final | N/A |
 
@@ -391,7 +391,14 @@ A legenda de status das tabelas: ✅ existe · ⚠️ parcial · ❌ falta · N/
   - Criado `app/icon.png`, `app/apple-icon.png` (favicon/apple-touch-icon via convenção App Router) e `public/og-image.png`. **Caveat:** os três PNGs são cópias do logo `components/site/logo.png` (2000×2000, quadrado). Substituir por um `apple-icon.png` 180×180 e uma arte OG dedicada 1200×630 antes de produção; o `next/og`/`ImageResponse` não pôde ser validado neste ambiente (sem `node_modules`).
   - Criados layouts Server Component com `metadata` pt-BR: `app/login/layout.tsx`, `app/cadastro/layout.tsx`, `app/dashboard/layout.tsx`, `app/recuperar-senha/layout.tsx`, `app/redefinir-senha/layout.tsx`, `app/feedback/layout.tsx`, `app/conteudo/layout.tsx` (apenas wrap de `{children}`, sem alterar a lógica client).
   - Criados testes: `app/sitemap.test.ts`, `app/robots.test.ts`, `app/manifest.test.ts`.
-- **FEAT-003 (acessibilidade/movimento/consentimento de cookies):** _a preencher._
+- **FEAT-003 (acessibilidade/movimento/resiliência/consentimento de cookies):**
+  - Alterado `app/globals.css`: bloco `@media (prefers-reduced-motion: reduce)` (cat. 3); `:focus-visible` com anel de marca, `::selection` de marca e scrollbar customizada Webkit + Firefox (cat. 9/11); `@media print` com reset preto-sobre-branco e classe `.no-print` (cat. 21); utilitários `.min-h-dvh` (fallback `100vh` + `100dvh`) e `.safe-area-padding` (`env(safe-area-inset-*)`) (cat. 21).
+  - Alterado `components/site/Navbar.tsx`: skip link `sr-only focus:not-sr-only` ("Pular para o conteúdo" → `#conteudo`) como primeiro focável do `<header>`; `aria-current="page"` nos links ativos (desktop e mobile); classe `.no-print` no `<header>`.
+  - Alterado `components/site/Footer.tsx`: classe `.no-print` no `<footer>`.
+  - Alterado `app/page.tsx`, `app/dashboard/DashboardClient.tsx`, `app/not-found.tsx`: adicionado o alvo `id="conteudo"` ao contêiner de conteúdo principal (home: contêiner interno do hero; dashboard/404: `<main>`). Sem reestruturação de layout.
+  - Criado `components/site/CookieConsent.tsx`: banner LGPD client component (pt-BR) com "Aceitar"/"Recusar", persistência em `localStorage`, links para `/cookies` e `/privacidade`, `role="region"` + `aria-live="polite"`, guarda de SSR (acesso ao `localStorage` só em `useEffect`). Montado uma vez em `app/layout.tsx` após `{children}`, ao lado do `<Toaster/>`. Não há gating de funcionalidade por consentimento.
+  - Alterado `app/layout.tsx`: import e montagem de `<CookieConsent/>`.
+  - Criado `components/site/CookieConsent.test.tsx`: testa exibição com `localStorage` vazio, ocultação + persistência ao aceitar/recusar, links das políticas e ausência do banner quando já há preferência salva.
 
 ## Métricas antes/depois
 
@@ -412,14 +419,17 @@ A legenda de status das tabelas: ✅ existe · ⚠️ parcial · ❌ falta · N/
 - **Lighthouse e Core Web Vitals:** ambiente sem acesso ao registry npm (HTTP 403) e sem `node_modules`; impossível buildar ou rodar navegador headless. Medir no CI/preview.
 - **`lint`/`typecheck`/`vitest`/`build` locais:** mesma restrição; o CI (`.github/workflows/ci.yml`) é o gate autoritativo.
 - **Arte dedicada de OG/ícones (FEAT-002):** sem `node_modules` não foi possível validar a geração dinâmica via `next/og`/`ImageResponse`, e não se fabricam bytes de imagem. `app/icon.png`, `app/apple-icon.png` e `public/og-image.png` são cópias do logo (2000×2000 quadrado); substituir por `apple-icon.png` 180×180 e arte OG 1200×630 dedicadas antes de produção.
-- _(Demais itens a preencher conforme FEAT-003.)_
+- **Auditoria de acessibilidade automatizada (axe/Lighthouse) para validar as mudanças da FEAT-003:** mesma restrição de ambiente (sem build/navegador). O skip link, `aria-current`, `:focus-visible`, `prefers-reduced-motion` e o comportamento de impressão devem ser verificados visualmente e com leitor de tela no preview da Vercel.
+- **`prefers-color-scheme`/`prefers-contrast` reagindo ao SO (cat. 21):** fora do escopo desta feature. Os tokens `.dark`/`.high-contrast` existem mas continuam acionados por classe; conectar ao SO exige decisão de produto (toggle de tema) — listado em Sugestões futuras.
+- **Links de termos/privacidade junto aos formulários (cat. 19):** o banner LGPD foi entregue; adicionar os links ao lado do botão de cadastro/feedback ficou fora do escopo desta feature (prioridade média).
 
 ## Sugestões futuras fora do escopo
 
 > _A preencher ao fim da implementação._
 
-- Toggle de tema claro/escuro para o usuário (tokens `.dark` já existem; `next-themes` já está no projeto).
-- Página de style guide / Storybook documentando os primitivos `components/ui`.
+- Toggle de tema claro/escuro para o usuário, ligado aos tokens `.dark` já existentes (`next-themes` já está no projeto), e opcionalmente reagindo a `prefers-color-scheme`/`prefers-contrast` do SO (fecharia os itens restantes da cat. 21).
+- Dados estruturados schema.org (JSON-LD `Organization`/`WebSite`/`EducationalOrganization`) para melhor indexação e rich results (cat. 18).
+- Página de style guide / Storybook documentando os primitivos `components/ui` e os tokens de marca.
 - Consolidar os dois sistemas de toast (`toaster` shadcn + `sonner`) em um só.
 - Reavaliar `images.unoptimized=true` em `next.config.js` para habilitar otimização de imagem (WebP/AVIF, `srcset`).
 - Detecção de offline e aviso de sessão expirando.
