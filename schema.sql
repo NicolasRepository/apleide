@@ -81,15 +81,18 @@ ALTER TABLE user_progress ENABLE ROW LEVEL SECURITY;
 --    O fluxo é "enviar e pronto": o usuário NÃO tem tela de histórico; somente o
 --    admin lê tudo pela área administrativa (caminho service_role). Guardamos um
 --    snapshot de nome/e-mail de quem enviou para a listagem admin ser
---    autossuficiente. O anexo opcional (1 arquivo, PDF ou imagem) fica fora do
---    banco, no bucket PRIVADO `feedback-anexos` (criado manualmente no Supabase
---    Storage); aqui guardamos apenas o caminho e o mime real validado no servidor.
+--    autossuficiente. Cada envio tem um título obrigatório (resumo curto de até
+--    150 caracteres) além da mensagem. O anexo opcional (1 arquivo, PDF ou
+--    imagem) fica fora do banco, no bucket PRIVADO `feedback-anexos` (criado
+--    manualmente no Supabase Storage); aqui guardamos apenas o caminho e o mime
+--    real validado no servidor.
 CREATE TABLE IF NOT EXISTS feedback (
   id               UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id          UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
   submitter_name   TEXT,
   submitter_email  TEXT NOT NULL,
   category         TEXT NOT NULL CHECK (category IN ('reclamacao', 'sugestao', 'bug')),
+  title            TEXT NOT NULL CHECK (char_length(title) <= 150),
   message          TEXT NOT NULL CHECK (char_length(message) <= 4000),
   attachment_path  TEXT,
   attachment_mime  TEXT,

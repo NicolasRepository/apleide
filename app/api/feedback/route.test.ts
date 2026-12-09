@@ -80,6 +80,7 @@ function feedbackRequest(
   opts: {
     token?: string | null;
     category?: string;
+    title?: string | null;
     message?: string;
     file?: { bytes: Uint8Array; filename?: string; type?: string; size?: number } | null;
     headers?: Record<string, string>;
@@ -88,12 +89,15 @@ function feedbackRequest(
   const {
     token = 't',
     category = 'reclamacao',
+    title = 'Meu título',
     message = 'Minha mensagem de feedback',
     file = null,
     headers = {},
   } = opts;
   const form = new FormData();
   form.append('category', category);
+  // title null => não envia o campo (simula título ausente).
+  if (title !== null) form.append('title', title);
   form.append('message', message);
   if (file) {
     const filename = file.filename ?? 'anexo.png';
@@ -146,6 +150,31 @@ describe('POST /api/feedback', () => {
     expect(state.lastInsert).toBeNull();
   });
 
+  it('retorna 400 quando o título está ausente', async () => {
+    state.caller = { id: 'u1', role: 'usuario_comum' };
+    const res = await POST(feedbackRequest({ title: null }));
+    expect(res.status).toBe(400);
+    const json = await res.json();
+    expect(json.error).toBe('Escreva um título');
+    expect(state.lastInsert).toBeNull();
+  });
+
+  it('retorna 400 quando o título está vazio (só espaços)', async () => {
+    state.caller = { id: 'u1', role: 'usuario_comum' };
+    const res = await POST(feedbackRequest({ title: '   ' }));
+    expect(res.status).toBe(400);
+    expect(state.lastInsert).toBeNull();
+  });
+
+  it('retorna 400 quando o título passa de 150 caracteres', async () => {
+    state.caller = { id: 'u1', role: 'usuario_comum' };
+    const res = await POST(feedbackRequest({ title: 'a'.repeat(151) }));
+    expect(res.status).toBe(400);
+    const json = await res.json();
+    expect(json.error).toBe('Título muito longo (máx. 150 caracteres)');
+    expect(state.lastInsert).toBeNull();
+  });
+
   it('retorna 400 quando a mensagem está vazia', async () => {
     state.caller = { id: 'u1', role: 'usuario_comum' };
     const res = await POST(feedbackRequest({ message: '   ' }));
@@ -174,6 +203,7 @@ describe('POST /api/feedback', () => {
       submitter_name: 'Maria Aluna',
       submitter_email: 'maria@test.dev',
       category: 'sugestao',
+      title: 'Meu título',
       message: 'Minha mensagem de feedback',
       attachment_path: null,
       attachment_mime: null,

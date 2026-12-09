@@ -25,6 +25,7 @@ import { MAX_ATTACHMENT_SIZE, detectRasterImage, isPdf } from '@/lib/feedback/at
 //     e desconhecidos são rejeitados. Nenhum erro bruto do Supabase vaza.
 
 const VALID_CATEGORIES = ['reclamacao', 'sugestao', 'bug'];
+const MAX_TITLE_LENGTH = 150;
 const MAX_MESSAGE_LENGTH = 4000;
 const BUCKET = 'feedback-anexos';
 
@@ -76,6 +77,17 @@ export async function POST(request: NextRequest) {
   const category = String(form.get('category') ?? '').trim();
   if (!VALID_CATEGORIES.includes(category)) {
     return NextResponse.json({ error: 'Categoria inválida' }, { status: 400 });
+  }
+
+  const title = String(form.get('title') ?? '').trim();
+  if (!title) {
+    return NextResponse.json({ error: 'Escreva um título' }, { status: 400 });
+  }
+  if (title.length > MAX_TITLE_LENGTH) {
+    return NextResponse.json(
+      { error: 'Título muito longo (máx. 150 caracteres)' },
+      { status: 400 }
+    );
   }
 
   const message = String(form.get('message') ?? '').trim();
@@ -172,6 +184,7 @@ export async function POST(request: NextRequest) {
     submitter_name: submitterName,
     submitter_email: submitterEmail,
     category,
+    title,
     message,
     attachment_path: attachmentPath,
     attachment_mime: attachmentMime,
