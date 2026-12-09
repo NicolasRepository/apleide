@@ -150,9 +150,9 @@ A legenda de status das tabelas: ✅ existe · ⚠️ parcial · ❌ falta · N/
 | Otimização de imagens (formatos modernos, lazy, compressão) | ⚠️ | `next.config.js` (`images.unoptimized: true`) | **Otimização de imagem desativada**; sem WebP/AVIF automático nem `srcset` | média |
 | Evitar layout shift (CLS) e bloqueio de renderização | ⚠️ | imagens de jogo sem dimensões fixas | Risco de CLS; medir em CI/preview | média |
 | Bundle enxuto com code splitting | ⚠️ | `components/games/*` (sem `next/dynamic`) | App Router faz splitting por rota, mas jogos pesados poderiam ser dinâmicos | baixa |
-| Meta tags, favicon e título por página | ❌ | `app/layout.tsx`, páginas client | Sem favicon/manifest; metadados por página ausentes em páginas client — ver categoria 18 | **alta** |
+| Meta tags, favicon e título por página | ✅ | `app/layout.tsx`, `app/icon.png`, `app/manifest.ts`, layouts server por rota | **FEAT-002:** favicon + manifest + `title`/`description` por página (layouts server nas rotas client) — ver categoria 18 | baixa |
 
-**Nota: 5/10**
+**Nota: 5/10 → 7/10 (após FEAT-002)** — metadados/favicon/título resolvidos; itens de imagem/CLS seguem pendentes.
 
 ## 11. Polimento e consistência
 
@@ -247,15 +247,15 @@ A legenda de status das tabelas: ✅ existe · ⚠️ parcial · ❌ falta · N/
 
 | Item | Status | Onde (arquivo/componente) | Problema | Prioridade |
 |---|---|---|---|---|
-| `title` e `meta description` únicos por página | ⚠️ | `app/contato/page.tsx`, `cookies`, `novidades`, `privacidade`, `termos` (✅); **sem metadata:** `app/page.tsx` (home), `sobre`, `login`, `cadastro`, `dashboard`, `perfil/*`, `feedback`, `conteudo`, `admin`, `jogar/[slug]`, `recuperar/redefinir-senha` | Páginas client não exportam `metadata`; `sobre` é server mas sem metadata | **alta** |
-| Open Graph e Twitter Cards com imagem | ⚠️ | `app/layout.tsx` | OG/Twitter apontam para **placeholder `https://bolt.new/static/og_default.png`**; sem imagem própria nem `metadataBase` | **alta** |
-| Favicon multi-tamanho e `apple-touch-icon` | ❌ | `public/` (só `sounds/`) | **Sem favicon, `icon`, `apple-icon` nem manifest** | **alta** |
-| `sitemap.xml`, `robots.txt`, URLs amigáveis, canonical | ❌ | `app/` (sem `sitemap.ts`/`robots.ts`), `layout.tsx` (sem canonical) | URLs amigáveis ✅; **sem sitemap/robots/canonical** | **alta** |
+| `title` e `meta description` únicos por página | ✅ | `app/contato/page.tsx`, `cookies`, `novidades`, `privacidade`, `termos`; **FEAT-002:** layouts server para `login`, `cadastro`, `dashboard`, `recuperar-senha`, `redefinir-senha`, `feedback`, `conteudo`; `app/layout.tsx` com `title.template '%s — Apleide'` | Páginas client passam a ter `title`/`description` via `layout.tsx` server irmão; demais já exportavam `metadata` | baixa |
+| Open Graph e Twitter Cards com imagem | ✅ | `app/layout.tsx`, `public/og-image.png` | **FEAT-002:** removido o placeholder `bolt.new`; `metadataBase` + OG `locale pt_BR`/`type website`/`siteName`; imagem local `/og-image.png` (ver caveat de asset abaixo) | baixa |
+| Favicon multi-tamanho e `apple-touch-icon` | ✅ | `app/icon.png`, `app/apple-icon.png`, `app/manifest.ts` | **FEAT-002:** favicon via convenção App Router (`app/icon.png`) + `apple-icon.png` + `manifest.webmanifest` | baixa |
+| `sitemap.xml`, `robots.txt`, URLs amigáveis, canonical | ✅ | `app/sitemap.ts`, `app/robots.ts`, `app/layout.tsx` (`alternates.canonical`) | **FEAT-002:** `sitemap.xml` com rotas públicas, `robots.txt` bloqueando `/api/`, `/admin/`, `/perfil`, canonical no root | baixa |
 | Dados estruturados (schema.org) | ⚠️ | — | Sem JSON-LD (`Organization`/`WebSite`) | baixa |
 | `lang` correto no `<html>` | ✅ | `app/layout.tsx` (`lang="pt-BR"`) | Correto | baixa |
 | Headings e conteúdo semântico para indexação | ✅ | páginas institucionais | Boa estrutura | baixa |
 
-**Nota: 4/10**
+**Nota: 4/10 → 9/10 (após FEAT-002)** — resta apenas JSON-LD (`Organization`/`WebSite`), item de prioridade baixa.
 
 ## 19. Privacidade, legal e segurança visível
 
@@ -385,7 +385,12 @@ A legenda de status das tabelas: ✅ existe · ⚠️ parcial · ❌ falta · N/
 > Preenchido conforme a implementação avança.
 
 - **FEAT-001 (esta fase):** criado `docs/auditoria-frontend.md`.
-- **FEAT-002 (SEO/metadados):** _a preencher._
+- **FEAT-002 (SEO/metadados):**
+  - Alterado `app/layout.tsx`: `metadataBase`, `title` em template (`{ default, template: '%s — Apleide' }`), `alternates.canonical`, OG `locale pt_BR`/`type website`/`siteName`, imagem OG/Twitter local `/og-image.png` (removido o placeholder `bolt.new`).
+  - Criado `app/manifest.ts`, `app/robots.ts`, `app/sitemap.ts` (tipos `MetadataRoute` nativos do Next 13).
+  - Criado `app/icon.png`, `app/apple-icon.png` (favicon/apple-touch-icon via convenção App Router) e `public/og-image.png`. **Caveat:** os três PNGs são cópias do logo `components/site/logo.png` (2000×2000, quadrado). Substituir por um `apple-icon.png` 180×180 e uma arte OG dedicada 1200×630 antes de produção; o `next/og`/`ImageResponse` não pôde ser validado neste ambiente (sem `node_modules`).
+  - Criados layouts Server Component com `metadata` pt-BR: `app/login/layout.tsx`, `app/cadastro/layout.tsx`, `app/dashboard/layout.tsx`, `app/recuperar-senha/layout.tsx`, `app/redefinir-senha/layout.tsx`, `app/feedback/layout.tsx`, `app/conteudo/layout.tsx` (apenas wrap de `{children}`, sem alterar a lógica client).
+  - Criados testes: `app/sitemap.test.ts`, `app/robots.test.ts`, `app/manifest.test.ts`.
 - **FEAT-003 (acessibilidade/movimento/consentimento de cookies):** _a preencher._
 
 ## Métricas antes/depois
@@ -406,7 +411,8 @@ A legenda de status das tabelas: ✅ existe · ⚠️ parcial · ❌ falta · N/
 
 - **Lighthouse e Core Web Vitals:** ambiente sem acesso ao registry npm (HTTP 403) e sem `node_modules`; impossível buildar ou rodar navegador headless. Medir no CI/preview.
 - **`lint`/`typecheck`/`vitest`/`build` locais:** mesma restrição; o CI (`.github/workflows/ci.yml`) é o gate autoritativo.
-- _(Demais itens a preencher conforme FEAT-002/003.)_
+- **Arte dedicada de OG/ícones (FEAT-002):** sem `node_modules` não foi possível validar a geração dinâmica via `next/og`/`ImageResponse`, e não se fabricam bytes de imagem. `app/icon.png`, `app/apple-icon.png` e `public/og-image.png` são cópias do logo (2000×2000 quadrado); substituir por `apple-icon.png` 180×180 e arte OG 1200×630 dedicadas antes de produção.
+- _(Demais itens a preencher conforme FEAT-003.)_
 
 ## Sugestões futuras fora do escopo
 
