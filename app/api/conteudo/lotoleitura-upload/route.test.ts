@@ -5,7 +5,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 // do storage/insert. A rota autoriza via getRequestProfile e grava via o
 // cliente admin (service_role), ambos mockados aqui.
 const state: {
-  caller: { id: string; role: string } | null;
+  caller: { id: string; role: string; account_status?: string } | null;
   uploadError: unknown;
   insertError: unknown;
   lastUploadPath: string | null;
@@ -128,6 +128,15 @@ describe('POST /api/conteudo/lotoleitura-upload', () => {
     state.caller = null;
     const res = await POST(uploadRequest(PNG, { token: null }));
     expect(res.status).toBe(403);
+  });
+
+  it('retorna 403 para chamador pendente mesmo com role autorizada', async () => {
+    // Defesa em profundidade: account_status 'pendente' bloqueia o upload
+    // mesmo que a role, isoladamente, passasse em isAuthorized.
+    state.caller = { id: 'a1', role: 'usuario_autorizado', account_status: 'pendente' };
+    const res = await POST(uploadRequest(PNG));
+    expect(res.status).toBe(403);
+    expect(state.lastUploadPath).toBeNull();
   });
 
   it('retorna 400 para payload SVG mesmo com Content-Type/nome de imagem', async () => {

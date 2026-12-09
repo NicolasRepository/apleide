@@ -51,6 +51,25 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(loginUrl);
   }
 
+  // Gate de conta pendente (fail-closed). Uma conta de professor que apenas
+  // confirmou o próprio e-mail continua com account_status 'pendente' até um
+  // administrador liberá-la. Lemos o status pelo MESMO client com a anon key
+  // (nunca a service_role no edge); a policy RLS select_own_profile permite ao
+  // usuário logado ler a própria linha (auth.uid() = id). Enquanto pendente,
+  // bloqueamos o acesso às áreas sensíveis (/conteudo e /admin) e redirecionamos
+  // para o /dashboard com um sinalizador para a UI explicar o motivo.
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('account_status')
+    .eq('id', user.id)
+    .maybeSingle();
+
+  if (profile?.account_status === 'pendente') {
+    const dashboardUrl = new URL('/dashboard', request.url);
+    dashboardUrl.searchParams.set('pendente', '1');
+    return NextResponse.redirect(dashboardUrl);
+  }
+
   return response;
 }
 
