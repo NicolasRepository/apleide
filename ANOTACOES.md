@@ -94,6 +94,27 @@
 
 > Acrescente novas entradas no topo desta lista, sempre com data.
 
+- **2026-12-11** — Entendimento atual (FEAT-002 do lote
+  `issue/feedback-titulo-abas-filtro`): o painel de feedbacks da administração foi
+  **movido para dentro de `/admin`** como **abas** (`components/ui/tabs.tsx`):
+  **Usuários** (gestão de usuários, intacta) e **Feedbacks** (listagem). O título do
+  feedback (coluna obrigatória criada no FEAT-001, limite 150, migration
+  `20261011000000_feedback_add_title.sql` aplicada **MANUALMENTE** no Supabase com
+  backfill das linhas antigas) agora aparece na listagem admin. A listagem foi
+  redesenhada para ser **mais espaçada e em cards** (`components/admin/FeedbackPanel.tsx`),
+  com o **título em cima da descrição** (ambos renderizados como filhos React, sem
+  `dangerouslySetInnerHTML`), mais categoria, badge de status + Select de troca de
+  status, nome/e-mail do remetente, data e o botão "Baixar anexo" quando há anexo. Foi
+  adicionado um **filtro de status** (Todos/Novo/Lido/Resolvido, padrão Todos) feito no
+  **cliente** sobre a lista já carregada (a lista admin é pequena, vem inteira num único
+  GET e a rota não aceita query params, então filtrar no cliente evita mexer no contrato
+  da API e mantém a UI instantânea). A rota autônoma **`/admin/feedback` foi removida**
+  (`app/admin/feedback/page.tsx` + teste) e o **link do Navbar** para ela também, já que
+  os feedbacks agora vivem só dentro de `/admin`. As rotas de API de admin
+  (`GET /api/admin/feedback`, `PATCH .../[id]`, `GET .../[id]/anexo`) continuam **iguais**
+  e são reusadas com `credentials: 'same-origin'`; apenas o `SELECT` da listagem passou a
+  incluir `title`. Gating de admin (`usuario_admin`), guarda CSRF, bucket privado com
+  download via URL assinada e higiene de erros preservados.
 - **2026-12-09** — Entendimento atual: a saga do `sharp` foi resolvida
   **REMOVENDO o `sharp` do caminho de request** (Opção B). Depois de seis tentativas
   de fazer o binário nativo `@img/sharp-linux-x64` carregar na função serverless da
@@ -172,3 +193,15 @@
   nativo em vez de traceá-lo. **A confirmar** após redeploy sem cache.
 - **2026-12-09** — Criado este arquivo (`ANOTACOES.md`) como registro vivo do estado
   do site e das hipóteses de trabalho.
+- **2026-12-11** — Feedback ganhou **título obrigatório** (FEAT-001 do lote
+  `issue/feedback-titulo-abas-filtro`). Nova coluna `title TEXT NOT NULL CHECK
+  (char_length(title) <= 150)` na tabela `feedback`. Migration
+  `supabase/migrations/20261011000000_feedback_add_title.sql` (idempotente e não
+  destrutiva: ADD COLUMN IF NOT EXISTS -> backfill `'Sem título'` nas linhas
+  antigas -> SET NOT NULL -> CHECK `feedback_title_len` protegida por bloco DO)
+  precisa ser aplicada **MANUALMENTE** no painel do Supabase; o backfill só
+  existe para permitir o NOT NULL numa tabela já populada, pois novos envios
+  sempre trazem um título real. O limite de 150 caracteres é idêntico no CHECK do
+  banco, no `MAX_TITLE_LENGTH` da rota `app/api/feedback/route.ts` e no `MAX_TITLE`
+  do formulário `app/feedback/page.tsx` (input obrigatório acima da mensagem). A
+  exibição do título na listagem admin fica para o FEAT-002.
