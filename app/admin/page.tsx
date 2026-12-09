@@ -158,7 +158,7 @@ export default function AdminPage() {
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
-      <main className="flex-1 container mx-auto px-4 py-10">
+      <main id="conteudo" className="flex-1 container mx-auto px-4 py-10">
         <h1 className="text-2xl font-bold mb-6">Administração</h1>
         <Tabs defaultValue="usuarios">
           <TabsList>

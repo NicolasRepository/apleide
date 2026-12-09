@@ -139,7 +139,7 @@ A legenda de status das tabelas: ✅ existe · ⚠️ parcial · ❌ falta · N/
 | `alt` em imagens, `aria-label` em ícones, labels em inputs | ✅ | `Navbar.tsx` (`alt="Apleide"`, `aria-label="Menu"`), `cadastro` (`Label htmlFor`) | Boa cobertura | baixa |
 | `aria-live` para toasts e mensagens dinâmicas | ⚠️ | `components/ui/toast.tsx` (Radix toast tem `role`), caixas de erro inline | Toasts Radix anunciam; **caixas de erro inline do formulário não têm `role="alert"`/`aria-live`** | média |
 | Um único `h1` por página + hierarquia correta | ✅ | `app/sobre/page.tsx`, `DashboardClient.tsx` | Um `h1` por página | baixa |
-| Link "pular para o conteúdo" (skip link) | ✅ | `components/site/Navbar.tsx`, `app/page.tsx`, `app/dashboard/DashboardClient.tsx`, `app/not-found.tsx` | **FEAT-003:** skip link `sr-only focus:not-sr-only` ("Pular para o conteúdo", `href="#conteudo"`) como primeiro focável do `<header>`; alvo `id="conteudo"` adicionado às páginas mais usadas (home, dashboard, 404) | baixa |
+| Link "pular para o conteúdo" (skip link) | ✅ | `components/site/Navbar.tsx` + todas as páginas que renderizam `<Navbar/>` | **FEAT-003:** skip link `sr-only focus:not-sr-only` ("Pular para o conteúdo", `href="#conteudo"`) como primeiro focável do `<header>`; alvo `id="conteudo"` presente em **todas** as 20 páginas que renderizam o `Navbar` (no `<main>` onde existe; no contêiner de conteúdo externo em login/cadastro/recuperar-senha/redefinir-senha/perfil/*) | baixa |
 
 **Nota: 6/10 → 8/10 (após FEAT-003)** — skip link e `aria-current` resolvidos; resta `role="alert"`/`aria-live` nas caixas de erro inline dos formulários (prioridade média, fora do escopo desta feature).
 
@@ -263,7 +263,7 @@ A legenda de status das tabelas: ✅ existe · ⚠️ parcial · ❌ falta · N/
 |---|---|---|---|---|
 | Banner de cookies/consentimento LGPD com opção de recusar | ✅ | `components/site/CookieConsent.tsx`, `app/layout.tsx` | **FEAT-003:** banner fixo (pt-BR) com "Aceitar" e "Recusar", persistência em `localStorage` (`apleide-cookie-consent`), links para `/cookies` e `/privacidade`, `role="region"` + `aria-live="polite"`. Nota honesta: o app usa só cookies essenciais, então "Recusar" apenas registra a preferência e não desativa funcionalidade | baixa |
 | Links para Privacidade e Termos no rodapé e formulários | ⚠️ | `components/site/Footer.tsx` (rodapé ✅) | Rodapé ok; **formulários de cadastro não linkam** termos/privacidade | média |
-| HTTPS e ausência de conteúdo misto | ⚠️ | `app/layout.tsx` (OG aponta `https://bolt.new/...`) | Deploy Vercel usa HTTPS; o placeholder externo deve ser substituído por asset próprio | baixa |
+| HTTPS e ausência de conteúdo misto | ✅ | `app/layout.tsx` (OG/Twitter apontam para `/og-image.png` local) | **FEAT-002:** removido o placeholder externo `bolt.new`; OG/Twitter usam asset local (mesma origem), sem conteúdo misto; deploy Vercel serve via HTTPS | baixa |
 | Nenhum dado sensível exposto no front | ⚠️ | `app/error.tsx` (`console.error`), chaves via `NEXT_PUBLIC_*` | Anon key do Supabase é pública por design; revisar `console.*` em produção | baixa |
 | Links externos com `rel="noopener noreferrer"` | ⚠️ | `app/contato/page.tsx` (`<a href="/privacidade">` interno), poucos externos | Poucos links externos; garantir `rel` onde houver `target="_blank"` | baixa |
 
@@ -334,7 +334,7 @@ A legenda de status das tabelas: ✅ existe · ⚠️ parcial · ❌ falta · N/
 | 7 | Responsividade | 7/10 |
 | 8 | Navegação e usabilidade | 7/10 → 8/10 (FEAT-003) |
 | 9 | Acessibilidade | 6/10 → 8/10 (FEAT-003) |
-| 10 | Performance percebida | 5/10 |
+| 10 | Performance percebida | 5/10 → 7/10 (FEAT-002) |
 | 11 | Polimento e consistência | 8/10 → 9/10 (FEAT-003) |
 | 12 | Microcopy e conteúdo | 9/10 |
 | 13 | Formulários avançados | 6/10 |
