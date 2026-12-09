@@ -5,9 +5,11 @@ const authState: { user: unknown; loading: boolean } = {
   user: null,
   loading: false,
 };
-const push = vi.fn();
-const toastSuccess = vi.fn();
-const toastError = vi.fn();
+const { push, toastSuccess, toastError } = vi.hoisted(() => ({
+  push: vi.fn(),
+  toastSuccess: vi.fn(),
+  toastError: vi.fn(),
+}));
 
 vi.mock('@/lib/auth-context', () => ({
   useAuth: () => ({ user: authState.user, loading: authState.loading }),
