@@ -15,7 +15,7 @@ export async function GET(request: Request) {
   const { data, error } = await admin
     .from('feedback')
     .select(
-      'id, user_id, submitter_name, submitter_email, category, message, attachment_path, attachment_mime, status, created_at'
+      'id, user_id, submitter_name, submitter_email, category, title, message, attachment_path, attachment_mime, status, created_at'
     )
     .order('created_at', { ascending: false });
 
