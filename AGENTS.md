@@ -106,16 +106,42 @@ e o fluxo segue normalmente assim que a permissão é concedida. Ou seja, não b
 interrompa o trabalho; apenas exiba o conflito para uma decisão rápida de permitir/negar e
 prossiga após a aprovação.
 
-## 7. Registro vivo de contexto (ANOTACOES.md)
+## 7. Registro vivo de contexto (pasta anotacoes/)
 
-O arquivo [`ANOTACOES.md`](./ANOTACOES.md) é o **registro vivo** onde IAs e
+A pasta [`anotacoes/`](./anotacoes/) é o **registro vivo** onde IAs e
 colaboradores anotam o **estado atual do site**, hipóteses de trabalho, problemas
-conhecidos e tudo que for relevante para o contexto futuro. Consulte-o antes de
-começar um trabalho e **acrescente notas datadas** ao final dele conforme descobrir
-ou mudar algo.
+conhecidos e tudo que for relevante para o contexto futuro. Ela está organizada por
+tema (estado da stack/deploy, problemas conhecidos, dívidas técnicas e histórico de
+decisões), com um índice em [`anotacoes/README.md`](./anotacoes/README.md).
 
-**Atenção:** o conteúdo de `ANOTACOES.md` é **contexto**, não **verdade absoluta**.
+**Anotar NÃO é opcional — é obrigatório.** Todo agente ou colaborador **DEVE**:
+
+1. **Consultar** a pasta `anotacoes/` antes de começar qualquer trabalho.
+2. **Registrar** uma **nota datada no topo da lista em
+   `anotacoes/historico-decisoes.md`** ao final de todo lote de trabalho (ou sempre
+   que descobrir, mudar ou corrigir algo relevante). Não concluir um trabalho sem
+   deixar essa nota: o que foi feito, as decisões tomadas e seu racional, e
+   pendências / pontos a confirmar.
+3. Manter os demais arquivos temáticos (`stack-e-deploy.md`,
+   `problemas-conhecidos.md`, `dividas-tecnicas.md`) atualizados quando o estado que
+   eles descrevem mudar.
+
+**Atenção:** o conteúdo da pasta `anotacoes/` é **contexto**, não **verdade absoluta**.
 São observações e hipóteses que podem estar desatualizadas ou incorretas. **Sempre
 verifique** (código, painéis da Vercel e do Supabase, logs) antes de depender de
 qualquer informação registrada lá. Diferentemente deste guia (que define regras),
-`ANOTACOES.md` é apenas memória de contexto.
+`anotacoes/` é apenas memória de contexto.
+
+## 8. Mecanismos de reforço destas regras
+
+Dois mecanismos versionados ajudam a fazer este guia ser seguido:
+
+- **Steering sempre-ativo do Kiro** em [`.kiro/steering/projeto.md`](./.kiro/steering/projeto.md)
+  (front-matter `inclusion: always`): reforça que o agente deve ler este
+  `AGENTS.md` **a partir da `develop` atualizada** (`git checkout develop && git pull`)
+  no início de cada tarefa, pois as regras autoritativas estão na `develop` — que
+  pode conter alterações ainda não promovidas para a `main`.
+- **Git hook versionado** em [`.githooks/commit-msg`](./.githooks/commit-msg): trava
+  mecânica que rejeita o commit se a identidade do autor não for exatamente
+  `NicolasRepository <nicolasalmeidafaria@gmail.com>` (seção 3). Ative uma vez por
+  clone com `git config core.hooksPath .githooks` (ver [`.githooks/README.md`](./.githooks/README.md)).

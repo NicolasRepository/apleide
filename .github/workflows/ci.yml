@@ -38,6 +38,16 @@ jobs:
       - name: Instala dependências
         run: npm install
 
+      # Auditoria de dependências: dá visibilidade contínua a vulnerabilidades
+      # conhecidas nas dependências do projeto. O upgrade do Next (13.5.1 -> 14.2.x)
+      # ataca a maior fonte de vulnerabilidades, mas novas CVEs surgem a qualquer
+      # momento. Mantemos o passo NÃO-bloqueante (continue-on-error: true) para que
+      # o resultado apareça no log sem travar o build; quando o backlog de avisos
+      # estiver tratado, pode-se remover o continue-on-error para tornar o gate rígido.
+      - name: Auditoria de dependências (npm audit)
+        run: npm audit --audit-level=high
+        continue-on-error: true
+
       - name: Typecheck (tsc --noEmit)
         run: npm run typecheck
 

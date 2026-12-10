@@ -1,99 +1,62 @@
-# ANOTACOES.md
-
-> **Aviso importante:** o conteúdo deste arquivo é **contexto** sobre o estado do
-> site e **notas de trabalho** acumuladas por IAs e colaboradores. **NÃO é verdade
-> absoluta.** São hipóteses e observações que valiam no momento em que foram
-> escritas e que podem estar desatualizadas ou incorretas. **Sempre verifique**
-> antes de depender de qualquer informação aqui registrada.
-
-## Como usar este arquivo
-
-- Este é um documento **vivo**: qualquer IA ou colaborador pode registrar aqui o
-  estado atual do site, hipóteses de trabalho, problemas conhecidos e tudo que
-  julgar relevante para o contexto futuro.
-- As notas devem ser **datadas** e redigidas como **entendimento atual**, não como
-  garantias ou promessas.
-- Prefira **acrescentar** notas datadas a reescrever o histórico. Se uma informação
-  antiga ficou incorreta, acrescente uma nota nova corrigindo e, se útil, marque a
-  antiga como superada.
-- Se algo for incerto, **diga que é incerto** na própria nota. Não registre como
-  fato o que não foi confirmado.
-- Nada aqui substitui a verificação direta no código, no painel da Vercel, no
-  painel do Supabase ou nos logs de produção.
-
-## Estado atual — stack e deploy
-
-> Observações gerais; confirmar sempre contra o estado real do projeto.
-
-- **Deploy:** Vercel. Produção na branch `main`; previews na branch `develop`.
-- Redeploys de produção/preview **às vezes precisam ser feitos SEM build cache**
-  para reinstalar dependências nativas (ex.: binários do `sharp`). O
-  `Skipping build cache` no log indica que o cache foi ignorado.
-- **Runtime:** produção observada rodando em **Node.js 24**. O CI foi ajustado para
-  **Node.js 22** (requisito do `@supabase/supabase-js` novo, que usa WebSocket
-  nativo). Há, portanto, divergência de versão de Node entre CI (22) e produção
-  (24) — ver dívidas técnicas.
-
-## Problemas conhecidos e hipóteses
-
-### sharp (processamento de imagem) — HTTP 500 em produção
-
-- `sharp` é usado em `app/api/feedback/route.ts` e
-  `app/api/conteudo/lotoleitura-upload/route.ts` (ambos com `import sharp from 'sharp'`
-  no topo do módulo).
-- Histórico de **HTTP 500** em `POST /api/feedback` com a mensagem
-  `Could not load the "sharp" module using the linux-x64 runtime`: o binário nativo
-  linux-x64 estava ausente na função serverless em runtime.
-- Correções aplicadas **em camadas** (cada uma foi uma tentativa; a última é a
-  hipótese de raiz):
-  1. `optionalDependencies` com `@img/sharp-linux-x64@0.33.5` e
-     `@img/sharp-libvips-linux-x64@1.0.4` no `package.json`.
-  2. `package-lock.json` regenerado para incluir `sharp` + os binários `@img`.
-  3. `vercel.json` com `installCommand` forçando a instalação da plataforma.
-  4. **Externalizar o `sharp` no `next.config.js`** via
-     `experimental.serverComponentsExternalPackages: ['sharp']` (Next 13.5.1).
-     Hipótese de raiz: o webpack do Next bundlava o `sharp` dentro da função
-     serverless em vez de tracear o `node_modules/sharp` real com o binário de
-     plataforma. Externalizar faz o módulo nativo ser tracado corretamente.
-- Observação: o `package-lock.json` ficou **defasado por um tempo** (sem `sharp`) e
-  precisou ser regenerado manualmente com `npm install` numa máquina com acesso ao
-  registro npm.
-
-### Banco / Supabase
-
-- Há um **único projeto Supabase** (não existe staging separado).
-- A tabela `feedback` mantém os **grants default do Postgres** (anon/authenticated
-  com privilégios amplos); quem restringe de fato é o **RLS** (só há política de
-  INSERT próprio). **Observação para revisar futuramente** o excesso de privilégio
-  dos grants.
-- **Migrations são aplicadas MANUALMENTE** no painel do Supabase; elas **não rodam
-  automaticamente**.
-
-### Caixa de feedback
-
-- Usa a tabela `feedback` + um **bucket de Storage PRIVADO** chamado
-  `feedback-anexos` (criado manualmente no painel).
-- Os anexos são entregues **somente por URL assinada**, com download forçado.
-
-### E-mail / Brevo
-
-- A confirmação de e-mail e a notificação de professor dependem de **configuração no
-  painel** (ex.: `BREVO_API_KEY` e afins), que fica **fora do repositório**.
-
-## Dívidas técnicas e pontos de atenção (notas, não ordens)
-
-- **Next.js 13.5.1** tem aviso de vulnerabilidade de segurança — considerar upgrade.
-- Há **vulnerabilidades reportadas pelo `npm audit`** — revisar.
-- O **CI usa `npm install` (não `npm ci`)** porque o lock esteve defasado.
-  Agora que o lock foi regenerado, **reavaliar voltar para `npm ci`**.
-- **Alinhar a versão do Node** entre CI (22) e produção (24).
-- A mensagem de recuperação de senha (`código inválido ou expirado`) **pode
-  confundir** quando o e-mail é digitado errado — considerar mensagem mais clara.
-
-## Histórico de decisões / notas (datadas)
+# Histórico de decisões / notas (datadas)
 
 > Acrescente novas entradas no topo desta lista, sempre com data.
 
+- **2026-12-13** — Lote `issue/steering-agents-develop`. Objetivo: fazer os
+  agentes do Kiro SEMPRE lerem e seguirem o `AGENTS.md`. Três artefatos novos +
+  uma atualização do guia:
+  - **Steering sempre-ativo** em `.kiro/steering/projeto.md` (`inclusion: always`),
+    enxuto e apontando para o `AGENTS.md` como fonte única. Instrução destacada no
+    topo: antes de ler o guia e começar qualquer tarefa, posicionar-se na `develop`
+    **atualizada** (`git checkout develop && git pull`), porque as regras
+    autoritativas são as da `develop` (o usuário às vezes altera na `develop` sem
+    promover para a `main`). Vale tanto localmente quanto em sandbox com o repo
+    clonado. Não duplica o guia: só resume em bullets os pontos inegociáveis
+    (fluxo de branches, identidade de commit, nota datada em `anotacoes/`).
+  - **Git hook versionado** `.githooks/commit-msg` (POSIX `sh`, sem dependências):
+    trava mecânica que rejeita o commit se a identidade não for exatamente
+    `NicolasRepository <nicolasalmeidafaria@gmail.com>`. Como `.git/hooks` não é
+    versionado, o hook mora em `.githooks/` e é ativado uma vez por clone com
+    `git config core.hooksPath .githooks` (documentado em `.githooks/README.md`).
+  - **Atualização do `AGENTS.md`:** nova seção 8 mencionando os dois mecanismos
+    acima e como ativá-los.
+  - **Decisão deliberada:** steering como ponteiro curto, não cópia — para evitar
+    divergência entre o guia e o steering ao longo do tempo. Sem push/PR neste
+    lote (o orquestrador cuida depois).
+- **2026-12-13** — Lote `issue/next-upgrade-audit-anotacoes` (PR #66, mesclado em
+  `develop`). Três mudanças, todas vindas de um checkup geral do site:
+  - **Upgrade do Next.js `13.5.1` → `14.2.33`.** Motivo principal: o 13.5.1 está
+    fora de suporte e é vulnerável ao **CVE-2025-29927** (authorization bypass via
+    header `x-middleware-subrequest`), crítico porque `middleware.ts` protege
+    `/admin` e `/conteudo`. O patch do CVE entrou em 14.2.25; ficamos acima disso.
+    Escolha **deliberada pela linha 14.2.x em vez de 15.x**: mantém React 18.2.0 e
+    evita as mudanças de async request APIs / caching do Next 15 — upgrade mais
+    conservador, que importava porque o build não pôde ser validado no ambiente de
+    agente (registro npm bloqueado) e dependeu do CI como gate. `next`,
+    `eslint-config-next` e `@next/swc-wasm-nodejs` subiram juntos para 14.2.33.
+  - **Correção de follow-up do lint (commit `cb39bd6`):** o `eslint-config-next@14.2`
+    exige `@typescript-eslint/eslint-plugin` e `@typescript-eslint/parser` para o
+    preset `next/core-web-vitals`; o lint do CI quebrou com `Cannot find module
+    '@typescript-eslint/eslint-plugin'`. Resolvido declarando as duas em
+    `devDependencies` do `package.json` em `^6.21.0` (linha compatível com ESLint
+    8.49 e já travada no lock pelo próprio `eslint-config-next`).
+  - **`npm audit` no CI:** novo passo `npm audit --audit-level=high` em
+    `.github/workflows/ci.yml`, **não-bloqueante** (`continue-on-error: true`), para
+    dar visibilidade contínua a vulnerabilidades de dependências sem travar o
+    pipeline. O upgrade do Next já atacou a maior fonte; este passo é a rede de
+    segurança contínua.
+  - **Reorganização deste registro:** o antigo arquivo único `ANOTACOES.md` foi
+    dividido nesta pasta `anotacoes/` (um arquivo por tema + `README.md` de índice),
+    conteúdo preservado integralmente.
+  - **PENDÊNCIA IMPORTANTE (a confirmar):** o `package-lock.json` foi **editado à
+    mão** durante o upgrade (o ambiente de agente não tem acesso ao registro npm). O
+    CI usa `npm install` (não `npm ci`), então ele reconcilia o lock a partir do
+    `package.json`. **Recomendação:** numa máquina com acesso ao npm, **regenerar e
+    commitar o `package-lock.json`** para ele ficar 100% consistente (inclusive com
+    as transitivas do `@typescript-eslint` que o CI repopulou). Enquanto isso não for
+    feito, o lock não reflete exatamente a árvore resolvida.
+  - **Ainda em `develop`:** a promoção para `main` (produção) é manual e só acontece
+    após a validação dos testes; até lá, o upgrade não está em produção.
 - **2026-12-11** — Entendimento atual (FEAT-002 do lote
   `issue/feedback-titulo-abas-filtro`): o painel de feedbacks da administração foi
   **movido para dentro de `/admin`** como **abas** (`components/ui/tabs.tsx`):
@@ -191,8 +154,10 @@
   `vercel.json` installCommand) instalavam o binário no build, mas ele não aparecia
   na função serverless em runtime; a hipótese é que o webpack bundlava o módulo
   nativo em vez de traceá-lo. **A confirmar** após redeploy sem cache.
-- **2026-12-09** — Criado este arquivo (`ANOTACOES.md`) como registro vivo do estado
-  do site e das hipóteses de trabalho.
+- **2026-12-09** — Criado o registro vivo de contexto como arquivo único
+  `ANOTACOES.md`, para guardar o estado do site e as hipóteses de trabalho. (Nota:
+  em 2026-12-13 esse arquivo único foi reorganizado na pasta `anotacoes/`, com um
+  arquivo por tema; o conteúdo foi preservado integralmente.)
 - **2026-12-11** — Feedback ganhou **título obrigatório** (FEAT-001 do lote
   `issue/feedback-titulo-abas-filtro`). Nova coluna `title TEXT NOT NULL CHECK
   (char_length(title) <= 150)` na tabela `feedback`. Migration

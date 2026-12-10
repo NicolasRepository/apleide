@@ -1,0 +1,24 @@
+#!/bin/sh
+# Hook commit-msg: trava mecânica da identidade de commit exigida pelo AGENTS.md (seção 3).
+# Rejeita o commit se a identidade efetiva não for exatamente
+# NicolasRepository <nicolasalmeidafaria@gmail.com>.
+#
+# Ativação (uma vez por clone): git config core.hooksPath .githooks
+
+esperado_nome="NicolasRepository"
+esperado_email="nicolasalmeidafaria@gmail.com"
+
+nome="$(git config user.name)"
+email="$(git config user.email)"
+
+if [ "$nome" != "$esperado_nome" ] || [ "$email" != "$esperado_email" ]; then
+	echo "ERRO: identidade de commit inválida." >&2
+	echo "  esperado: $esperado_nome <$esperado_email>" >&2
+	echo "  atual:    $nome <$email>" >&2
+	echo "Configure localmente no repositório antes de commitar:" >&2
+	echo "  git config user.name \"$esperado_nome\"" >&2
+	echo "  git config user.email \"$esperado_email\"" >&2
+	exit 1
+fi
+
+exit 0
