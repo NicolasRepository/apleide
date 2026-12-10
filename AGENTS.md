@@ -131,3 +131,17 @@ São observações e hipóteses que podem estar desatualizadas ou incorretas. **
 verifique** (código, painéis da Vercel e do Supabase, logs) antes de depender de
 qualquer informação registrada lá. Diferentemente deste guia (que define regras),
 `anotacoes/` é apenas memória de contexto.
+
+## 8. Mecanismos de reforço destas regras
+
+Dois mecanismos versionados ajudam a fazer este guia ser seguido:
+
+- **Steering sempre-ativo do Kiro** em [`.kiro/steering/projeto.md`](./.kiro/steering/projeto.md)
+  (front-matter `inclusion: always`): reforça que o agente deve ler este
+  `AGENTS.md` **a partir da `develop` atualizada** (`git checkout develop && git pull`)
+  no início de cada tarefa, pois as regras autoritativas estão na `develop` — que
+  pode conter alterações ainda não promovidas para a `main`.
+- **Git hook versionado** em [`.githooks/commit-msg`](./.githooks/commit-msg): trava
+  mecânica que rejeita o commit se a identidade do autor não for exatamente
+  `NicolasRepository <nicolasalmeidafaria@gmail.com>` (seção 3). Ative uma vez por
+  clone com `git config core.hooksPath .githooks` (ver [`.githooks/README.md`](./.githooks/README.md)).
