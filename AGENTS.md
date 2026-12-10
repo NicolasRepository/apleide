@@ -112,9 +112,19 @@ A pasta [`anotacoes/`](./anotacoes/) é o **registro vivo** onde IAs e
 colaboradores anotam o **estado atual do site**, hipóteses de trabalho, problemas
 conhecidos e tudo que for relevante para o contexto futuro. Ela está organizada por
 tema (estado da stack/deploy, problemas conhecidos, dívidas técnicas e histórico de
-decisões), com um índice em [`anotacoes/README.md`](./anotacoes/README.md). Consulte-a
-antes de começar um trabalho e **acrescente notas datadas no topo da lista em
-`anotacoes/historico-decisoes.md`** conforme descobrir ou mudar algo.
+decisões), com um índice em [`anotacoes/README.md`](./anotacoes/README.md).
+
+**Anotar NÃO é opcional — é obrigatório.** Todo agente ou colaborador **DEVE**:
+
+1. **Consultar** a pasta `anotacoes/` antes de começar qualquer trabalho.
+2. **Registrar** uma **nota datada no topo da lista em
+   `anotacoes/historico-decisoes.md`** ao final de todo lote de trabalho (ou sempre
+   que descobrir, mudar ou corrigir algo relevante). Não concluir um trabalho sem
+   deixar essa nota: o que foi feito, as decisões tomadas e seu racional, e
+   pendências / pontos a confirmar.
+3. Manter os demais arquivos temáticos (`stack-e-deploy.md`,
+   `problemas-conhecidos.md`, `dividas-tecnicas.md`) atualizados quando o estado que
+   eles descrevem mudar.
 
 **Atenção:** o conteúdo da pasta `anotacoes/` é **contexto**, não **verdade absoluta**.
 São observações e hipóteses que podem estar desatualizadas ou incorretas. **Sempre

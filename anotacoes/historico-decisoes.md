@@ -2,6 +2,40 @@
 
 > Acrescente novas entradas no topo desta lista, sempre com data.
 
+- **2026-12-13** — Lote `issue/next-upgrade-audit-anotacoes` (PR #66, mesclado em
+  `develop`). Três mudanças, todas vindas de um checkup geral do site:
+  - **Upgrade do Next.js `13.5.1` → `14.2.33`.** Motivo principal: o 13.5.1 está
+    fora de suporte e é vulnerável ao **CVE-2025-29927** (authorization bypass via
+    header `x-middleware-subrequest`), crítico porque `middleware.ts` protege
+    `/admin` e `/conteudo`. O patch do CVE entrou em 14.2.25; ficamos acima disso.
+    Escolha **deliberada pela linha 14.2.x em vez de 15.x**: mantém React 18.2.0 e
+    evita as mudanças de async request APIs / caching do Next 15 — upgrade mais
+    conservador, que importava porque o build não pôde ser validado no ambiente de
+    agente (registro npm bloqueado) e dependeu do CI como gate. `next`,
+    `eslint-config-next` e `@next/swc-wasm-nodejs` subiram juntos para 14.2.33.
+  - **Correção de follow-up do lint (commit `cb39bd6`):** o `eslint-config-next@14.2`
+    exige `@typescript-eslint/eslint-plugin` e `@typescript-eslint/parser` para o
+    preset `next/core-web-vitals`; o lint do CI quebrou com `Cannot find module
+    '@typescript-eslint/eslint-plugin'`. Resolvido declarando as duas em
+    `devDependencies` do `package.json` em `^6.21.0` (linha compatível com ESLint
+    8.49 e já travada no lock pelo próprio `eslint-config-next`).
+  - **`npm audit` no CI:** novo passo `npm audit --audit-level=high` em
+    `.github/workflows/ci.yml`, **não-bloqueante** (`continue-on-error: true`), para
+    dar visibilidade contínua a vulnerabilidades de dependências sem travar o
+    pipeline. O upgrade do Next já atacou a maior fonte; este passo é a rede de
+    segurança contínua.
+  - **Reorganização deste registro:** o antigo arquivo único `ANOTACOES.md` foi
+    dividido nesta pasta `anotacoes/` (um arquivo por tema + `README.md` de índice),
+    conteúdo preservado integralmente.
+  - **PENDÊNCIA IMPORTANTE (a confirmar):** o `package-lock.json` foi **editado à
+    mão** durante o upgrade (o ambiente de agente não tem acesso ao registro npm). O
+    CI usa `npm install` (não `npm ci`), então ele reconcilia o lock a partir do
+    `package.json`. **Recomendação:** numa máquina com acesso ao npm, **regenerar e
+    commitar o `package-lock.json`** para ele ficar 100% consistente (inclusive com
+    as transitivas do `@typescript-eslint` que o CI repopulou). Enquanto isso não for
+    feito, o lock não reflete exatamente a árvore resolvida.
+  - **Ainda em `develop`:** a promoção para `main` (produção) é manual e só acontece
+    após a validação dos testes; até lá, o upgrade não está em produção.
 - **2026-12-11** — Entendimento atual (FEAT-002 do lote
   `issue/feedback-titulo-abas-filtro`): o painel de feedbacks da administração foi
   **movido para dentro de `/admin`** como **abas** (`components/ui/tabs.tsx`):
