@@ -2,6 +2,27 @@
 
 > Acrescente novas entradas no topo desta lista, sempre com data.
 
+- **2026-12-13** — Lote `issue/steering-agents-develop`. Objetivo: fazer os
+  agentes do Kiro SEMPRE lerem e seguirem o `AGENTS.md`. Três artefatos novos +
+  uma atualização do guia:
+  - **Steering sempre-ativo** em `.kiro/steering/projeto.md` (`inclusion: always`),
+    enxuto e apontando para o `AGENTS.md` como fonte única. Instrução destacada no
+    topo: antes de ler o guia e começar qualquer tarefa, posicionar-se na `develop`
+    **atualizada** (`git checkout develop && git pull`), porque as regras
+    autoritativas são as da `develop` (o usuário às vezes altera na `develop` sem
+    promover para a `main`). Vale tanto localmente quanto em sandbox com o repo
+    clonado. Não duplica o guia: só resume em bullets os pontos inegociáveis
+    (fluxo de branches, identidade de commit, nota datada em `anotacoes/`).
+  - **Git hook versionado** `.githooks/commit-msg` (POSIX `sh`, sem dependências):
+    trava mecânica que rejeita o commit se a identidade não for exatamente
+    `NicolasRepository <nicolasalmeidafaria@gmail.com>`. Como `.git/hooks` não é
+    versionado, o hook mora em `.githooks/` e é ativado uma vez por clone com
+    `git config core.hooksPath .githooks` (documentado em `.githooks/README.md`).
+  - **Atualização do `AGENTS.md`:** nova seção 8 mencionando os dois mecanismos
+    acima e como ativá-los.
+  - **Decisão deliberada:** steering como ponteiro curto, não cópia — para evitar
+    divergência entre o guia e o steering ao longo do tempo. Sem push/PR neste
+    lote (o orquestrador cuida depois).
 - **2026-12-13** — Lote `issue/next-upgrade-audit-anotacoes` (PR #66, mesclado em
   `develop`). Três mudanças, todas vindas de um checkup geral do site:
   - **Upgrade do Next.js `13.5.1` → `14.2.33`.** Motivo principal: o 13.5.1 está
