@@ -106,16 +106,18 @@ e o fluxo segue normalmente assim que a permissão é concedida. Ou seja, não b
 interrompa o trabalho; apenas exiba o conflito para uma decisão rápida de permitir/negar e
 prossiga após a aprovação.
 
-## 7. Registro vivo de contexto (ANOTACOES.md)
+## 7. Registro vivo de contexto (pasta anotacoes/)
 
-O arquivo [`ANOTACOES.md`](./ANOTACOES.md) é o **registro vivo** onde IAs e
+A pasta [`anotacoes/`](./anotacoes/) é o **registro vivo** onde IAs e
 colaboradores anotam o **estado atual do site**, hipóteses de trabalho, problemas
-conhecidos e tudo que for relevante para o contexto futuro. Consulte-o antes de
-começar um trabalho e **acrescente notas datadas** ao final dele conforme descobrir
-ou mudar algo.
+conhecidos e tudo que for relevante para o contexto futuro. Ela está organizada por
+tema (estado da stack/deploy, problemas conhecidos, dívidas técnicas e histórico de
+decisões), com um índice em [`anotacoes/README.md`](./anotacoes/README.md). Consulte-a
+antes de começar um trabalho e **acrescente notas datadas no topo da lista em
+`anotacoes/historico-decisoes.md`** conforme descobrir ou mudar algo.
 
-**Atenção:** o conteúdo de `ANOTACOES.md` é **contexto**, não **verdade absoluta**.
+**Atenção:** o conteúdo da pasta `anotacoes/` é **contexto**, não **verdade absoluta**.
 São observações e hipóteses que podem estar desatualizadas ou incorretas. **Sempre
 verifique** (código, painéis da Vercel e do Supabase, logs) antes de depender de
 qualquer informação registrada lá. Diferentemente deste guia (que define regras),
-`ANOTACOES.md` é apenas memória de contexto.
+`anotacoes/` é apenas memória de contexto.
