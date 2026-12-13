@@ -46,7 +46,12 @@ export function TrocaLetraSelectScreen({ onSelect, onExit }: Props) {
         </button>
       )}
 
-      <h1 className="text-2xl md:text-3xl font-bold text-gray-900 text-center">Troca-Letra</h1>
+      <div className="flex flex-col items-center gap-2">
+        <h1 className="text-2xl md:text-3xl font-bold text-gray-900 text-center">Troca-Letra</h1>
+        <span className="rounded-xl bg-brand-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-brand-700">
+          Beta · em desenvolvimento
+        </span>
+      </div>
       <p className="text-base text-gray-600 text-center max-w-xl">
         Troque uma letra de cada vez e vá formando uma corrente de palavras!
       </p>
