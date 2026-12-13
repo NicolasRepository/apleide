@@ -2,6 +2,21 @@
 
 > Acrescente novas entradas no topo desta lista, sempre com data.
 
+- **2026-12-13** — Tag de "beta" nos jogos Troca-Letra e Fábrica de Palavras.
+  Objetivo: sinalizar ao usuário que esses dois jogos ainda estão em
+  desenvolvimento. Adicionado um badge logo abaixo do `<h1>` em
+  `components/games/troca-letra/TrocaLetraSelectScreen.tsx` e
+  `components/games/fabrica/FabricaSelectScreen.tsx` com o texto
+  "Beta · em desenvolvimento". Estilo seguindo as convenções já usadas nos
+  arquivos (Tailwind `bg-brand-100` / `text-brand-700`, `rounded-xl`, `text-xs`,
+  `font-semibold`); o `<h1>` foi envolvido num `div` flex-col com `gap-2` para o
+  badge ficar colado ao título sem herdar o `gap-8` do container.
+  - **Decisão:** commit direto na `develop` a pedido do usuário (sobrepõe a
+    seção 2 do AGENTS.md para este lote). Sem push/PR (o orquestrador cuida).
+  - **Verificação:** ambiente sem acesso ao registro npm (`npm ping` → 403), sem
+    `node_modules`; conforme a seção 5 do AGENTS.md, validado por revisão de
+    código (badge usa tokens `brand-*` existentes no `tailwind.config.ts`; nenhum
+    teste existente afirma sobre o texto do título). Confiar no CI como gate.
 - **2026-12-13** — Lote `issue/steering-agents-develop`. Objetivo: fazer os
   agentes do Kiro SEMPRE lerem e seguirem o `AGENTS.md`. Três artefatos novos +
   uma atualização do guia:
